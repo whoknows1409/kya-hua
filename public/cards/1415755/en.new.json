@@ -3,7 +3,7 @@
  "lang": "en",
  "level": "new",
  "model": "gemini-3.5-flash",
- "generatedAt": "2026-12-06T09:15:22.225Z",
+ "generatedAt": "2026-12-06T09:28:41.576Z",
  "briefing": {
   "hook": "It's the ultimate showdown: two undefeated teams meet in the T20 World Cup final!",
   "stakes": "Both teams enter this final completely unbeaten. South Africa are playing in their first-ever men's World Cup final after years of knockout heartbreak. India are desperate for their first ICC trophy since 2013, especially after losing the 50-over World Cup final just 7 months ago.",
@@ -350,6 +350,554 @@
      "meaning": "A milestone reached when a single batter scores 50 runs in an innings."
     }
    ]
+  },
+  "wicket-118": {
+   "headline": "Virat Kohli falls after crucial 76",
+   "what": "Marco Jansen gets Virat Kohli caught by Kagiso Rabada for 76 runs in the 19th over.",
+   "why": "Virat Kohli's big knock comes to an end with India at 163 for 5. India still hold a solid 74% win chance with just 7 balls left in the innings.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone to applaud an incredible performance from Virat Kohli.",
+     "say": "What a clutch innings from Virat Kohli to score 76!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up now as South Africa finally break through to remove Virat Kohli.",
+     "say": "Great catch by Rabada to finally get Kohli out!"
+    }
+   },
+   "terms": [
+    {
+     "term": "caught",
+     "meaning": "A batter is out when a fielder catches the ball in the air before it hits the ground."
+    }
+   ]
+  },
+  "wicket-124": {
+   "headline": "Shivam Dube falls with two balls left",
+   "what": "Shivam Dube caught by David Miller off Anrich Nortje for 27 runs in the final over.",
+   "why": "Shivam Dube contributed a fast 27 runs to keep India pushing towards a strong total. India are at 174/6 with 2 balls remaining, sitting comfortably with a 75% chance to win.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! Only two balls left in the first innings.",
+     "say": "Great quick innings from Dube, now let us finish these two balls strong!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up to see South Africa snag a late wicket right at the end.",
+     "say": "Good catch by Miller, let us limit them on these final two balls!"
+    }
+   },
+   "terms": [
+    {
+     "term": "caught",
+     "meaning": "A batter is out caught when a fielder catches the ball in the air before it hits the ground."
+    }
+   ]
+  },
+  "innings_break-126": {
+   "headline": "Target set: South Africa need 177 runs",
+   "what": "India finish their 20 overs at 176/7, leaving South Africa 177 to win.",
+   "why": "India lead with a 73% win chance after setting a solid total, well past the expected par score of 148. South Africa need 177 runs from 120 balls to claim their target.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! India posted 176/7, giving their bowlers plenty of runs to defend.",
+     "say": "176 is a strong total on this pitch, now it is up to our bowlers!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Look up for the chase starting soon; South Africa need 177 runs to win.",
+     "say": "It is a big chase, but 177 runs from 120 balls is definitely doable."
+    }
+   },
+   "terms": [
+    {
+     "term": "par score",
+     "meaning": "The average total expected on this pitch based on conditions and past matches, which was 148 here."
+    }
+   ]
+  },
+  "wicket-135": {
+   "headline": "Bumrah strikes early to break the stumps!",
+   "what": "Jasprit Bumrah bowled Reeza Hendricks to break the stumps and take South Africa's first wicket.",
+   "why": "This early wicket jumps India's win chance from 73% up to 82%. South Africa are now 7 for 1 and still need 170 runs from 111 balls.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up now! Jasprit Bumrah has given India the perfect start.",
+     "say": "Bumrah strikes already! What a perfect start for us!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Look up from your phone, South Africa just lost an early top-order batter.",
+     "say": "Early set back for us, but Quinton de Kock is still out there."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "When the bowler's delivered ball directly hits the stumps behind the batter to get them out."
+    },
+    {
+     "term": "stumps",
+     "meaning": "The three wooden posts stuck in the ground that the fielding team tries to hit to get batters out."
+    }
+   ]
+  },
+  "wicket-141": {
+   "headline": "Arshdeep gets Markram, South Africa two down!",
+   "what": "Arshdeep Singh gets Aiden Markram caught behind by wicketkeeper Rishabh Pant for 4 runs.",
+   "why": "South Africa are now 12/2 after 2.3 overs, needing 165 runs off 105 balls, which pushes India's win chance up to 90%.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up right now! India have taken two early wickets in the powerplay.",
+     "say": "What a dream start! Two early wickets for us in this chase."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Look up from your phone, South Africa have lost two wickets very early.",
+     "say": "We really need a steady partnership now to recover from this."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielder who stands right behind the stumps to catch balls edged by the batter."
+    }
+   ]
+  },
+  "powerplay_end-162": {
+   "headline": "First 6 overs done, India ahead",
+   "what": "South Africa finished the opening fielding restrictions at 42 for 2.",
+   "why": "With 2 early wickets down, South Africa still need 135 runs from 84 balls. India remain strong favorites with an 83% chance to win, as the fielding rules now allow more players on the boundary.",
+   "sides": {
+    "A": {
+     "mood": "calm",
+     "feel": "India are controlling the game well. You can relax and stay logged into the feed.",
+     "say": "Two early wickets and a big chase ahead. India are right on top."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "South Africa lost 2 early wickets, but de Kock is rebuilding. Keep an eye on the match.",
+     "say": "De Kock and Stubbs need a big partnership now to keep us in this."
+    }
+   },
+   "terms": [
+    {
+     "term": "powerplay",
+     "meaning": "The first 6 overs of an innings when only 2 fielders are allowed on the outer boundary, making it easier to hit boundaries."
+    }
+   ]
+  },
+  "six-175": {
+   "headline": "Tristan Stubbs launches a huge six!",
+   "what": "Tristan Stubbs hit Axar Patel over the boundary for a six on the first ball of the 9th over.",
+   "why": "This shot brings South Africa's win chance up to 29% from 24%. South Africa now need 109 runs from 71 balls with 8 wickets left to chase down 177.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Keep an eye on the TV screen right now—this partnership is starting to build.",
+     "say": "Axar needs to pull his length back a bit here to keep Stubbs quiet."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone, South Africa are pushing back hard in these middle overs!",
+     "say": "Stubbs and de Kock are putting together a really solid partnership now."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "When the batter hits the ball directly over the boundary line without it touching the ground, scoring 6 runs."
+    }
+   ]
+  },
+  "wicket-179": {
+   "headline": "Axar Patel cleans up Tristan Stubbs!",
+   "what": "Axar Patel bowled Tristan Stubbs, taking out South Africa's third wicket.",
+   "why": "This is a big moment that pushes India's win chance up to 83%. South Africa now need 107 runs from 67 balls with 7 wickets left.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Definitely look up from your phone, that was a huge wicket!",
+     "say": "Axar got him! Right through his defense!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Keep watching, but South Africa just lost a key batter.",
+     "say": "Stubbs was playing so well, that really hurts us."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "When the bowler throws the ball and it crashes directly into the stumps, putting the batter out."
+    },
+    {
+     "term": "stumps",
+     "meaning": "The three wooden posts behind the batter that the defense is trying to protect."
+    }
+   ]
+  },
+  "wicket-202": {
+   "headline": "Arshdeep gets De Kock to break South Africa!",
+   "what": "Arshdeep Singh removes Quinton de Kock for 39 runs, caught by Kuldeep Yadav.",
+   "why": "This massive wicket swings India's win chance up to 76%. South Africa now need 71 runs off 45 balls with 6 wickets remaining.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up right now, India just got the big breakthrough they needed!",
+     "say": "Arshdeep got De Kock! That is a massive wicket for us!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Keep your eyes on the screen, South Africa just lost a key set batter.",
+     "say": "De Kock was looking settled, that really hurts our chase now."
+    }
+   },
+   "terms": []
+  },
+  "six-211": {
+   "headline": "David Miller smashes a huge six!",
+   "what": "David Miller hit Kuldeep Yadav over the boundary for a six on the last ball of the 14th over.",
+   "why": "That hit swings the win chance 11 percentage points toward South Africa up to 41%. South Africa now need 54 runs from 36 balls with 6 wickets in hand.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Put your phone down right now because this chase is getting way too close for comfort.",
+     "say": "We really need a wicket quickly before Miller and Klaasen completely take over."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up from your screen right now, South Africa are charging back into this match!",
+     "say": "What a massive hit from Miller, 54 needed from 36 is totally doable!"
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "A shot that flies over the boundary without touching the ground, scoring 6 runs."
+    }
+   ]
+  },
+  "six-216": {
+   "headline": "Heinrich Klaasen clears the rope for six!",
+   "what": "Heinrich Klaasen launched Axar Patel over the boundary for a six.",
+   "why": "This massive hit swung South Africa's win chance up to 67%, leaving them needing 42 runs from 33 balls with 6 wickets in hand.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone, this match is sliding away quickly.",
+     "say": "Axar needs to stop giving away boundaries right now!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Drop your phone and watch, Klaasen is completely taking over this game!",
+     "say": "Klaasen is playing a stormer, we are getting closer to the target!"
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "When the batter hits the ball all the way over the boundary without it touching the ground, scoring 6 runs."
+    }
+   ]
+  },
+  "big_over-219": {
+   "headline": "Klaasen smashes 24 runs in one over!",
+   "what": "Heinrich Klaasen hammered Axar Patel for 24 runs in the 15th over to turn the game upside down.",
+   "why": "South Africa now need just 30 runs from 30 balls with 6 wickets in hand. That massive over swung South Africa's win chance from 41% to 89%, leaving India at only 11%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone right now, India are suddenly in big trouble.",
+     "say": "We desperately need a wicket right now to stay in this final."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Keep your eyes glued to the TV, your team is closing in on victory.",
+     "say": "Klaasen is taking us all the way, just 30 runs left!"
+    }
+   },
+   "terms": [
+    {
+     "term": "over",
+     "meaning": "A sequence of 6 valid deliveries bowled by one player from one end."
+    }
+   ]
+  },
+  "death_overs-219": {
+   "headline": "Final five overs begin: South Africa in control!",
+   "what": "South Africa have reached 147/4 after 15 overs, needing 30 runs from the final 30 balls to win.",
+   "why": "With 6 wickets in hand and Heinrich Klaasen flying on 49 from 22 balls, South Africa hold an 89% chance of victory. India need quick wickets to turn this around.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now: the final 5 overs are here and India urgently need wickets.",
+     "say": "We need 30 runs defended in 30 balls, someone get a wicket now!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Keep watching! South Africa are completely in charge needing just a run a ball.",
+     "say": "Thirty runs from thirty balls with six wickets left, we are so close!"
+    }
+   },
+   "terms": [
+    {
+     "term": "death overs",
+     "meaning": "The final 5 overs of an innings where batting teams try to score fast while bowling teams attempt to restrict runs and take wickets."
+    }
+   ]
+  },
+  "milestone-221": {
+   "headline": "Heinrich Klaasen brings up a blazing fifty!",
+   "what": "Heinrich Klaasen took two runs off Jasprit Bumrah to reach his 50 from just 23 balls.",
+   "why": "South Africa's chances are holding strong at 91% as they now need only 27 runs from 28 balls with 6 wickets in hand. This rapid fifty has completely put South Africa in the driver's seat.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now—India desperately need a wicket to stem this flow.",
+     "say": "We need Jasprit Bumrah to work his magic right now and get a wicket."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Cheer on! Your team is cruising towards the target.",
+     "say": "What a knock from Klaasen, 50 in just 23 balls is incredible!"
+    }
+   },
+   "terms": [
+    {
+     "term": "fifty",
+     "meaning": "When an individual batter reaches 50 runs in an innings, as Heinrich Klaasen just did."
+    },
+    {
+     "term": "wickets in hand",
+     "meaning": "The number of remaining batters available to bat before the team is out; South Africa still have 6."
+    }
+   ]
+  },
+  "wicket-226": {
+   "headline": "Hardik Pandya strikes! Dangerous Klaasen is out!",
+   "what": "Hardik Pandya got dangerous batter Heinrich Klaasen caught behind by wicketkeeper Rishabh Pant on the first ball of the 17th over.",
+   "why": "Heinrich Klaasen was dominating, so taking his wicket is a huge breakthrough that increases India's win chance from 12% to 22%. South Africa still only need 26 runs from 23 balls with 5 wickets left, but India finally have a opening.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! India just got the big wicket they desperately needed.",
+     "say": "Hardik got Klaasen! We are right back in this game now!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put the phone away. Klaasen is gone, but South Africa are still in a strong position.",
+     "say": "Klaasen is out, but Miller is out there and we only need 26 runs."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielder who stands directly behind the stumps to catch balls missed or edged by the batter."
+    },
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, in this case caught by the wicketkeeper."
+    }
+   ]
+  },
+  "big_over-231": {
+   "headline": "Hardik pulls India right back into it!",
+   "what": "Hardik Pandya gives away just 4 runs and takes the huge wicket of Heinrich Klaasen in a brilliant 17th over.",
+   "why": "South Africa needed 26 runs from 24 balls, but this fantastic over leaves them needing 22 runs from 18 balls. India's win chance jumped from 12% to 24%, putting the pressure right back on the chase.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! That single over brought India right back into this final.",
+     "say": "Only 4 runs and Klaasen gone! We are fighting right until the end!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep watching carefully. A tight over just slowed down the chase.",
+     "say": "We still need 22 off 18 with 5 wickets in hand. We can do this."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielder who stands directly behind the stumps to catch balls missed or edged by the batter."
+    }
+   ]
+  },
+  "swing-232": {
+   "headline": "Bumrah starts with a vital dot ball!",
+   "what": "Jasprit Bumrah bowls a dot ball to David Miller to begin the 18th over.",
+   "why": "Every single ball without runs adds massive pressure on South Africa. They need 22 runs off 17 balls, and India's win chance just crept up to 28%.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! Bumrah is building real pressure here.",
+     "say": "That's it, Bumrah! Keep choking the runs away!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep watching, South Africa are still ahead but cannot afford wasted balls.",
+     "say": "No problem, just rotate the strike now, Miller!"
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "A delivery where the batter scores zero runs, helping the bowling side limit the total."
+    }
+   ]
+  },
+  "wicket-235": {
+   "headline": "Jasprit Bumrah clean bowls Marco Jansen!",
+   "what": "Jasprit Bumrah bowled Marco Jansen right through his defence to knock over the stumps.",
+   "why": "That strike swings India's win chance from 32% straight up to 51%. South Africa now need 21 runs off 14 balls with 4 wickets remaining.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up right now, India are back in control of this final!",
+     "say": "Bumrah has turned this whole final around for us!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put the phone away, this finish is going down to the wire.",
+     "say": "We still need 21 off 14, Miller is right there."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "A batter is out bowled when the bowler's delivery hits and knocks over the stumps."
+    }
+   ]
+  },
+  "big_over-237": {
+   "headline": "Bumrah flips the final completely on its head!",
+   "what": "Jasprit Bumrah bowled a masterclass over, taking 1 wicket and giving away just 2 runs.",
+   "why": "That incredible over swung India's win chance from 24% to 59%. South Africa now need 20 runs from the final 12 balls with 4 wickets left, turning this match completely in India's favor.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up right now, India are suddenly back in control!",
+     "say": "Bumrah gave away just two runs and took a wicket! We are winning this!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put the phone away, this finish is going to be nerve-wracking.",
+     "say": "Only two runs in that over hurts, but Miller is still out there!"
+    }
+   },
+   "terms": []
+  },
+  "swing-239": {
+   "headline": "Arshdeep bowls another precious dot ball!",
+   "what": "Arshdeep Singh bowls a second consecutive dot ball to Keshav Maharaj.",
+   "why": "With South Africa needing 20 runs from 10 balls, every empty delivery pushes the pressure straight back onto the batters. India's win chance just jumped 7 percentage points to 73%.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! India are tightening the knot with consecutive dot balls.",
+     "say": "Another dot! Arshdeep is putting so much pressure on them right now."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Keep watching carefully, South Africa need to find a run fast.",
+     "say": "We need 20 off 10 now, we can't afford any more dot balls."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "A ball where the batter hits it but fails to score any runs."
+    }
+   ]
+  },
+  "big_over-243": {
+   "headline": "Arshdeep delivers a masterclass in the 19th!",
+   "what": "Arshdeep Singh bowled a brilliant 19th over, giving away just 4 runs to leave South Africa needing 16 from the final 6 balls.",
+   "why": "Giving away only 4 runs in the penultimate over swings India's win chance from 59% to 85%. South Africa now need an extreme 16 runs off the last over.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up now! Arshdeep just nailed the over that puts India in total control.",
+     "say": "Only 4 runs in the 19th over! What a fantastic over by Arshdeep!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Look up from your phone, because South Africa need a miracle in the final over.",
+     "say": "Sixteen needed off six balls now, David Miller has to hit everything."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "A ball where the batter scores zero runs, putting immense pressure on the chasing team."
+    }
+   ]
+  },
+  "final_over-243": {
+   "headline": "Six balls left to decide a World Cup!",
+   "what": "South Africa need 16 runs from the final 6 balls with 4 wickets remaining to win the T20 World Cup.",
+   "why": "India have pulled themselves up to an 85% win chance after holding South Africa to 161/6 in 19 overs. It all comes down to this last over.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Put your phone away now, this is the final over!",
+     "say": "Just six good balls now, we are so close!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Look up from your screen, it is now or never for South Africa.",
+     "say": "Sixteen runs from six balls, Miller can still do this!"
+    }
+   },
+   "terms": [
+    {
+     "term": "wickets in hand",
+     "meaning": "The number of batters a team still has left who have not been dismissed yet."
+    }
+   ]
+  },
+  "wicket-244": {
+   "headline": "Suryakumar's miracle catch pushes India to 94%!",
+   "what": "Suryakumar Yadav caught David Miller on the boundary edge, flicking the ball into the air as he crossed the rope before stepping back in to grab it.",
+   "why": "With South Africa needing 16 runs from 5 balls, taking out their key remaining batter swings India's win chance up to 94%.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Jump off the couch! That boundary catch was pure genius.",
+     "say": "What unbelievable boundary awareness from Suryakumar to take that catch!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Look up in disbelief, because Miller was your last major threat.",
+     "say": "That boundary juggling catch just broke our hearts."
+    }
+   },
+   "terms": []
+  },
+  "big_over-250": {
+   "headline": "India hold their nerve to seal victory!",
+   "what": "Hardik Pandya conceded just 8 runs while taking 2 wickets in the final over to defend the target.",
+   "why": "South Africa needed 16 runs from the final 6 balls, but India kept them to 169/8 to secure a 7-run victory as their win chance reached 100%.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Put your phone down and celebrate this absolute masterpiece of a finish!",
+     "say": "Hardik Pandya bowled a brilliant final over to close out the match!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Look up to acknowledge an incredible battle, even with the heartbreaking result.",
+     "say": "That was an unbelievable effort, coming just 7 runs short in the end."
+    }
+   },
+   "terms": []
   }
  }
 }
