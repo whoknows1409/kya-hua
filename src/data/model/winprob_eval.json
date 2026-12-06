@@ -1,0 +1,190 @@
+{
+ "split_date": "2023-07-01",
+ "train_matches": 4584,
+ "test_matches": 2762,
+ "inning1": {
+  "chosen": "logistic, degree 2, with par",
+  "results": {
+   "baseline (always predict the average)": {
+    "log_loss": 0.6928,
+    "brier": 0.2498,
+    "auc": 0.5
+   },
+   "logistic, no conditions (par fixed at 160)": {
+    "log_loss": 0.6036,
+    "brier": 0.2093,
+    "auc": 0.7299
+   },
+   "logistic, degree 2, with par": {
+    "log_loss": 0.582,
+    "brier": 0.2001,
+    "auc": 0.7567
+   },
+   "logistic, degree 3, with par": {
+    "log_loss": 0.5814,
+    "brier": 0.2001,
+    "auc": 0.7569
+   },
+   "gradient boosting (reference, not exported)": {
+    "log_loss": 0.6088,
+    "brier": 0.2111,
+    "auc": 0.7263
+   }
+  },
+  "calibration": [
+   {
+    "bin": "0.0-0.1",
+    "n": 13245,
+    "predicted": 0.055,
+    "actual": 0.033
+   },
+   {
+    "bin": "0.1-0.2",
+    "n": 20657,
+    "predicted": 0.153,
+    "actual": 0.13
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 28933,
+    "predicted": 0.253,
+    "actual": 0.221
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 41955,
+    "predicted": 0.354,
+    "actual": 0.319
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 65455,
+    "predicted": 0.458,
+    "actual": 0.432
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 64953,
+    "predicted": 0.547,
+    "actual": 0.544
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 48904,
+    "predicted": 0.647,
+    "actual": 0.671
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 33882,
+    "predicted": 0.746,
+    "actual": 0.754
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 19293,
+    "predicted": 0.844,
+    "actual": 0.872
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 3588,
+    "predicted": 0.919,
+    "actual": 0.984
+   }
+  ]
+ },
+ "inning2": {
+  "chosen": "logistic, degree 2, with par",
+  "results": {
+   "baseline (always predict the average)": {
+    "log_loss": 0.6926,
+    "brier": 0.2497,
+    "auc": 0.5
+   },
+   "logistic, no conditions (par fixed at 160)": {
+    "log_loss": 0.3747,
+    "brier": 0.1231,
+    "auc": 0.9093
+   },
+   "logistic, degree 2, with par": {
+    "log_loss": 0.3465,
+    "brier": 0.1123,
+    "auc": 0.924
+   },
+   "logistic, degree 3, with par": {
+    "log_loss": 0.3463,
+    "brier": 0.1123,
+    "auc": 0.924
+   },
+   "gradient boosting (reference, not exported)": {
+    "log_loss": 0.3659,
+    "brier": 0.1191,
+    "auc": 0.9149
+   }
+  },
+  "calibration": [
+   {
+    "bin": "0.0-0.1",
+    "n": 72321,
+    "predicted": 0.03,
+    "actual": 0.025
+   },
+   {
+    "bin": "0.1-0.2",
+    "n": 28614,
+    "predicted": 0.148,
+    "actual": 0.159
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 24134,
+    "predicted": 0.25,
+    "actual": 0.256
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 20330,
+    "predicted": 0.349,
+    "actual": 0.371
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 18874,
+    "predicted": 0.45,
+    "actual": 0.475
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 17713,
+    "predicted": 0.55,
+    "actual": 0.58
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 17246,
+    "predicted": 0.651,
+    "actual": 0.695
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 18180,
+    "predicted": 0.75,
+    "actual": 0.798
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 20637,
+    "predicted": 0.852,
+    "actual": 0.883
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 61587,
+    "predicted": 0.974,
+    "actual": 0.983
+   }
+  ],
+  "monotonic_violation_rate": 2e-05
+ }
+}
