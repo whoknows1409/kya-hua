@@ -50,7 +50,13 @@ function status(err: unknown): number | undefined {
   return m ? Number(m[1]) : undefined;
 }
 
-const retryable = (err: unknown) => [429, 500, 502, 503, 504].includes(status(err) ?? 0);
+/** A per-day quota is used up: retrying within the day can't help. */
+export function isDailyQuota(err: unknown): boolean {
+  const msg = String((err as { message?: string })?.message ?? "");
+  return status(err) === 429 && /PerDay|per day/i.test(msg);
+}
+
+const retryable = (err: unknown) => [429, 500, 502, 503, 504].includes(status(err) ?? 0) && !isDailyQuota(err);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function withRetry<T>(fn: () => Promise<T>, attempts: number, baseMs: number): Promise<T> {
