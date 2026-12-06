@@ -37,7 +37,7 @@ interface Audit {
 
 export default function HowItWorks() {
   const auditDone = "audited" in audit ? (audit as unknown as Audit) : null;
-  const gen = report as { status: string; cards?: number; expectedCards?: number; briefings?: number; variants?: number; lastRun?: { items: number; passed: number; passedFirstTry: number; fixedAfterFeedback: number; failed: number } };
+  const gen = report as { status: string; cards?: number; briefings?: number; variants?: number };
   return (
     <div className="min-h-dvh bg-pitch">
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-10">
@@ -161,11 +161,10 @@ export default function HowItWorks() {
             feed if the AI is down.
           </li>
         </ul>
-        {gen.status === "done" && gen.lastRun ? (
+        {gen.status === "done" && gen.cards ? (
           <p className="mt-5 rounded-md border border-line bg-board px-4 py-3 text-plate">
-            Card library: {gen.cards} moment cards and {gen.briefings} briefings across {gen.variants} language and level
-            versions. In the last run, {gen.lastRun.passed} of {gen.lastRun.items} items passed: {gen.lastRun.passedFirstTry}{" "}
-            on the first try and {gen.lastRun.fixedAfterFeedback} after feedback.
+            Card library: {gen.cards} moment cards and {gen.briefings} briefings, each written, checked and judged, across{" "}
+            {gen.variants} language and level versions.
           </p>
         ) : null}
         {auditDone ? (

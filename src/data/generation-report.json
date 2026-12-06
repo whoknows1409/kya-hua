@@ -1,24 +1,17 @@
 {
  "status": "done",
- "cards": 45,
+ "cards": 405,
  "expectedCards": 640,
- "briefings": 4,
+ "briefings": 14,
  "variants": 16,
- "models": {
-  "gen": "gemini-3.5-flash",
-  "judge": "gemini-3.5-flash"
- },
- "lastRun": {
-  "finishedAt": "2026-12-06T09:15:38.928Z",
-  "minutes": 1.2,
-  "models": {
-   "gen": "gemini-3.5-flash",
-   "judge": "gemini-3.5-flash"
+ "perMatch": {
+  "1415719": {
+   "cards": 104,
+   "expected": 328
   },
-  "items": 24,
-  "passed": 24,
-  "passedFirstTry": 20,
-  "fixedAfterFeedback": 4,
-  "failed": 0
+  "1415755": {
+   "cards": 301,
+   "expected": 312
+  }
  }
 }
