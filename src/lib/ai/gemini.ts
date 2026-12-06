@@ -10,10 +10,10 @@ export const MODELS = {
   gen: process.env.GEMINI_GEN_MODEL || "gemini-3.8-flash",
   /** Offline judge for generated cards. */
   judge: process.env.GEMINI_JUDGE_MODEL || "gemini-3.8-flash",
-  /** Live answers in the app: fast first. */
-  live: process.env.GEMINI_LIVE_MODEL || "gemini-3.8-flash",
-  /** Used when the live model is rate-limited or down. */
-  liveFallback: process.env.GEMINI_LIVE_FALLBACK_MODEL || "gemini-3.5-flash-lite",
+  /** Live answers in the app. Benchmarked: first words in ~1 s, natural Hindi and Marathi. */
+  live: process.env.GEMINI_LIVE_MODEL || "gemini-3.5-flash-lite",
+  /** Used when the live model is busy or down. Also ~1-2 s; bigger Flash models took 30+ s. */
+  liveFallback: process.env.GEMINI_LIVE_FALLBACK_MODEL || "gemini-3.1-flash-lite",
 };
 
 let client: GoogleGenAI | null = null;
