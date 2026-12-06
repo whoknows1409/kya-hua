@@ -20,11 +20,11 @@ export async function POST(req: Request) {
   const cached = await cacheGet(key);
   if (cached) return textResponse(cached);
 
-  const { lang, level, side, interest } = body.profile;
+  const { lang, level, side } = body.profile;
   const facts = { ...background(bundle), ...rangeFacts(bundle, body.from, body.to) };
   try {
     const chunks = await streamLive({
-      system: catchupPrompt(lang, level, side, bundle.timeline.teams, interest),
+      system: catchupPrompt(lang, level, side, bundle.timeline.teams),
       user: `FACTS:\n${JSON.stringify(facts)}`,
       signal: req.signal,
     });

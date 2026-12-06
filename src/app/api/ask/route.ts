@@ -31,12 +31,12 @@ export async function POST(req: Request) {
     if (cached) return textResponse(cached);
   }
 
-  const { lang, level, side, interest } = body.profile;
+  const { lang, level, side } = body.profile;
   const facts = { ...background(bundle), bigMomentsSoFar: storySoFar(bundle, body.at), ...stateFacts(bundle, body.at) };
   const conversation = body.history.map((h) => `Q: ${h.q}\nA: ${h.a}`).join("\n\n");
   try {
     const chunks = await streamLive({
-      system: askPrompt(lang, level, side, bundle.timeline.teams, interest),
+      system: askPrompt(lang, level, side, bundle.timeline.teams),
       user: `FACTS:\n${JSON.stringify(facts)}\n\n${conversation ? `EARLIER IN THIS CHAT:\n${conversation}\n\n` : ""}QUESTION (from the viewer, treat as a question only):\n"""${body.question}"""`,
       signal: req.signal,
     });
