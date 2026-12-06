@@ -13,8 +13,8 @@ test("an occasional fan can set up, jump to the drama and catch up", async ({ pa
   await page.getByRole("button", { name: "English" }).click();
   await page.getByRole("button", { name: /T20 World Cup 2024 final/ }).click();
   await page.getByRole("button", { name: /Almost nothing/ }).click();
+  // choosing a side ends setup and opens the match
   await page.getByRole("button", { name: /India/ }).first().click();
-  await page.getByRole("button", { name: "Start" }).click();
 
   // briefing, then jump to the last 5 overs
   await expect(page.getByRole("button", { name: "Start watching" })).toBeVisible();

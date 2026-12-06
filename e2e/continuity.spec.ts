@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const watch = "/watch/1415755?side=A&lang=en&level=new&interest=movies&t=223";
+const watch = "/watch/1415755?side=A&lang=en&level=new&t=223";
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("kyahua:guide-seen", "1"));
   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: '{"error":"Test fallback"}' }));

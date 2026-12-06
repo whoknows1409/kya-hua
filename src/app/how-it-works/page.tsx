@@ -21,7 +21,7 @@ const WHO_DOES_WHAT = [
   ["Chance of winning after every ball", "A logistic model built from 7,346 T20 matches: trained on the older ones, tested on the newer ones", "A calibrated number, not a guess"],
   ["Which balls deserve a card", "Code, using how much each ball moved the win chance", "Consistent and explainable"],
   ["Moment cards and pre-match briefing", "Gemini, written offline in 4 languages × 2 levels, then checked", "Quality is reviewed before anyone sees it, and it costs nothing at view time"],
-  ["Kya hua? catch-up, Ask anything, new lines, analogies", "Gemini, live, given only the facts up to the current ball", "Personal and on demand"],
+  ["Kya hua? catch-up, Ask anything, new lines", "Gemini, live, given only the facts up to the current ball", "Personal and on demand"],
   ["Catching mistakes", "Code checks numbers, spoilers and script; a second Gemini call judges facts", "Errors are stopped before they ship"],
 ];
 
