@@ -50,10 +50,13 @@ function status(err: unknown): number | undefined {
   return m ? Number(m[1]) : undefined;
 }
 
-/** A per-day quota is used up: retrying within the day can't help. */
+/**
+ * A per-day quota or the project's spending cap is used up: retrying soon
+ * can't help, so callers should stop (or switch model) instead.
+ */
 export function isDailyQuota(err: unknown): boolean {
   const msg = String((err as { message?: string })?.message ?? "");
-  return status(err) === 429 && /PerDay|per day/i.test(msg);
+  return status(err) === 429 && /PerDay|per day|spending cap|spend cap/i.test(msg);
 }
 
 const retryable = (err: unknown) => [429, 500, 502, 503, 504].includes(status(err) ?? 0) && !isDailyQuota(err);

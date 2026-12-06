@@ -301,7 +301,7 @@ async function main() {
   save(path.join(root, "src/data/generation-report.json"), { status: "done", ...librarySummary(), lastRun: { ...report, failed: report.failed.length } });
   console.log(`\n${report.passed}/${report.items} passed (${firstTry} first try, ${report.fixedAfterFeedback} fixed after feedback, ${report.failed.length} failed) in ${report.minutes} min`);
   if (stopped) {
-    console.log(`\nStopped early: the daily quota for ${stopped} is used up. Everything that passed is saved; run the same command again once the quota resets (or after enabling billing) to continue.`);
+    console.log(`\nStopped early: a Gemini quota or the project's spending cap is used up (${stopped}). Everything that passed is saved; run the same command again after raising the cap or once the quota resets.`);
     process.exitCode = 2;
   }
 }
