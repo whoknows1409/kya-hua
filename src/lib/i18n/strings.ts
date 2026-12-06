@@ -3,6 +3,7 @@
 // Hindi and Marathi verbs carry gender: never phrase anything so that it
 // assumes the reader (or the app) is male or female.
 import type { Interest, Lang } from "@/lib/content/schema";
+import { UI_COPY } from "./interface";
 
 type Dict = Record<string, string>;
 
@@ -433,7 +434,7 @@ export type Translate = (key: string, vars?: Record<string, string | number>) =>
 export function translator(lang: Lang): Translate {
   const dict = DICTS[lang];
   return (key, vars) => {
-    const s = dict[key] ?? en[key] ?? key;
+    const s = UI_COPY[lang][key] ?? dict[key] ?? en[key] ?? key;
     return vars ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? "")) : s;
   };
 }
