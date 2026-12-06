@@ -38,7 +38,9 @@ export interface Moment {
 }
 
 export interface Chapter {
-  id: "start" | "chase" | "turn" | "last5" | "final_over";
+  id: "start" | "powerplay" | "last5_first" | "chase" | "turn" | "last5" | "final_over";
+  /** The innings this chapter lands in, so the list can say whose batting it is. */
+  inning: 1 | 2;
   /** Seek target: the player shows everything up to and including this index. */
   at: number;
 }
@@ -181,9 +183,14 @@ export function detectMoments(t: Timeline): Moment[] {
 }
 
 export function detectChapters(t: Timeline): Chapter[] {
-  const chapters: Chapter[] = [{ id: "start", at: -1 }];
+  const chapters: Chapter[] = [{ id: "start", inning: 1, at: -1 }];
+  // the first innings: after the powerplay, and its last 5 overs
+  const afterPowerplay = t.balls.findIndex((b) => b.inning === 1 && b.over === 6);
+  const last5First = t.balls.findIndex((b) => b.inning === 1 && b.over === 15);
+  if (afterPowerplay > 0) chapters.push({ id: "powerplay", inning: 1, at: afterPowerplay - 1 });
+  if (last5First > 0) chapters.push({ id: "last5_first", inning: 1, at: last5First - 1 });
   const firstChase = t.balls.findIndex((b) => b.inning === 2);
-  if (firstChase > 0) chapters.push({ id: "chase", at: firstChase - 1 });
+  if (firstChase > 0) chapters.push({ id: "chase", inning: 2, at: firstChase - 1 });
 
   // the turn: the over in the chase that moved the win chance most
   let best = { at: -1, net: 0 };
@@ -196,9 +203,9 @@ export function detectChapters(t: Timeline): Chapter[] {
   }
   const last5 = t.balls.findIndex((b) => b.inning === 2 && b.over === 15);
   const finalOver = t.balls.findIndex((b) => b.inning === 2 && b.over === 19);
-  if (last5 > 0) chapters.push({ id: "last5", at: last5 - 1 });
-  if (finalOver > 0) chapters.push({ id: "final_over", at: finalOver - 1 });
+  if (last5 > 0) chapters.push({ id: "last5", inning: 2, at: last5 - 1 });
+  if (finalOver > 0) chapters.push({ id: "final_over", inning: 2, at: finalOver - 1 });
   // "the turn" only if it is its own place in the match, not next to another chapter
-  if (best.at > firstChase && chapters.every((c) => Math.abs(c.at - best.at) > 6)) chapters.push({ id: "turn", at: best.at });
+  if (best.at > firstChase && chapters.every((c) => Math.abs(c.at - best.at) > 6)) chapters.push({ id: "turn", inning: 2, at: best.at });
   return chapters.sort((a, b) => a.at - b.at);
 }
