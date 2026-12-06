@@ -5,10 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fallbackBriefing, fallbackCard } from "@/lib/content/fallback";
 import { offlineAnswer } from "@/lib/content/offline";
-import { profileFromParams } from "@/lib/content/profile";
-import type { MomentCard } from "@/lib/content/schema";
+import { profileFromParams, watchUrl } from "@/lib/content/profile";
+import type { MomentCard, Profile } from "@/lib/content/schema";
+import { matchContext } from "@/lib/cricket/context";
+import { useClientReady, useResume, saveResume, saveProfile } from "@/lib/client/session";
+import { retryLive, useLiveFailure } from "@/lib/client/live";
+import { oversText } from "@/lib/cricket/engine";
 import { STRUCTURAL, type Moment } from "@/lib/cricket/moments";
-import { LANG_TAG, translator } from "@/lib/i18n/strings";
+import { LANG_TAG, teamName, translator } from "@/lib/i18n/strings";
 import { namesFor, type MatchBundle } from "@/lib/match/bundle";
 import type { MatchSummary } from "@/lib/match/registry";
 import { Briefing } from "./Briefing";
@@ -18,9 +22,10 @@ import { Dock, ReplayBar, Rope, ScoreStrip } from "./parts";
 import { StoryLine } from "./StoryLine";
 import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
 import { useCards } from "./useCards";
-import { SPEEDS, useReplay } from "./useReplay";
+import { SPEEDS, useReplay, type Speed } from "./useReplay";
+import { Preferences } from "./Preferences";
 
-type SheetName = "catchup" | "ask" | "share" | "chapters" | "menu" | null;
+type SheetName = "catchup" | "ask" | "share" | "chapters" | "menu" | "preferences" | "score" | null;
 
 /** Shown for the moment it takes to load the cards, so no other language flashes up. */
 function Placeholder() {
@@ -53,7 +58,11 @@ const isNudge = (m: Moment) => Math.abs(m.wpAfter - m.wpBefore) >= 0.07 || (m.ki
 
 export function Companion({ bundle, summary, otherMatchId }: { bundle: MatchBundle; summary: MatchSummary; otherMatchId: string | null }) {
   const params = useSearchParams();
-  const profile = useMemo(() => profileFromParams(summary.id, new URLSearchParams(params.toString())), [summary.id, params]);
+  const clientReady = useClientReady();
+  const saved = useResume();
+  // Position changes must not recreate the profile or restart live requests.
+  const profileParams = new URLSearchParams(Array.from(params.entries()).filter(([key]) => ["side", "lang", "level", "interest"].includes(key))).toString();
+  const profile = useMemo(() => profileFromParams(summary.id, new URLSearchParams(profileParams)), [summary.id, profileParams]);
   if (!profile) {
     return (
       <div className="grid h-full place-items-center p-8 text-center">
@@ -67,26 +76,46 @@ export function Companion({ bundle, summary, otherMatchId }: { bundle: MatchBund
       </div>
     );
   }
-  return <Watch bundle={bundle} summary={summary} profile={profile} initialAt={Number(params.get("t") ?? -1)} otherMatchId={otherMatchId} />;
+  if (!clientReady) return <Placeholder />;
+  const initialAt = Number(params.get("t") ?? -1);
+  const resume = saved?.profile.matchId === summary.id && saved.at === initialAt ? saved : null;
+  return <Watch key={summary.id} bundle={bundle} summary={summary} profile={profile} initialAt={initialAt} initialSeen={resume?.seenAt ?? -1} initialSpeed={resume?.speed ?? "quick"} otherMatchId={otherMatchId} />;
 }
 
-function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: MatchBundle; summary: MatchSummary; profile: NonNullable<ReturnType<typeof profileFromParams>>; initialAt: number; otherMatchId: string | null }) {
+function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed, otherMatchId }: { bundle: MatchBundle; summary: MatchSummary; profile: NonNullable<ReturnType<typeof profileFromParams>>; initialAt: number; initialSeen: number; initialSpeed: Speed; otherMatchId: string | null }) {
   const { timeline, moments, chapters } = bundle;
   const t = translator(profile.lang);
   const cards = useCards(profile.matchId, profile.lang, profile.level);
-  const startAt = Number.isFinite(initialAt) ? Math.max(-1, Math.min(timeline.balls.length - 1, initialAt)) : -1;
-  const replay = useReplay(timeline.balls, startAt);
+  const [startAt] = useState(() => Number.isFinite(initialAt) ? Math.max(-1, Math.min(timeline.balls.length - 1, Math.floor(initialAt))) : -1);
+  const replay = useReplay(timeline.balls, startAt, initialSpeed);
   const { pos, finished } = replay;
   const [started, setStarted] = useState(startAt >= 0);
   // someone joining mid-match from a shared link has seen nothing yet: Kya hua? catches them up on it all
-  const [seenAt, setSeenAt] = useState(-1);
+  const [seenAt, setSeenAt] = useState(Math.min(initialSeen, startAt));
   const [sheet, setSheet] = useState<SheetName>(null);
+  const [catchup, setCatchup] = useState<{ from: number; to: number; profile: Profile } | null>(null);
+  const catchupComplete = useRef<number | null>(null);
+  const catchupReady = useCallback((to: number) => { catchupComplete.current = to; }, []);
+  const liveFailure = useLiveFailure();
   const [nudge, setNudge] = useState<{ key: number; text: string } | null>(null);
   // one older card can be opened at a time; the newest is always open
   const [openId, setOpenId] = useState<string | null>(null);
   const [guide, setGuide] = useState<GuideStep | null>(null);
   const { setPlaying } = replay;
   const prevPos = useRef(pos);
+
+  useEffect(() => {
+    if (!started) return;
+    saveResume({ profile, at: pos, seenAt, speed: replay.speed });
+    const url = watchUrl(profile, pos);
+    if (`${window.location.pathname}${window.location.search}` !== url) window.history.replaceState(null, "", url);
+  }, [profile, pos, seenAt, replay.speed, started]);
+
+  useEffect(() => {
+    if (!nudge) return;
+    const timer = window.setTimeout(() => setNudge(null), 3200);
+    return () => window.clearTimeout(timer);
+  }, [nudge]);
 
   const set = cards.status === "ready" ? cards.set : null;
   const cardFor = useCallback((mo: Moment): MomentCard => set?.cards[mo.id] ?? fallbackCard(bundle, mo), [set, bundle]);
@@ -126,16 +155,23 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   const flags = bundle.teamInfo ? Object.fromEntries(Object.entries(bundle.teamInfo).map(([k, v]) => [k, v.flag])) : {};
 
   // "Ask" without live AI: answered from the cards and briefing already on screen
-  const offline = (question: string) =>
-    offlineAnswer(question, {
-      latest: visible.filter((m) => m.at >= 0).map(cardFor),
+  const offline = (question: string, at: number) => {
+    const context = matchContext(timeline, at, profile.lang);
+    const atBall = context.ball;
+    const earlier = told.filter((m) => m.at >= 0 && m.at <= at).reverse();
+    const earlierBall = earlier[0] ? timeline.balls[earlier[0].at] : undefined;
+    return offlineAnswer(question, {
+      latest: earlier.map(cardFor),
       briefing: set?.briefing ?? null,
-      involved: ball ? [ball.batter, ball.nonStriker, ball.bowler] : [],
+      involved: atBall ? [atBall.batter, atBall.nonStriker, atBall.bowler] : [],
       nameOf: namesFor(bundle).full,
       side: profile.side,
       suggestions: { tense: t("q1"), watch: t("q2"), score: t("q3") },
       note: t("askOffline"),
+      current: context.summary,
+      previousLabel: earlierBall ? `${t("previousMoment")} · ${t("atBall", { inning: earlierBall.inning, over: oversText(earlierBall.legalBalls) })}` : t("previousMoment"),
     });
+  };
 
   // first visit: a three-step guide, once the live screen has settled
   useEffect(() => {
@@ -161,13 +197,27 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   const jump = (at: number) => {
     setStarted(true);
     replay.seek(at);
-    replay.setPlaying(true);
+    if (!started) replay.setPlaying(true);
+    setSeenAt((seen) => Math.min(seen, at));
     setSheet(null);
   };
   const closeCatchup = () => {
-    setSeenAt(pos);
+    if (catchupComplete.current !== null) setSeenAt((seen) => Math.max(seen, catchupComplete.current!));
     setSheet(null);
   };
+  const openCatchup = () => {
+    const from = sheet === "catchup" && catchupComplete.current !== null ? catchupComplete.current : seenAt;
+    if (sheet === "catchup" && catchupComplete.current !== null) setSeenAt(from);
+    catchupComplete.current = null;
+    setCatchup({ from, to: pos, profile });
+    setSheet("catchup");
+  };
+  const savePreferences = (next: Profile) => {
+    saveProfile(next);
+    window.history.replaceState(null, "", watchUrl(next, started ? pos : undefined));
+    setSheet(null);
+  };
+  const catchupMissed = useMemo(() => catchup ? biggest(told.filter((m) => m.at > catchup.from && m.at <= catchup.to), 6).map((mo) => ({ mo, card: cardFor(mo) })) : [], [catchup, told, cardFor]);
 
   const learned = useMemo(() => {
     if (!finished) return [];
@@ -194,6 +244,7 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
         />
       ) : (
         <>
+          <h1 className="sr-only">{summary.title[profile.lang]}</h1>
           <ReplayBar
             t={t}
             playing={replay.playing}
@@ -205,9 +256,9 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
             finished={finished}
           />
           <div className={lift(guide === 1)}>
-            <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
+            <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
             <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
-              {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} />}
+              {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} description={t("trendSummary", { team: teamName(yourTeam, profile.lang), start: Math.round((profile.side === "A" ? timeline.wpStart : 1 - timeline.wpStart) * 100), now: Math.round(yourWp * 100) })} />}
             </Rope>
           </div>
           {guide === 1 && <GuideCallout step={1} t={t} onNext={nextGuide} onDone={finishGuide} />}
@@ -269,12 +320,13 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
 
           {guide === 3 && <GuideCallout step={3} t={t} onNext={nextGuide} onDone={finishGuide} />}
           <div className={lift(guide === 3)}>
-            <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={() => setSheet("catchup")} onAsk={() => setSheet("ask")} />
+            {liveFailure && <div role="status" className="flex items-center justify-between gap-2 border-t border-line bg-board px-3 text-sm text-chalk"><span>{t(liveFailure === "rate" ? "rateLimited" : "savedAnswers")}</span><button type="button" onClick={retryLive} className="min-h-11 shrink-0 px-2 text-marigold underline">{t("retryAI")}</button></div>}
+            <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={openCatchup} onAsk={() => setSheet("ask")} />
           </div>
           {guide !== null && <GuideBackdrop />}
 
           {nudge && (
-            <div key={nudge.key} role="status" className="lookup pointer-events-none absolute inset-x-3 top-3 z-20 rounded-lg bg-marigold px-4 py-2 text-pitch shadow-lg" onAnimationEnd={() => setNudge(null)}>
+            <div key={nudge.key} role="status" className="lookup pointer-events-none absolute inset-x-3 top-3 z-20 rounded-lg bg-marigold px-4 py-2 text-pitch shadow-lg">
               <p className="font-display text-3xl leading-none">{t("lookUp")}</p>
               <p className="font-semibold leading-tight">{nudge.text}</p>
             </div>
@@ -283,10 +335,14 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
       )}
 
       <Sheet open={sheet === "catchup"} onClose={closeCatchup} title={t("catchupTitle")} t={t}>
-        <Catchup profile={profile} from={seenAt} to={pos} missed={biggest(missed, 6).map((mo) => ({ mo, card: cardFor(mo) }))} t={t} />
+        {catchup && <>
+          <p className="mb-3 text-sm text-chalk">{catchup.to >= 0 ? t("caughtThrough", { over: oversText(timeline.balls[catchup.to].legalBalls), inning: timeline.balls[catchup.to].inning }) : t("beforeStart")}</p>
+          <Catchup key={`${catchup.from}:${catchup.to}`} profile={catchup.profile} from={catchup.from} to={catchup.to} missed={catchupMissed} t={t} onReady={catchupReady} />
+          {pos > catchup.to && <button type="button" onClick={openCatchup} className="mt-3 min-h-11 rounded-full border border-dim px-4">{t("refreshCatchup")}</button>}
+        </>}
       </Sheet>
-      <Sheet open={sheet === "ask"} onClose={() => setSheet(null)} title={t("ask")} t={t}>
-        <Ask profile={profile} at={pos} t={t} offline={offline} />
+      <Sheet open={sheet === "ask"} onClose={() => setSheet(null)} title={t("ask")} t={t} keepMounted>
+        <Ask profile={profile} at={pos} t={t} offline={offline} active={sheet === "ask"} />
       </Sheet>
       <Sheet open={sheet === "share"} onClose={() => setSheet(null)} title={t("share")} t={t}>
         <Share profile={profile} at={pos} t={t} />
@@ -295,7 +351,20 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
         <Chapters chapters={chapters} current={pos} onJump={jump} t={t} balls={timeline.balls} />
       </Sheet>
       <Sheet open={sheet === "menu"} onClose={() => setSheet(null)} title={t("menu")} t={t}>
-        <Menu t={t} onShare={() => setSheet("share")} />
+        <Menu t={t} profile={profile} at={pos} onShare={() => setSheet("share")} onPreferences={() => setSheet("preferences")} />
+      </Sheet>
+      <Sheet open={sheet === "preferences"} onClose={() => setSheet(null)} title={t("preferences")} t={t}>
+        <Preferences profile={profile} teams={timeline.teams} onSave={savePreferences} t={t} />
+      </Sheet>
+      <Sheet open={sheet === "score"} onClose={() => setSheet(null)} title={t("scoreDetails")} t={t}>
+        {ball && <div className="space-y-3 pb-3">
+          <p className="text-lg font-semibold">{matchContext(timeline, pos, profile.lang).batting}</p>
+          <p className="font-display text-4xl"><span className="plate px-2">{ball.score}/{ball.wickets}</span></p>
+          <p>{matchContext(timeline, pos, profile.lang).score}</p>
+          <p>{matchContext(timeline, pos, profile.lang).overs}</p>
+          <p className="text-chalk">{t("scoreHint")}</p>
+          {ball.inning === 2 && <p className="text-chalk">{t("target", { n: timeline.target })}</p>}
+        </div>}
       </Sheet>
     </div>
   );

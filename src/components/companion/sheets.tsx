@@ -1,55 +1,29 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { Modal } from "@/components/Modal";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { markLiveDown } from "@/lib/client/live";
-import { streamText } from "@/lib/client/stream";
+import { markLiveDown, retryLive } from "@/lib/client/live";
+import { LiveRequestError, streamText } from "@/lib/client/stream";
 import type { Chapter, Moment } from "@/lib/cricket/moments";
 import type { MomentCard, Profile } from "@/lib/content/schema";
 import { watchUrl } from "@/lib/content/profile";
-import type { Translate } from "@/lib/i18n/strings";
+import { LANG_TAG, type Translate } from "@/lib/i18n/strings";
 import { Icon } from "./parts";
 
 // ------------------------------------------------------------------ sheet
-export function Sheet({ open, onClose, title, children, t }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; t: Translate }) {
-  const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    panel.current?.focus();
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+export function Sheet({ open, onClose, title, children, t, keepMounted = false }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; t: Translate; keepMounted?: boolean }) {
   return (
-    <AnimatePresence>
-      {open && (
-        <div className="absolute inset-0 z-30 flex flex-col justify-end">
-          <motion.div className="absolute inset-0 bg-black/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.div
-            ref={panel}
-            tabIndex={-1}
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="relative flex max-h-[85%] flex-col rounded-t-2xl border-t border-line bg-pitch outline-none"
-          >
+    <Modal open={open} onClose={onClose} title={title} keepMounted={keepMounted} className="sheet-modal">
             <div className="flex items-center justify-between px-5 pb-2 pt-4">
               <h2 className="font-display text-3xl">{title}</h2>
-              <button type="button" onClick={onClose} className="rounded-full px-3 py-1 text-chalk hover:bg-board hover:text-plate">
+              <button type="button" onClick={onClose} className="min-h-11 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
                 {t("close")}
               </button>
             </div>
             <div className="scroll-quiet overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    </Modal>
   );
 }
 
@@ -60,8 +34,9 @@ export function Catchup(props: {
   to: number;
   missed: { mo: Moment; card: MomentCard }[];
   t: Translate;
+  onReady: (to: number) => void;
 }) {
-  const { profile, from, to, missed, t } = props;
+  const { profile, from, to, missed, t, onReady } = props;
   const [text, setText] = useState("");
   const [state, setState] = useState<"busy" | "done" | "offline">("busy");
   const nothing = to <= from;
@@ -71,13 +46,17 @@ export function Catchup(props: {
     const ctrl = new AbortController();
     streamText("/api/catchup", { profile, from, to }, setText, ctrl.signal)
       .then(() => setState("done"))
-      .catch(() => {
+      .catch((error) => {
         if (ctrl.signal.aborted) return;
         setState("offline");
-        markLiveDown();
+        markLiveDown(error);
       });
     return () => ctrl.abort();
   }, [profile, from, to, nothing]);
+
+  useEffect(() => {
+    if (nothing || state === "done" || (state === "offline" && missed.length > 0)) onReady(to);
+  }, [nothing, state, missed.length, onReady, to]);
 
   if (nothing || (state === "offline" && !missed.length)) return <p className="py-4 text-xl">{t("nothingMissed")}</p>;
   // Without live AI the catch-up is told by the pre-written AI cards of the
@@ -85,6 +64,7 @@ export function Catchup(props: {
   const offline = state === "offline";
   return (
     <div className="pb-2">
+      {offline && <p role="status" className="mb-3 text-chalk">{t("savedAnswers")}</p>}
       {!offline && (
         <p className="min-h-16 text-xl leading-snug text-plate" aria-live="polite">
           {text || <span className="text-dim">{t("aiBusy")}</span>}
@@ -110,33 +90,44 @@ interface Turn {
   q: string;
   a: string;
   failed?: boolean;
+  rateLimited?: boolean;
+  at: number;
+  context: string;
+  lang: Profile["lang"];
 }
 
-export function Ask({ profile, at, t, offline }: { profile: Profile; at: number; t: Translate; offline: (question: string) => string }) {
+export function Ask({ profile, at, t, offline, active }: { profile: Profile; at: number; t: Translate; offline: (question: string, at: number) => string; active: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
 
   // block body on purpose: browsers now return a Promise from scrollIntoView,
   // and React would treat a returned value as the effect's clean-up function
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" });
-  }, [turns]);
+    if (active) end.current?.scrollIntoView({ block: "end" });
+  }, [turns, active]);
 
   const ask = async (q: string) => {
     const question = q.trim().slice(0, 300);
     if (!question || busy) return;
     setInput("");
     setBusy(true);
-    const history = turns.slice(-3).map(({ q: hq, a }) => ({ q: hq, a }));
-    setTurns((ts) => [...ts, { q: question, a: "" }]);
+    const requestAt = at;
+    const context = JSON.stringify(profile);
+    const history = turns.filter((turn) => turn.at <= requestAt && turn.context === context).slice(-3).map(({ q: hq, a }) => ({ q: hq, a }));
+    setTurns((ts) => [...ts, { q: question, a: "", at: requestAt, context, lang: profile.lang }]);
     const update = (patch: Partial<Turn>) => setTurns((ts) => ts.map((x, k) => (k === ts.length - 1 ? { ...x, ...patch } : x)));
     try {
-      await streamText("/api/ask", { profile, at, question, history }, (a) => update({ a }));
-    } catch {
-      update({ a: offline(question), failed: true });
-      markLiveDown();
+      const ctrl = new AbortController();
+      request.current = ctrl;
+      await streamText("/api/ask", { profile, at: requestAt, question, history }, (a) => update({ a }), ctrl.signal);
+    } catch (error) {
+      if (request.current?.signal.aborted) return;
+      update({ a: offline(question, requestAt), failed: true, rateLimited: error instanceof LiveRequestError && error.status === 429 });
+      markLiveDown(error);
     } finally {
       setBusy(false);
     }
@@ -155,11 +146,12 @@ export function Ask({ profile, at, t, offline }: { profile: Profile; at: number;
       )}
       <ol className="space-y-4">
         {turns.map((turn, k) => (
-          <li key={k}>
+          <li key={k} lang={LANG_TAG[turn.lang]}>
             <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-board-2 px-3 py-2 text-plate">{turn.q}</p>
             <p className={`mt-2 max-w-[95%] text-lg leading-snug ${turn.failed ? "text-chalk" : "text-plate"}`} aria-live="polite">
               {turn.a || <span className="text-dim">{t("aiBusy")}</span>}
             </p>
+            {turn.failed && <div className="mt-2 border-l-2 border-marigold pl-3 text-sm text-chalk"><p>{t(turn.rateLimited ? "rateLimited" : "savedAnswers")}</p><button type="button" disabled={busy} className="min-h-11 underline underline-offset-4" onClick={() => { retryLive(); ask(turn.q); }}>{t("retryAI")}</button></div>}
           </li>
         ))}
       </ol>
@@ -246,17 +238,15 @@ export function Chapters({ chapters, current, onJump, t, balls }: { chapters: Ch
 }
 
 // -------------------------------------------------------------------- menu
-export function Menu({ t, onShare }: { t: Translate; onShare: () => void }) {
+export function Menu({ t, onShare, onPreferences, profile, at }: { t: Translate; onShare: () => void; onPreferences: () => void; profile: Profile; at: number }) {
   const item = "block w-full border-b border-line py-3 text-left text-xl text-plate hover:bg-board";
   return (
     <div className="border-t border-line pb-2">
       <button type="button" onClick={onShare} className={item}>
         {t("share")}
       </button>
-      <Link href="/" className={item}>
-        {t("newSetup")}
-      </Link>
-      <Link href="/how-it-works" className={item}>
+      <button type="button" onClick={onPreferences} className={item}>{t("preferences")}</button>
+      <Link href={`/how-it-works?lang=${profile.lang}&return=${encodeURIComponent(watchUrl(profile, at))}`} className={item}>
         {t("howItWorks")}
       </Link>
     </div>

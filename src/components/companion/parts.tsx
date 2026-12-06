@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { oversText } from "@/lib/cricket/engine";
+import { matchContext } from "@/lib/cricket/context";
 import type { Timeline } from "@/lib/cricket/types";
 import { teamName, type Translate } from "@/lib/i18n/strings";
-import type { Lang } from "@/lib/content/schema";
+import type { Lang, Level } from "@/lib/content/schema";
 import type { Speed } from "./useReplay";
 
 // ------------------------------------------------------------------ icons
@@ -63,6 +64,7 @@ export function ReplayBar(props: {
       <button
         type="button"
         onClick={props.onToggle}
+        data-replay-toggle
         disabled={props.finished}
         aria-label={props.playing ? t("pause") : t("play")}
         className="grid size-10 place-items-center rounded-full text-plate hover:bg-board disabled:opacity-40"
@@ -84,7 +86,7 @@ export function ReplayBar(props: {
 }
 
 // ------------------------------------------------------------- score strip
-export function ScoreStrip({ timeline, pos, lang, t, flags }: { timeline: Timeline; pos: number; lang: Lang; t: Translate; flags: Record<string, string> }) {
+export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: { timeline: Timeline; pos: number; lang: Lang; t: Translate; flags: Record<string, string>; level: Level; onExplain: () => void }) {
   const [A, B] = timeline.teams;
   const b = pos >= 0 ? timeline.balls[pos] : undefined;
   if (!b) {
@@ -98,6 +100,21 @@ export function ScoreStrip({ timeline, pos, lang, t, flags }: { timeline: Timeli
     );
   }
   const batting = b.inning === 1 ? A : B;
+  if (level === "new") {
+    const context = matchContext(timeline, pos, lang);
+    const lead = b.inning === 2 && !context.finished
+      ? t("needPlain", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft })
+      : context.situation;
+    return (
+      <section aria-label={t("currentState")} className="px-4 pb-1 pt-2">
+        <p className="text-lg font-semibold leading-snug">{lead}</p>
+        <p className="mt-1 text-sm text-chalk">{context.score}</p>
+        <button type="button" onClick={onExplain} className="flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-chalk underline underline-offset-4">
+          <span>{t("overs", { o: oversText(b.legalBalls) })}</span><span aria-hidden>·</span><span>{t("scoreDetails")}</span>
+        </button>
+      </section>
+    );
+  }
   const inningsOver = b.inning === 1 && (b.wickets >= 10 || b.ballsLeft === 0 || timeline.balls[pos + 1]?.inning === 2);
   const situation =
     b.inning === 2 && b.runsNeeded! > 0 && b.ballsLeft > 0
@@ -146,8 +163,8 @@ const MOOD_COLOR: Record<MoodKey, string> = {
   safe: "text-mint",
   good: "text-mint",
   even: "text-plate",
-  worried: "text-vermilion",
-  miracle: "text-vermilion",
+  worried: "text-warning",
+  miracle: "text-warning",
   won: "text-marigold",
   lost: "text-chalk",
 };
@@ -182,6 +199,7 @@ export function Rope(props: {
 
   return (
     <section aria-label={t("chanceOfWinning")} className="border-y border-line bg-board/50 px-4 py-2.5">
+      <p className="mb-1 text-sm text-chalk">{t("supporting", { team: teamName(props.yourTeam, props.lang) })}</p>
       <div className="flex items-center gap-2.5">
         <span className="shrink-0 text-sm font-semibold">
           {props.flags[props.yourTeam]} <span className="font-display text-2xl text-plate">{you}%</span>
@@ -190,6 +208,7 @@ export function Rope(props: {
           key={jolt}
           className={`relative h-5 flex-1 ${jolt ? "jolt" : ""}`}
           role="meter"
+          aria-label={t("estimatedChance", { team: teamName(props.yourTeam, props.lang) })}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={you}
@@ -207,7 +226,11 @@ export function Rope(props: {
           <span className="font-display text-2xl">{100 - you}%</span> {props.flags[props.theirTeam]}
         </span>
       </div>
-      {props.children && <div className="mt-2">{props.children}</div>}
+      {props.children && <details className="mt-1">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-chalk">{t("estimatedChance", { team: teamName(props.yourTeam, props.lang) })}</summary>
+        <p className="mb-3 text-sm leading-snug text-chalk">{t("chanceHint")}</p>
+        {props.children}
+      </details>}
       <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
         <span className={`text-base font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
         {props.watchNow && !props.finished && <span className="text-sm font-medium text-marigold">{t("watchNow")}</span>}
@@ -229,7 +252,7 @@ export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void
         <span className="font-display text-[34px] leading-none">{t("kyaHua")}</span>
         <span className="text-sm font-semibold leading-tight">{t("kyaHuaHint")}</span>
         {props.missed > 0 && (
-          <span className="absolute -top-2.5 right-4 rounded-full bg-vermilion px-2 py-0.5 text-sm font-bold text-plate">
+          <span className="absolute -top-2.5 right-4 rounded-full bg-vermilion px-2 py-0.5 text-sm font-bold text-pitch">
             {t("missedCount", { n: props.missed > 9 ? "9+" : props.missed })}
           </span>
         )}

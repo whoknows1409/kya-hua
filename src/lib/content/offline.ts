@@ -15,6 +15,9 @@ export interface OfflineContext {
   suggestions: { tense: string; watch: string; score: string };
   /** One line saying live answers are resting, in this language. */
   note: string;
+  /** Fresh deterministic state at the question's ball, never a card's old numbers. */
+  current: string;
+  previousLabel: string;
 }
 
 export function offlineAnswer(question: string, ctx: OfflineContext): string {
@@ -27,15 +30,15 @@ export function offlineAnswer(question: string, ctx: OfflineContext): string {
       if (term.term.length >= 2 && q.includes(term.term.toLowerCase())) return term.meaning;
     }
   }
-  if (!now) return ctx.note;
+  if (!now) return `${ctx.note} ${ctx.current}`;
 
   if (question === ctx.suggestions.tense || question === ctx.suggestions.score) {
-    return `${now.why} ${now.sides[ctx.side].feel}`;
+    return ctx.current;
   }
   if (question === ctx.suggestions.watch) {
     const cast = ctx.briefing?.cast.filter((c) => ctx.involved.includes(c.player)) ?? [];
     if (cast.length) return cast.map((c) => `${ctx.nameOf(c.player)}: ${c.watchFor}`).join(" ");
-    return now.what;
+    return ctx.current;
   }
-  return `${ctx.note} ${now.headline}. ${now.why}`;
+  return `${ctx.current}\n\n${ctx.previousLabel}: ${now.headline}. ${now.what}`;
 }
