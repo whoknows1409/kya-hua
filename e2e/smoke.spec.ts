@@ -1,0 +1,37 @@
+import { expect, test } from "@playwright/test";
+
+test("an occasional fan can set up, jump to the drama and catch up", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /Pick your language/ })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await page.getByRole("button", { name: /T20 World Cup 2024 final/ }).click();
+  await page.getByRole("button", { name: /Almost nothing/ }).click();
+  await page.getByRole("button", { name: /India/ }).first().click();
+  await page.getByRole("button", { name: "Start" }).click();
+
+  // briefing, then jump to the last 5 overs
+  await expect(page.getByRole("button", { name: "Start watching" })).toBeVisible();
+  await page.getByRole("button", { name: "Last 5 overs" }).click();
+
+  // the live screen: score, win chance, feed
+  await expect(page.getByRole("meter")).toBeVisible();
+  await expect(page.getByText(/South Africa need \d+ from \d+ balls/)).toBeVisible();
+  await expect(page.locator("main li").first()).toBeVisible();
+
+  // Kya hua? always answers, from the AI or from the feed
+  await page.getByRole("button", { name: /Kya hua\?/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Since you looked away" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator("li").first()).toBeVisible();
+});
+
+test("the interface speaks Marathi", async ({ page }) => {
+  await page.goto("/watch/1415719?side=A&lang=mr&level=new&t=200");
+  await expect(page.getByRole("button", { name: /काय झालं\?/ })).toBeVisible();
+  await expect(page.getByText(/पाकिस्तानला \d+ चेंडूंमध्ये \d+ रन हवेत/)).toBeVisible();
+});
+
+test("a broken link sends people to set up", async ({ page }) => {
+  await page.goto("/watch/1415755?lang=xx");
+  await expect(page.getByRole("link", { name: "Set up" })).toBeVisible();
+});
