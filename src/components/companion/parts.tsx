@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { oversText } from "@/lib/cricket/engine";
+import type { Timeline } from "@/lib/cricket/types";
+import { teamName, type Translate } from "@/lib/i18n/strings";
+import type { Lang } from "@/lib/content/schema";
+import type { Speed } from "./useReplay";
+
+// ------------------------------------------------------------------ icons
+export const Icon = {
+  play: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
+      <path d="M7 4.5v15l13-7.5z" />
+    </svg>
+  ),
+  pause: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
+      <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+    </svg>
+  ),
+  share: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+    </svg>
+  ),
+  skip: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
+      <path d="M4 5v14l9-7zM13 5v14l9-7z" />
+    </svg>
+  ),
+  more: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
+      <circle cx="5" cy="12" r="2" />
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="19" cy="12" r="2" />
+    </svg>
+  ),
+  send: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
+      <path d="M3 20.5 21 12 3 3.5l2.5 8.5z" />
+    </svg>
+  ),
+};
+
+// -------------------------------------------------------------- replay bar
+export function ReplayBar(props: {
+  t: Translate;
+  playing: boolean;
+  onToggle: () => void;
+  speed: Speed;
+  onSpeed: () => void;
+  onChapters: () => void;
+  onMenu: () => void;
+  finished: boolean;
+}) {
+  const { t } = props;
+  return (
+    <div className="flex items-center gap-1 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] text-sm">
+      <span className="mr-1 rounded-sm bg-board px-2 py-0.5 text-chalk" title={t("replayOf")}>
+        {t("replay")}
+      </span>
+      <button
+        type="button"
+        onClick={props.onToggle}
+        disabled={props.finished}
+        aria-label={props.playing ? t("pause") : t("play")}
+        className="grid size-10 place-items-center rounded-full text-plate hover:bg-board disabled:opacity-40"
+      >
+        {props.playing ? Icon.pause : Icon.play}
+      </button>
+      <button type="button" onClick={props.onSpeed} className="h-10 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
+        {t(`speed_${props.speed}`)}
+      </button>
+      <button type="button" onClick={props.onChapters} className="flex h-10 items-center gap-1.5 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
+        {Icon.skip}
+        {t("jumpTo")}
+      </button>
+      <button type="button" onClick={props.onMenu} aria-label={t("menu")} className="ml-auto grid size-10 place-items-center rounded-full text-chalk hover:bg-board hover:text-plate">
+        {Icon.more}
+      </button>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------- score strip
+export function ScoreStrip({ timeline, pos, lang, t, flags }: { timeline: Timeline; pos: number; lang: Lang; t: Translate; flags: Record<string, string> }) {
+  const [A, B] = timeline.teams;
+  const b = pos >= 0 ? timeline.balls[pos] : undefined;
+  if (!b) {
+    return (
+      <div className="px-4 pb-1 pt-2">
+        <p className="font-display text-3xl">
+          {flags[A]} {teamName(A, lang)} <span className="text-dim">–</span> {teamName(B, lang)} {flags[B]}
+        </p>
+        <p className="text-chalk">{t("beforeStart")}</p>
+      </div>
+    );
+  }
+  const batting = b.inning === 1 ? A : B;
+  const inningsOver = b.inning === 1 && (b.wickets >= 10 || b.ballsLeft === 0 || timeline.balls[pos + 1]?.inning === 2);
+  const situation =
+    b.inning === 2 && b.runsNeeded! > 0 && b.ballsLeft > 0
+      ? t("need", { team: teamName(B, lang), runs: b.runsNeeded!, balls: b.ballsLeft })
+      : inningsOver
+        ? `${t("inningsBreak")}. ${t("target", { n: b.score + 1 })}`
+        : b.inning === 1
+          ? t("batting", { team: teamName(A, lang) })
+          : "";
+  return (
+    <div className="px-4 pb-1 pt-2">
+      <div className="flex items-end gap-3">
+        <span className="text-3xl leading-none" aria-hidden>
+          {flags[batting]}
+        </span>
+        <p className="font-display text-[44px] leading-none" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
+          <span className="plate px-1.5">{b.score}</span>
+          <span className="px-1 text-dim">/</span>
+          <span className="plate px-1.5">{b.wickets}</span>
+        </p>
+        <p className="pb-1 text-chalk">{t("overs", { o: oversText(b.legalBalls) })}</p>
+        {b.inning === 2 && (
+          <p className="ml-auto pb-1 text-right text-sm leading-tight text-dim">
+            {flags[A]} {timeline.innings[0].score}/{timeline.innings[0].wickets}
+          </p>
+        )}
+      </div>
+      {situation && <p className="mt-1.5 text-lg font-medium leading-snug">{situation}</p>}
+    </div>
+  );
+}
+
+// ----------------------------------------------------------- tug of war
+export type MoodKey = "safe" | "good" | "even" | "worried" | "miracle" | "won" | "lost";
+
+export function moodKey(yourWp: number, finished: boolean): MoodKey {
+  if (finished) return yourWp >= 0.5 ? "won" : "lost";
+  if (yourWp >= 0.85) return "safe";
+  if (yourWp >= 0.6) return "good";
+  if (yourWp >= 0.4) return "even";
+  if (yourWp >= 0.15) return "worried";
+  return "miracle";
+}
+
+const MOOD_COLOR: Record<MoodKey, string> = {
+  safe: "text-mint",
+  good: "text-mint",
+  even: "text-plate",
+  worried: "text-vermilion",
+  miracle: "text-vermilion",
+  won: "text-marigold",
+  lost: "text-chalk",
+};
+
+/**
+ * Win chance as a tug-of-war: your team holds the left end. The ribbon moves
+ * towards whoever is pulling ahead. A big swing makes the rope jolt.
+ */
+export function Rope(props: {
+  yourTeam: string;
+  theirTeam: string;
+  yourWp: number;
+  lang: Lang;
+  t: Translate;
+  flags: Record<string, string>;
+  finished: boolean;
+  watchNow: boolean;
+}) {
+  const { yourWp, t } = props;
+  const prev = useRef(yourWp);
+  const [jolt, setJolt] = useState(0);
+  useEffect(() => {
+    if (Math.abs(yourWp - prev.current) >= 0.06) setJolt((j) => j + 1);
+    prev.current = yourWp;
+  }, [yourWp]);
+  const you = Math.round(yourWp * 100);
+  const mood = moodKey(yourWp, props.finished);
+  // ribbon position, from the left edge: 0% = fully on your side
+  const x = 50 - (yourWp - 0.5) * 92;
+
+  return (
+    <section aria-label={t("chanceOfWinning")} className="border-y border-line bg-board/50 px-4 py-3">
+      <div className="flex items-baseline justify-between text-sm">
+        <span className="font-semibold">
+          {props.flags[props.yourTeam]} {teamName(props.yourTeam, props.lang)} <span className="font-display text-2xl text-plate">{you}%</span>
+        </span>
+        <span className="text-chalk">
+          <span className="font-display text-2xl">{100 - you}%</span> {teamName(props.theirTeam, props.lang)} {props.flags[props.theirTeam]}
+        </span>
+      </div>
+      <div key={jolt} className={`relative mt-2 h-5 ${jolt ? "jolt" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={you} aria-valuetext={`${you}%`}>
+        <div className="rope absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full" />
+        <div className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-dim" aria-hidden />
+        <div
+          className="absolute top-1/2 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-marigold shadow-[0_0_0_2px_var(--color-pitch)] transition-[left] duration-700 ease-tug motion-reduce:transition-none"
+          style={{ left: `${x}%` }}
+          aria-hidden
+        />
+      </div>
+      <p className={`mt-2 text-base font-semibold ${MOOD_COLOR[mood]}`}>
+        {t(`mood_${mood}`)}
+        {props.watchNow && !props.finished && <span className="block text-sm font-medium text-marigold">{t("watchNow")}</span>}
+      </p>
+    </section>
+  );
+}
+
+// -------------------------------------------------------------------- dock
+export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void; onAsk: () => void }) {
+  const { t } = props;
+  return (
+    <div className="flex gap-2 border-t border-line bg-pitch px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+      <button
+        type="button"
+        onClick={props.onKyaHua}
+        className="relative flex flex-1 flex-col items-center justify-center rounded-full bg-marigold py-1.5 text-pitch hover:brightness-105 active:scale-[0.98]"
+      >
+        <span className="font-display text-[34px] leading-none">{t("kyaHua")}</span>
+        <span className="text-xs font-semibold leading-tight">{t("kyaHuaHint")}</span>
+        {props.missed > 0 && (
+          <span className="absolute -top-2 right-4 rounded-full bg-vermilion px-2 py-0.5 text-xs font-bold text-plate">
+            {t("missedCount", { n: props.missed })}
+          </span>
+        )}
+      </button>
+      <button type="button" onClick={props.onAsk} className="flex items-center gap-2 rounded-full border border-line px-5 text-lg text-plate hover:bg-board">
+        {t("ask")}
+      </button>
+    </div>
+  );
+}
