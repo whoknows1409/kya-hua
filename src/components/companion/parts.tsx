@@ -244,7 +244,10 @@ export function Rope(props: {
         </span>
       </div>
       {props.children && <details className="mt-1">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-chalk">{t("estimatedChance", { team: teamName(props.yourTeam, props.lang) })}</summary>
+        {/* name whoever is ahead, in words: the flags and two numbers alone don't say it */}
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-chalk">
+          {t("estimatedChance", { team: teamName(you >= 50 ? props.yourTeam : props.theirTeam, props.lang) })}: {Math.max(you, 100 - you)}%
+        </summary>
         <p className="mb-3 text-sm leading-snug text-chalk">{t("chanceHint")}</p>
         {props.children}
       </details>}
