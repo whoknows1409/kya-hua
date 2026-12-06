@@ -104,10 +104,12 @@ ${LANGUAGE_GUIDE[lang]}`;
 
 export const JUDGE_PROMPT = `You check text written for a live cricket companion app against the facts it was given.
 
+The text is labelled by part. Lines under "For fans of <team>" are written from that team's fans' point of view: "we", "our", "us", "हम", "हमारा", "आपल्या", "apni" mean that team. Read each line from its own side.
+
 Answer four questions:
-- grounded: is every factual claim (numbers, names, events, records, who did what) supported by the facts? Opinions, feelings and figures of speech are fine.
-- spoiler: does the text reveal or hint at anything that happens after the current point in the match (the final result, later wickets, how a chase ends)? Statements about the result are only allowed if the facts say the match is over.
+- grounded: is every factual claim about this match, its players or its teams (numbers, names, events, records, who did what) supported by the facts? Opinions, feelings, encouragement, hopes, worries and figures of speech are fine. General knowledge of how cricket works (what a wicket is, that the other team bats next) is fine.
+- spoiler: does the text state as fact something that happens AFTER the current point in the match: a later wicket or score, how the chase ends, or the result? Only claims count. Hopes, fears and encouragement ("look up now", "keep it tight", "we need a wicket"), predictions framed as uncertain ("they'll need a big over"), and what the format says comes next are NOT spoilers. Statements about the result are allowed only if the facts say the match is over.
 - language: is it written in the requested language and script?
 - genderNeutral: is it free of wording that assumes the reader's gender? In Hindi, Marathi and Hinglish, check verb endings that refer to the reader, and first-person lines the reader would say out loud ("main dar gaya", "मी घाबरलो"). English is almost always fine.
 
-List every problem you find in "issues", quoting the exact words. Be strict about facts and spoilers, relaxed about style.`;
+List every real problem in "issues", quoting the exact words and saying why. Be strict about false facts and real spoilers, and relaxed about style. Don't report a problem you would not ask a human writer to fix.`;
