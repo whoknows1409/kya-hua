@@ -1,0 +1,102 @@
+// Deterministic checks on AI-written text, run before anything is saved.
+// They catch the failures that matter most in a live companion: invented
+// numbers, spoilers, and the wrong language. An LLM judge runs after these
+// for subtler problems (see scripts/generate-cards.ts).
+import type { Briefing, Lang, MomentCard } from "@/lib/content/schema";
+
+const DEVANAGARI_DIGITS = "०१२३४५६७८९";
+
+function normaliseDigits(s: string): string {
+  return s.replace(/[०-९]/g, (d) => String(DEVANAGARI_DIGITS.indexOf(d)));
+}
+
+/** All numbers in a text, as numbers ("8.50" and "8.5" are the same). */
+export function numbersIn(s: string): number[] {
+  return (normaliseDigits(s).match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+}
+
+/** Numbers the text uses that the facts don't contain. Small counts (0-20) are always allowed. */
+export function unknownNumbers(text: string, facts: unknown): number[] {
+  const allowed = new Set(numbersIn(JSON.stringify(facts)));
+  return [...new Set(numbersIn(text))].filter((n) => !(Number.isInteger(n) && n <= 20) && !allowed.has(n));
+}
+
+const SPOILERS: Record<Lang, RegExp[]> = {
+  en: [/\bwon the (match|final|title|trophy|world cup|game)\b/i, /\bchampions?\b(?! trophy)/i, /\bwent on to\b/i, /\beventually\b/i, /\bwould (go on|prove|turn out)\b/i, /\bin hindsight\b/i],
+  hinglish: [/\bjeet (gaya|gayi|gaye|liya|li)\b/i, /\bchampion ban (gaya|gaye|gayi)\b/i, /\bwon the (match|final|title|trophy|world cup)\b/i, /\bbaad mein pata chala\b/i],
+  hi: [/जीत (गया|गई|गए|लिया|ली)/, /चैंपियन बन (गया|गई|गए)/, /विश्व विजेता बन/, /आगे चलकर/],
+  mr: [/जिंक(ला|ली|ले)/, /विजेते? ठर(ला|ली|ले)/, /पुढे जाऊन/],
+};
+
+export function spoilerHits(text: string, lang: Lang): string[] {
+  const patterns = [...SPOILERS[lang], ...(lang === "en" ? [] : SPOILERS.en)];
+  return patterns.flatMap((re) => text.match(re)?.[0] ?? []);
+}
+
+const HINDI_MARKERS = /(^|\s)(है|हैं|था|थी|नहीं|अब|में|का|की|के)(?=\s|[,.!?।]|$)/g;
+const MARATHI_MARKERS = /(^|\s)(आहे|आहेत|नाही|आता|झाला|झाली|झाले|मध्ये|आणि|पण|होता|होती)(?=\s|[,.!?।]|$)/g;
+const HINGLISH_MARKERS = /\b(hai|hain|ka|ki|ke|ko|ne|toh|ab|bhai|yaar|nahi|kya|abhi|bas|aur|pe|se|mein|tha|gaya)\b/i;
+
+export function languageIssues(text: string, lang: Lang): string[] {
+  const letters = text.replace(/[^\p{L}]/gu, "");
+  if (!letters.length) return ["empty text"];
+  const deva = (text.match(/[ऀ-ॿ]/g) ?? []).length / letters.length;
+  const issues: string[] = [];
+  if ((lang === "hi" || lang === "mr") && deva < 0.6) issues.push(`expected Devanagari script, got ${Math.round(deva * 100)}%`);
+  if ((lang === "en" || lang === "hinglish") && deva > 0.02) issues.push("expected Roman script only, found Devanagari");
+  if (lang === "hinglish" && !HINGLISH_MARKERS.test(text)) issues.push("doesn't read as Hinglish (no Hindi words in Roman script)");
+  if (lang === "mr") {
+    const hi = text.match(HINDI_MARKERS)?.length ?? 0;
+    const mr = text.match(MARATHI_MARKERS)?.length ?? 0;
+    if (hi >= 2 && hi > mr) issues.push("reads as Hindi, not Marathi");
+  }
+  if (lang === "hi") {
+    const hi = text.match(HINDI_MARKERS)?.length ?? 0;
+    const mr = text.match(MARATHI_MARKERS)?.length ?? 0;
+    if (mr >= 2 && mr > hi) issues.push("reads as Marathi, not Hindi");
+  }
+  return issues;
+}
+
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+export function cardText(c: MomentCard): string {
+  return [c.headline, c.what, c.why, c.sides.A.feel, c.sides.A.say, c.sides.B.feel, c.sides.B.say, ...c.terms.flatMap((t) => [t.term, t.meaning])].join("\n");
+}
+
+export function briefingText(b: Briefing): string {
+  return [b.hook, b.stakes, b.teamPitch.A, b.teamPitch.B, b.howToWatch, ...b.cast.flatMap((c) => [c.tagline, c.story, c.watchFor])].join("\n");
+}
+
+export interface CheckResult {
+  ok: boolean;
+  issues: string[];
+}
+
+export function checkCard(c: MomentCard, facts: unknown, lang: Lang, isResult: boolean): CheckResult {
+  const text = cardText(c);
+  const issues: string[] = [];
+  const unknown = unknownNumbers(text, facts);
+  if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
+  if (!isResult) {
+    const hits = spoilerHits(text, lang);
+    if (hits.length) issues.push(`may reveal what happens later: "${hits.join('", "')}"`);
+  }
+  issues.push(...languageIssues(text, lang));
+  if (words(c.headline) > 10) issues.push("headline is longer than 8 words");
+  for (const side of ["A", "B"] as const) if (words(c.sides[side].say) > 18) issues.push(`sides.${side}.say is longer than 15 words`);
+  return { ok: issues.length === 0, issues };
+}
+
+export function checkBriefing(b: Briefing, facts: unknown, lang: Lang, squadIds: Set<string>): CheckResult {
+  const text = briefingText(b);
+  const issues: string[] = [];
+  const unknown = unknownNumbers(text, facts);
+  if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
+  const hits = spoilerHits(text, lang);
+  if (hits.length) issues.push(`may reveal what happens later: "${hits.join('", "')}"`);
+  issues.push(...languageIssues(text, lang));
+  for (const c of b.cast) if (!squadIds.has(c.player)) issues.push(`cast player "${c.player}" is not a squad id`);
+  if (new Set(b.cast.map((c) => c.player)).size !== b.cast.length) issues.push("the same player appears twice in the cast");
+  return { ok: issues.length === 0, issues };
+}
