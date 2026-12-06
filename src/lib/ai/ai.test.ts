@@ -47,6 +47,7 @@ describe("checks", () => {
     expect(unknownNumbers("South Africa need 30 from 30, India down to 11%", facts)).toEqual([]);
     expect(unknownNumbers("Klaasen has 7 sixes and 52 runs", facts)).toEqual([52]);
     expect(unknownNumbers("दक्षिण अफ्रीका को ३० रन चाहिए", facts)).toEqual([]);
+    expect(unknownNumbers("only 2 fielders outside the 30-yard circle", { score: "45/3" })).toEqual([]);
   });
 
   it("spots spoilers in each language", () => {

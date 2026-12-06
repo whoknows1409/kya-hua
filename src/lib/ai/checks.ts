@@ -15,9 +15,12 @@ export function numbersIn(s: string): number[] {
   return (normaliseDigits(s).match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 }
 
+/** Numbers every cricket fan knows: the 22-yard pitch, the 30-yard circle, fifties and hundreds. */
+const CRICKET_CONSTANTS = [22, 30, 50, 100];
+
 /** Numbers the text uses that the facts don't contain. Small counts (0-20) are always allowed. */
 export function unknownNumbers(text: string, facts: unknown): number[] {
-  const allowed = new Set(numbersIn(JSON.stringify(facts)));
+  const allowed = new Set([...numbersIn(JSON.stringify(facts)), ...CRICKET_CONSTANTS]);
   return [...new Set(numbersIn(text))].filter((n) => !(Number.isInteger(n) && n <= 20) && !allowed.has(n));
 }
 
