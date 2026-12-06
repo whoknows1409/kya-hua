@@ -123,7 +123,7 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
         <p className="text-lg font-semibold leading-snug">{lead}</p>
         <p className="mt-1 text-sm text-chalk">{context.score}</p>
         <div className="flex flex-wrap items-center gap-x-4 text-sm text-chalk">
-          <span>{t("overs", { o: oversText(b.legalBalls) })}</span>
+          <span>{context.overs}</span>
           <button type="button" onClick={onExplain} className="min-h-11 underline underline-offset-4 hover:text-plate">
             {t("scoreDetails")}
           </button>

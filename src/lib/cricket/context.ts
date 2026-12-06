@@ -12,7 +12,8 @@ export function matchContext(timeline: Timeline, at: number, lang: Lang) {
   const margin = timeline.result.margin.match(/(\d+)\s+(runs?|wickets?)/);
   const result = finished ? (margin ? t(margin[2].startsWith("run") ? "resultWinRuns" : "resultWinWickets", { team: winner, n: margin[1] }) : `${winner} — ${timeline.result.margin}`) : "";
   const score = ball ? t("scorePlain", { runs: ball.score, out: ball.wickets, left: Math.max(0, 10 - ball.wickets) }) : "";
-  const overs = ball ? t("ballsPlayed", { overs: Math.floor(ball.legalBalls / 6), balls: ball.legalBalls % 6 }) : "";
+  // plain words, not "15.4": "15 overs and 4 balls played", or "15 overs played" at the end of an over
+  const overs = !ball ? "" : ball.legalBalls % 6 ? t("ballsPlayed", { overs: Math.floor(ball.legalBalls / 6), balls: ball.legalBalls % 6 }) : t("oversPlayed", { overs: ball.legalBalls / 6 });
   const inningsOver = ball?.inning === 1 && timeline.balls[ball.i + 1]?.inning === 2;
   const situation = result || (ball?.inning === 2 ? t("need", { team: batting, runs: Math.max(0, ball.runsNeeded ?? 0), balls: ball.ballsLeft }) : inningsOver ? `${t("inningsBreak")}. ${t("target", { n: timeline.target })}` : ball ? t("batting", { team: batting }) : t("beforeStart"));
   const wpA = ball?.wpA ?? timeline.wpStart;

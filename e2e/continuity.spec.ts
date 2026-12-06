@@ -20,12 +20,12 @@ test("preferences preserve ball, pause state, speed and reload position", async 
   await expect(page.getByRole("button", { name: "बहुत तेज़", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "चलाएँ", exact: true })).toBeVisible();
-  await expect(page.getByText("15.4 ओवर", { exact: true })).toBeVisible();
+  await expect(page.getByText("15 ओवर और 4 गेंदें पूरी", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "बहुत तेज़", exact: true })).toBeVisible();
   await page.goto("/");
   await page.getByRole("button", { name: "अपना रीप्ले जारी रखें", exact: true }).click();
   await expect(page).toHaveURL(/lang=hi.*t=223/);
-  await expect(page.getByText("15.4 ओवर", { exact: true })).toBeVisible();
+  await expect(page.getByText("15 ओवर और 4 गेंदें पूरी", { exact: true })).toBeVisible();
 });
 
 test("catch-up snapshots one interval while replay advances", async ({ page }) => {

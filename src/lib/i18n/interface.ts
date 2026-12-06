@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/content/schema";
 // Product UI copy kept separate from the generated match stories.
 export const UI_COPY: Record<Lang, Record<string, string>> = {
   en: {
+  "oversPlayed": "{overs} overs played",
   "ch_powerplay": "Powerplay done",
   "inningsBatting": "{team} batting (1st innings)",
   "inningsChasing": "{team} chasing (2nd innings)",
@@ -54,6 +55,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "Personalize explanations (optional)"
 },
   hi: {
+  "oversPlayed": "{overs} ओवर पूरे",
   "ch_powerplay": "पावरप्ले खत्म",
   "inningsBatting": "{team} की बैटिंग (पहली पारी)",
   "inningsChasing": "{team} की बैटिंग, लक्ष्य का पीछा (दूसरी पारी)",
@@ -105,6 +107,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समझाने का अंदाज़ चुनें (वैकल्पिक)"
 },
   mr: {
+  "oversPlayed": "{overs} ओव्हर झाल्या",
   "ch_powerplay": "पॉवरप्ले संपला",
   "inningsBatting": "{team}ची बॅटिंग (पहिला डाव)",
   "inningsChasing": "{team}ची बॅटिंग, लक्ष्याचा पाठलाग (दुसरा डाव)",
@@ -156,6 +159,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समजावण्याची पद्धत निवडा (ऐच्छिक)"
 },
   hinglish: {
+  "oversPlayed": "{overs} overs ho gaye",
   "ch_powerplay": "Powerplay khatam",
   "inningsBatting": "{team} ki batting (1st innings)",
   "inningsChasing": "{team} ka chase (2nd innings)",
