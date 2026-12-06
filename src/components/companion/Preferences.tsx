@@ -22,13 +22,13 @@ export function Preferences({ profile, teams, onSave, t }: { profile: Profile; t
       </label>
       <label className="block" htmlFor={`${id}-side`}>{t("teamQ")}
         <select id={`${id}-side`} className={field} value={draft.side} onChange={(e) => setDraft({ ...draft, side: e.target.value as Profile["side"] })}>
-          {teams.map((team, i) => <option key={team} value={i === 0 ? "A" : "B"}>{teamName(team, profile.lang)}</option>)}
+          {teams.map((team, i) => <option key={team} value={i === 0 ? "A" : "B"}>{teamName(team, draft.lang)}</option>)}
         </select>
       </label>
       <label className="block" htmlFor={`${id}-interest`}>{t("interestQ")}
         <select id={`${id}-interest`} className={field} value={draft.interest ?? ""} onChange={(e) => setDraft({ ...draft, interest: (e.target.value || undefined) as Profile["interest"] })}>
           <option value="">{t("noInterest")}</option>
-          {INTERESTS.map((interest) => <option key={interest} value={interest}>{INTEREST_NAMES[profile.lang][interest]}</option>)}
+          {INTERESTS.map((interest) => <option key={interest} value={interest}>{INTEREST_NAMES[draft.lang][interest]}</option>)}
         </select>
       </label>
       <button type="submit" className="min-h-12 w-full rounded-full bg-marigold px-5 font-semibold text-pitch">{t("savePreferences")}</button>

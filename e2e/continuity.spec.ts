@@ -12,6 +12,8 @@ test("preferences preserve ball, pause state, speed and reload position", async 
   await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Preferences", exact: true }).click();
   await page.getByLabel("Pick your language").selectOption("hi");
+  // the lists follow the language being picked, before saving
+  await expect(page.getByLabel("Who are you with tonight?").locator("option").first()).toHaveText("भारत");
   await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await expect(page).toHaveURL(/lang=hi.*t=223/);
   await expect(page.getByRole("button", { name: "चलाएँ", exact: true })).toBeVisible();
