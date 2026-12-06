@@ -1,3 +1,24 @@
 {
- "status": "not-run"
+ "status": "done",
+ "cards": 45,
+ "expectedCards": 640,
+ "briefings": 4,
+ "variants": 16,
+ "models": {
+  "gen": "gemini-3.5-flash",
+  "judge": "gemini-3.5-flash"
+ },
+ "lastRun": {
+  "finishedAt": "2026-12-06T09:15:38.928Z",
+  "minutes": 1.2,
+  "models": {
+   "gen": "gemini-3.5-flash",
+   "judge": "gemini-3.5-flash"
+  },
+  "items": 24,
+  "passed": 24,
+  "passedFirstTry": 20,
+  "fixedAfterFeedback": 4,
+  "failed": 0
+ }
 }

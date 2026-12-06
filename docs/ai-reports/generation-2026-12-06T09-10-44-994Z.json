@@ -1,0 +1,135 @@
+{
+ "finishedAt": "2026-12-06T09:10:44.994Z",
+ "minutes": 1.4,
+ "models": {
+  "gen": "gemini-3.5-flash",
+  "judge": "gemini-3.5-flash"
+ },
+ "items": 26,
+ "passed": 14,
+ "passedFirstTry": 10,
+ "fixedAfterFeedback": 4,
+ "failed": [
+  {
+   "variant": "1415755/en.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "South Africa are bowling first, let us keep it tight from the very first ball."
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Pehle bowling karke India ko kam score par rokna hamare liye acha rahega."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "uses Devanagari digits: write numbers with 0-9"
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "not grounded in the facts",
+    " absolute claim 'पहला फाइनल है हमारा' is untrue for India (India won T20 WC 2007, 2013 Champions Trophy, 2023 ODI WC final, etc. South Africa is playing their first final, not India)."
+   ]
+  },
+  {
+   "variant": "1415755/en.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Look up right now, India are off to a flying start in over 1.",
+    "Look up from your screen, South Africa need to quieten this Indian start."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "The text mentions future actions/commentary beyond the current moment: 'नक्कीच चिंताजनक सुरुवात आहे, पण अजून पूर्ण सामना बाकी आहे.'"
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    " formulation."
+   ]
+  },
+  {
+   "variant": "1415755/en.new",
+   "item": "wicket-9",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Look up now! Losing our captain so early is a major setback."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "wicket-11",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "The text states 'विराट कोहलीवर सगळी जबाबदारी आहे' (all responsibility is now on Virat Kohli), but another batter will be coming out to join Kohli to form a partnership."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "four-21",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "SPOILER: Text claims 'आता मोठी धावसंख्या होईल!' predicting/hinting at a large total, which goes beyond the current moment facts."
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "wicket-26",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "The commentary asks the user to 'मुस्कुराओ' (smile) despite India losing 3 wickets in a crucial World Cup final, which spoils/implies a post-facto perspective or inappropriate tone, but more importantly, 'फोन साइड रखो और मुस्कुराओ' is an unusual instruction given the context."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "wicket-26",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "not grounded in the facts",
+    "reveals what happens later",
+    "\"टीव्हीकडेच पाहा, आपल्या बॉलर्सनी जोरदार सुरुवात केली आहे!\": India is batting in the first innings, so India's bowlers have not started bowling yet."
+   ]
+  }
+ ]
+}

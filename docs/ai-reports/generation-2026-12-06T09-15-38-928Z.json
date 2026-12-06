@@ -1,0 +1,13 @@
+{
+ "finishedAt": "2026-12-06T09:15:38.928Z",
+ "minutes": 1.2,
+ "models": {
+  "gen": "gemini-3.5-flash",
+  "judge": "gemini-3.5-flash"
+ },
+ "items": 24,
+ "passed": 24,
+ "passedFirstTry": 20,
+ "fixedAfterFeedback": 4,
+ "failed": []
+}

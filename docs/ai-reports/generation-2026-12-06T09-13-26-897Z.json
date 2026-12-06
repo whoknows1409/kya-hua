@@ -1,0 +1,162 @@
+{
+ "finishedAt": "2026-12-06T09:13:26.897Z",
+ "minutes": 1.7,
+ "models": {
+  "gen": "gemini-3.5-flash",
+  "judge": "gemini-3.5-flash"
+ },
+ "items": 24,
+ "passed": 9,
+ "passedFirstTry": 3,
+ "fixedAfterFeedback": 6,
+ "failed": [
+  {
+   "variant": "1415755/hi.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "The text states 'साउथ अफ्रीका की जीत की संभावना 51% और भारत की 49% के साथ मुकाबला एकदम बराबरी का लग रहा है' (South Africa win chance 51%, India 49%), but the match hasn't started yet and giving specific win chances based on the model in text can be seen as claiming prediction as fact/spoiler depending on context, or simply hallucination if not presented clearly, but specifically checking for spoiler: win chance before match start is from conditions/thisMoment. Wait, is it a spoiler? No, win chance is before match start."
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Grounding / Spoiler issue: 'Jeetne waali team trophy apne ghar le jayegi' implies South Africa (if they win) taking it 'ghar', but the final is taking place at a neutral venue (Barbados), not in South Africa or India."
+   ]
+  },
+  {
+   "variant": "1415755/en.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Line for fans of South Africa: \"It's South Africa's first ever final\" claims this is their first ever final overall, but facts specify it is their first appearance in a *men's* World Cup final."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "start--1",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later"
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "uses numbers that are not in the facts: 30"
+   ]
+  },
+  {
+   "variant": "1415755/en.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later"
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "six-44",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Why it matters: '3 wickets jaldi girne ke baad India ka score 57/3 ho gaya hai' - the score was 57/3 before this ball, but after this six it is 63/3."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "big_over-5",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "What happened: 'पहिल्याच ओव्हरमध्ये मार्को यान्सनच्या बॉलवर विराटने 3 चौकार मारून 15 रन काढले.' states that Kohli scored 15 runs in the first over, but Kohli scored 14 runs (Rohit scored 1 run)."
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "wicket-26",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "uses numbers that are not in the facts: 30"
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "six-51",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "The text says the score became 68/3 after the six (9.4), but the scoreboard shows 68/3 was the score after 8.4 overs (before this ball)."
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "powerplay_end-35",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Headline: 'पावरप्ले खत्म, भारत का स्कोर 45/3' contains digits '45/3' which is fine, but please check for any spoiler content.",
+    "No factual errors found, but spoiler check: all details are current."
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "wicket-84",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Quinton de Kock ka kya shandar throw tha: The facts state Axar Patel was run out by Quinton de Kock (who is the wicketkeeper), but it does not mention a 'shandar throw'."
+   ]
+  },
+  {
+   "variant": "1415755/mr.new",
+   "item": "wicket-26",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "Headline: सूर्यकुमार यादव आऊट, भारताला तिसरा मोठा धक्का! (Spoiler: states the result of the wicket that just occurred in the title)"
+   ]
+  },
+  {
+   "variant": "1415755/hinglish.new",
+   "item": "six-88",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "reveals what happens later",
+    "wrong language or script",
+    "Why it matters: Claiming 'India ki jeetne ki umeed 59% se badhkar 63% ho gayi hai' (India's chance of winning increased from 59% to 63%) presents win probability changes during the 15th over of the first innings as actual victory chance/outcome.",
+    "For fans of South Africa: Written as 'mah माहौल' combining Roman script with Devanagari script, breaking the rule to use Roman (English) letters only."
+   ]
+  },
+  {
+   "variant": "1415755/hi.new",
+   "item": "six-51",
+   "attempts": 3,
+   "passed": false,
+   "issues": [
+    "uses numbers that are not in the facts: 74"
+   ]
+  }
+ ]
+}
