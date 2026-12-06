@@ -1,0 +1,221 @@
+{
+ "matchId": "1415719",
+ "lang": "hinglish",
+ "level": "new",
+ "model": "gemini-3.5-flash",
+ "generatedAt": "2026-12-06T09:41:04.728Z",
+ "briefing": null,
+ "cards": {
+  "six-2": {
+   "headline": "Rohit Sharma Hits Shaheen For A Six!",
+   "what": "Shaheen Shah Afridi ki tisri ball par Rohit Sharma ne ek zabardast six maar diya.",
+   "why": "Match ke pehle hi over mein six maar kar India ne achhi shuruaat kar di hai. Is ek shot se India ka win chance 50% se badh kar 56% ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhod kar TV dekho, captain ne pehle hi over mein shandaar six lagaya hai!",
+     "say": "Wah Rohit! Pehle hi over mein Shaheen ko six maar diya!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Tension mat lo, abhi toh innings ki shuruaat hi hui hai.",
+     "say": "Koi baat nahi, Shaheen Agli ball par kamal karega."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "Jab batter ball ko boundary ke bahar bina zameen chhuye bhejta hai, toh 6 runs milte hain."
+    }
+   ]
+  },
+  "wicket-8": {
+   "headline": "Virat Kohli Is Out! Pakistan Strike Early",
+   "what": "Virat Kohli was caught by Usman Khan off Naseem Shah's bowling for 4 runs.",
+   "why": "This is a big moment for Pakistan. India's win chance dropped 10 percentage points from 58% to 48%, giving Pakistan the edge at 52%.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Phone rakho aur screen par dekho, Virat out ho gaye hain.",
+     "say": "Virat jaldi out ho gaye, ab Rohit ko sambhalna padega."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up now! Pakistan ko sabse bada wicket mil gaya hai.",
+     "say": "Naseem Shah ne Virat Kohli ko out kar diya, maza aa gaya!"
+    }
+   },
+   "terms": [
+    {
+     "term": "wicket",
+     "meaning": "Jab koi batter out ho jata hai, use cricket mein wicket girna kehte hain."
+    }
+   ]
+  },
+  "wicket-16": {
+   "headline": "Rohit Out! Shaheen Strikes A Massive Blow",
+   "what": "Shaheen Shah Afridi outfoxed Rohit Sharma, who got caught by Haris Rauf for 13 runs.",
+   "why": "This is a huge 10 percentage point swing towards Pakistan, leaving India at 19/2 early in the Powerplay. With both openers back in the pavilion, Pakistan now have a 58% win chance.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone side pe rakho, India mushkil mein dikh rahi hai.",
+     "say": "Dono openers jaldi out ho gaye, ab serious partnership chahiye."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up and celebrate, Pakistan back-to-back wickets le chuki hai!",
+     "say": "Shaheen ne Rohit ko bhi out kar diya, kya shandar start hai!"
+    }
+   },
+   "terms": [
+    {
+     "term": "Powerplay",
+     "meaning": "The first 6 overs of an innings where only 2 fielders can stand outside the inner circle, making it easier to hit boundaries."
+    }
+   ]
+  },
+  "big_over-19": {
+   "headline": "Shaheen Stuns India With Rohit's Big Wicket!",
+   "what": "Shaheen Shah Afridi gave away just 1 run and took the huge wicket of Rohit Sharma in a brilliant 3rd over.",
+   "why": "India are now 20/2 in 3 overs, losing both top openers early. This 12 percentage point swing pushes Pakistan's win chance up to 58%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone side pe rakho, India mushkil mein hai aur agle overs bohot important hain.",
+     "say": "Rohit bhi chala gaya, ab Pant aur Axar ko sambhal ke khelna hoga."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Screen pe dekho! Shaheen ne Pakistan ko match mein aage kar diya hai.",
+     "say": "Shaheen ne Rohit ko out kar diya, maza aa gaya!"
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "A delivery where the batter fails to score any runs."
+    },
+    {
+     "term": "WICKET",
+     "meaning": "When a batter gets out and has to leave the field, like Rohit in this over."
+    }
+   ]
+  },
+  "six-27": {
+   "headline": "Axar Patel Ka Shaheen Par Bada Six!",
+   "what": "Shaheen Shah Afridi ki ball par Axar Patel ne six maar diya.",
+   "why": "Is six ke baad India ki jeet ki chance 47% se badhkar 54% ho gayi hai. Early wickets girne ke baad India ka score 34/2 hai aur yeh runs pressure kam kar rahe hain.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone chhodkar dekho, Axar ka yeh shot momentum badal sakta hai!",
+     "say": "Axar ne kya shaandar six mara hai, ab run rate badhega!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Shaheen ne is over mein runs diye hain, thoda tense moment hai.",
+     "say": "Shaheen ko runs roknay padenge, wicket ki zaroorat hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "Jab batter ball ko bina zameen par tappe khaye boundary ke bahar bhejta hai, toh 6 runs milte hain."
+    }
+   ]
+  },
+  "big_over-31": {
+   "headline": "Shaheen Ke Over Se Aaye 14 Runs!",
+   "what": "Shaheen Shah Afridi ke is 5th over mein India ne 14 runs banaye bina koi wicket khoye.",
+   "why": "2 wickets jaldi girne ke baad ye bada over India ke liye bahut zaroori tha. Is over ki wajah se India ka win chance 43% se badhkar 56% ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Screen par wapas dekho, India ne counter-attack shuru kar diya hai!",
+     "say": "Ye over zabardast tha, ab match mein wapas aane ka mauka mil gaya hai."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Thoda tension ka mahaul hai, Pakistan ne ek mehenga over de diya hai.",
+     "say": "Shaheen ka ye over mehenga chala gaya, ek aur wicket ki zaroorat hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "over",
+     "meaning": "6 legal balls bowled consecutively by one bowler in cricket."
+    }
+   ]
+  },
+  "powerplay_end-37": {
+   "headline": "First 6 Overs Done: India 50/2",
+   "what": "India ended their 6-over powerplay at 50 runs for the loss of 2 wickets.",
+   "why": "After losing 2 early wickets, India rebuilt nicely to reach 50/2, keeping their win chance solid at 65%. With fielders now spreading out, scoring runs will get trickier.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone side pe rakho, match control mein lag raha hai.",
+     "say": "Do wickets ke baad bhi 50 runs accha total hai powerplay mein."
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Aankhein screen par rakho, ab boundary rokna zaroori hai.",
+     "say": "Do wickets toh le liye, ab inka run rate rokna padega."
+    }
+   },
+   "terms": [
+    {
+     "term": "powerplay",
+     "meaning": "The first 6 overs of the match where only 2 fielders can stand outside the inner circle."
+    }
+   ]
+  },
+  "wicket-48": {
+   "headline": "Naseem Shah Cleans Up Axar Patel!",
+   "what": "Naseem Shah bowled Axar Patel for 20 runs in over 8.",
+   "why": "India 58/3 par aa gayi hai aur Pakistan ki jeetne ki umeed 32% se badh kar 40% ho gayi hai.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Phone side pe rakho, teen wickets gir chuki hain aur tension badh gayi hai.",
+     "say": "Axar out ho gaya, ab Pant ko aakhir tak tikna padega."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Dekhna shuru karo! Naseem ne doosra wicket lekar match mein vaapsi karayi hai.",
+     "say": "Naseem ne kya wicket liya hai, ab India par pressure banega!"
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "Jab bowler ki phenki hui ball seedhe stumps par lagti hai aur batter out ho jata hai."
+    }
+   ]
+  },
+  "wicket-83": {
+   "headline": "Naseem Shah Strikes Again, Dube Caught!",
+   "what": "Naseem Shah took a quick catch off his own bowling to get Shivam Dube out.",
+   "why": "India is now 95/5 in over 14, losing half their team. Pakistan's win chance improved by 6 percentage points up to 36%, putting pressure on India's remaining batters.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone side pe rakho, India ke 5 wickets gir chuke hain aur tense maahol hai.",
+     "say": "Wickets lagataar gir rahe hain, ab Pant ko aakhri tak tikna padega."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Match mein waapasi ho rahi hai, TV par nazrein jamaaye rakho!",
+     "say": "Naseem Shah kya bowling kar raha hai, 3 wickets le liye!"
+    }
+   },
+   "terms": [
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out and has to leave the field; a team gets 10 wickets in an innings."
+    }
+   ]
+  }
+ }
+}
