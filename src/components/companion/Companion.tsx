@@ -19,6 +19,7 @@ import { Briefing } from "./Briefing";
 import { FeedItem } from "./Feed";
 import { GuideBackdrop, GuideCallout, guideSeen, lift, markGuideSeen, type GuideStep } from "./Guide";
 import { Dock, ReplayBar, Rope, ScoreStrip } from "./parts";
+import { Recap, type MatchTerm } from "./Recap";
 import { StoryLine } from "./StoryLine";
 import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
 import { useCards } from "./useCards";
@@ -131,8 +132,8 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
 
   const visible = useMemo(() => told.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [told, pos, started]);
   const missed = useMemo(() => told.filter((m) => m.at > seenAt && m.at <= pos), [told, seenAt, pos]);
-  // the newest real card stays open, even when a stage divider ("last 5 overs") came after it
-  const newestCard = visible.find((m) => !STRUCTURAL.has(m.kind) || m.kind === "result")?.id;
+  // the newest ball card stays open, even after a stage divider; at full time the recap tells the result
+  const newestCard = visible.find((m) => !STRUCTURAL.has(m.kind))?.id;
 
   // buzz and flash when something big happens while the replay plays
   useEffect(() => {
@@ -219,12 +220,16 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
   };
   const catchupMissed = useMemo(() => catchup ? biggest(told.filter((m) => m.at > catchup.from && m.at <= catchup.to), 6).map((mo) => ({ mo, card: cardFor(mo) })) : [], [catchup, told, cardFor]);
 
-  const learned = useMemo(() => {
+  // terms the cards explained, offered (not claimed as learned) at full time
+  const matchTerms = useMemo<MatchTerm[]>(() => {
     if (!finished) return [];
-    const seen = new Map<string, string>();
-    for (const mo of told) for (const term of cardFor(mo).terms) if (!seen.has(term.term.toLowerCase())) seen.set(term.term.toLowerCase(), term.term);
+    const seen = new Map<string, MatchTerm>();
+    for (const mo of told) for (const term of cardFor(mo).terms) if (!seen.has(term.term.toLowerCase())) seen.set(term.term.toLowerCase(), term);
     return [...seen.values()];
   }, [finished, told, cardFor]);
+  const resultMoment = finished ? told.find((m) => m.kind === "result") : undefined;
+  // at full time the recap tells the result first, so the feed doesn't repeat it
+  const feed = resultMoment ? visible.filter((m) => m !== resultMoment) : visible;
 
 
   return (
@@ -267,41 +272,25 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
           <main className={`scroll-quiet flex-1 overflow-y-auto ${lift(guide === 2)}`}>
             {guide === 2 && <GuideCallout step={2} t={t} onNext={nextGuide} onDone={finishGuide} />}
             {finished && (
-              <section className="border-b border-line px-4 py-5">
-                <h2 className="font-display text-3xl text-chalk">{t("storyTitle")}</h2>
-                <p className="text-sm text-chalk">{t("storyHint")}</p>
-                <div className="mt-3">
-                  <StoryLine timeline={timeline} pos={pos} side={profile.side} height={110} label={t("storyAria")} axis={[t("storyStart"), t("inningsBreak"), t("storyEnd")]} />
-                </div>
-                <h2 className="mt-6 font-display text-3xl text-chalk">{t("learned")}</h2>
-                {learned.length > 0 && (
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {learned.map((term) => (
-                      <li key={term} className="plate px-2 py-0.5 font-semibold">
-                        {term}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <button type="button" onClick={() => setSheet("share")} className="rounded-full bg-marigold px-5 py-2 font-semibold text-pitch">
-                    {t("share")}
-                  </button>
-                  {otherMatchId && (
-                    <Link href={`/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}`} className="rounded-full border border-line px-5 py-2 text-plate hover:bg-board">
-                      {t("watchOther")}
-                    </Link>
-                  )}
-                </div>
-              </section>
+              <Recap
+                timeline={timeline}
+                pos={pos}
+                profile={profile}
+                flag={flags[timeline.result.winner] ?? ""}
+                t={t}
+                resultCard={resultMoment ? cardFor(resultMoment) : undefined}
+                terms={matchTerms}
+                onShare={() => setSheet("share")}
+                otherHref={otherMatchId ? `/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}` : null}
+              />
             )}
             {loadingCards ? (
               <FeedPlaceholder />
-            ) : visible.length === 0 ? (
+            ) : feed.length === 0 ? (
               <p className="p-6 text-chalk">{t("emptyFeed")}</p>
             ) : (
               <ol>
-                {visible.map((mo, k) => (
+                {feed.map((mo, k) => (
                   <FeedItem
                     key={mo.id}
                     mo={mo}
