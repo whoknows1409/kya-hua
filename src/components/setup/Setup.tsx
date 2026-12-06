@@ -3,21 +3,20 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { INTERESTS, LANGS, type CardSet, type Interest, type Lang, type Level, type Side } from "@/lib/content/schema";
-import { INTEREST_NAMES, LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
+import { LANGS, type CardSet, type Lang, type Level, type Side } from "@/lib/content/schema";
+import { LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
 import type { MatchSummary } from "@/lib/match/registry";
 import { clearResume, saveProfile, useResume } from "@/lib/client/session";
 import { watchUrl } from "@/lib/content/profile";
 
-type Step = "lang" | "match" | "level" | "team" | "interest";
-const STEPS: Step[] = ["lang", "match", "level", "team", "interest"];
+type Step = "lang" | "match" | "level" | "team";
+const STEPS: Step[] = ["lang", "match", "level", "team"];
 
 interface Draft {
   lang?: Lang;
   matchId?: string;
   level?: Level;
   side?: Side;
-  interest?: Interest;
 }
 
 function Row({ onClick, children, selected }: { onClick: () => void; children: React.ReactNode; selected?: boolean }) {
@@ -64,12 +63,12 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
     if (next) setStep(next);
   };
 
-  const finish = (interest?: Interest) => {
-    const final = { ...draft, interest };
-    if (!final.matchId || !final.side || !final.level) return;
-    saveProfile({ ...final, matchId: final.matchId, side: final.side, level: final.level, lang: final.lang ?? "en" });
-    const q = new URLSearchParams({ side: final.side, lang: final.lang ?? "en", level: final.level });
-    if (interest) q.set("interest", interest);
+  // choosing a side is the last step: go straight to the match
+  const finish = (side: Side) => {
+    const final = { ...draft, side };
+    if (!final.matchId || !final.level) return;
+    saveProfile({ matchId: final.matchId, side, level: final.level, lang: final.lang ?? "en" });
+    const q = new URLSearchParams({ side, lang: final.lang ?? "en", level: final.level });
     router.push(`/watch/${final.matchId}?${q}`);
   };
 
@@ -169,7 +168,7 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => choose({ side: s }, "interest")}
+                    onClick={() => finish(s)}
                     className={`flex min-h-44 flex-col items-start justify-between rounded-md border p-4 text-left transition-colors ${draft.side === s ? "border-marigold bg-board" : "border-line hover:bg-board/60"}`}
                   >
                     <span className="text-5xl" aria-hidden>
@@ -183,45 +182,12 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={() => choose({ side: "A" }, "interest")} className="mt-5 text-chalk underline underline-offset-4 hover:text-plate">
+              <button type="button" onClick={() => finish("A")} className="mt-5 text-chalk underline underline-offset-4 hover:text-plate">
                 {t("pickForMe")}
               </button>
             </>
           )}
 
-          {step === "interest" && (
-            <>
-              <h1 className="font-display text-4xl leading-none">{t("interestQ")}</h1>
-              <p className="mt-2 text-chalk">{t("interestHint")}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {INTERESTS.map((i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => choose({ interest: draft.interest === i ? undefined : i })}
-                    aria-pressed={draft.interest === i}
-                    className={`rounded-full border px-4 py-2 text-lg transition-colors ${draft.interest === i ? "border-marigold bg-marigold text-pitch" : "border-line text-plate hover:bg-board"}`}
-                  >
-                    {INTEREST_NAMES[lang][i]}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-10 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => finish(draft.interest)}
-                  className="rounded-full bg-marigold px-8 py-3 font-display text-3xl text-pitch hover:brightness-105"
-                >
-                  {t("start")}
-                </button>
-                {draft.interest && (
-                  <button type="button" onClick={() => finish(undefined)} className="text-chalk hover:text-plate">
-                    {t("skip")}
-                  </button>
-                )}
-              </div>
-            </>
-          )}
         </motion.main>
       </AnimatePresence>
     </div>
