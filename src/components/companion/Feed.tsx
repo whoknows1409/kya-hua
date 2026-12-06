@@ -22,8 +22,8 @@ const MOOD_TEXT: Record<Mood, string> = {
   celebrate: "text-marigold",
   hopeful: "text-mint",
   tense: "text-plate",
-  worried: "text-vermilion",
-  gutted: "text-vermilion",
+  worried: "text-warning",
+  gutted: "text-warning",
   calm: "text-mint",
 };
 
@@ -50,7 +50,7 @@ function Marker({ mo, bundle, compact = false }: { mo: Moment; bundle: MatchBund
     return (
       <span className="flex flex-wrap gap-1" aria-hidden>
         {balls.map((x) => (
-          <span key={x.i} className={`plate min-w-7 px-1 text-center font-display text-xl ${x.wicket ? "!text-vermilion" : ""}`}>
+          <span key={x.i} className={`plate min-w-7 px-1 text-center font-display text-xl ${x.wicket ? "!text-ink-red" : ""}`}>
             {ballChip(x)}
           </span>
         ))}
@@ -60,7 +60,7 @@ function Marker({ mo, bundle, compact = false }: { mo: Moment; bundle: MatchBund
   const label = { wicket: "W", six: "6", four: "4", milestone: "50", review: "DRS" }[mo.kind as string];
   if (!label) return null;
   return (
-    <span aria-hidden className={`plate px-2 font-display text-3xl ${mo.kind === "wicket" ? "!text-vermilion" : ""}`}>
+    <span aria-hidden className={`plate px-2 font-display text-3xl ${mo.kind === "wicket" ? "!text-ink-red" : ""}`}>
       {label}
     </span>
   );
@@ -118,7 +118,7 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
           {busy ? t("aiBusy") : t("anotherLine")}
         </button>
       )}
-      {error && <p className="text-sm text-vermilion">{t("lineError")}</p>}
+      {error && <p className="text-sm text-warning">{t("lineError")}</p>}
     </figure>
   );
 }
@@ -196,13 +196,13 @@ export function FeedItem(props: {
         <article className="py-4 pl-6 pr-4">
           <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
             {props.latest || isResult ? (
-              <h3 className={`font-display ${isResult ? "text-[44px]" : "text-[32px]"} text-plate`}>{card.headline}</h3>
+              <h2 className={`font-display ${isResult ? "text-[44px]" : "text-[32px]"} text-plate`}>{card.headline}</h2>
             ) : (
-              <h3>
+              <h2>
                 <button type="button" onClick={props.onToggle} aria-expanded="true" className="text-left font-display text-[32px] text-plate">
                   {card.headline}
                 </button>
-              </h3>
+              </h2>
             )}
             <Marker mo={mo} bundle={bundle} />
           </header>
@@ -215,7 +215,7 @@ export function FeedItem(props: {
           <Analogy profile={profile} mo={mo} t={t} />
         </article>
       ) : (
-        <h3>
+        <h2>
           <button type="button" onClick={props.onToggle} aria-expanded="false" className="flex w-full items-center gap-3 py-3 pl-6 pr-4 text-left hover:bg-board/60">
             <span className="min-w-0 flex-1">
               <span className="block font-display text-2xl leading-tight text-plate">{card.headline}</span>
@@ -228,7 +228,7 @@ export function FeedItem(props: {
               <Marker mo={mo} bundle={bundle} compact />
             </span>
           </button>
-        </h3>
+        </h2>
       )}
     </motion.li>
   );
