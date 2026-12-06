@@ -20,7 +20,7 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import { checkBriefing, checkCard, briefingText, cardText } from "../src/lib/ai/checks";
 import { momentFacts, preMatchFacts } from "../src/lib/ai/facts";
-import { generateJson, MODELS, ThinkingLevel } from "../src/lib/ai/gemini";
+import { generateJson, isDailyQuota, MODELS, ThinkingLevel } from "../src/lib/ai/gemini";
 import { JUDGE_PROMPT, briefingSystemPrompt, cardSystemPrompt, LANGUAGE_GUIDE } from "../src/lib/ai/prompts";
 import { STRUCTURAL } from "../src/lib/cricket/moments";
 import {
@@ -70,6 +70,16 @@ interface Log {
 
 const log: Log[] = [];
 
+/** Set when a daily quota runs out: every chain stops at its next step, keeping what it saved. */
+let stopped: string | null = null;
+class QuotaStop extends Error {}
+
+function stopIfQuota(err: unknown): void {
+  if (!isDailyQuota(err)) return;
+  stopped ??= (err as Error).message.match(/model: ([\w.-]+)/)?.[1] ?? "a model";
+  throw new QuotaStop();
+}
+
 function loadBundle(id: string): MatchBundle {
   return JSON.parse(readFileSync(path.join(root, "src/data/matches", `${id}.json`), "utf8"));
 }
@@ -115,15 +125,25 @@ async function produce<T>(
   let feedback = "";
   let issues: string[] = [];
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    if (stopped) throw new QuotaStop();
     let out: T;
     try {
       out = await make(feedback);
     } catch (err) {
+      stopIfQuota(err);
       issues = [`generation failed: ${(err as Error).message.slice(0, 200)}`];
       continue;
     }
     issues = check(out);
-    if (!issues.length) issues = await judge(facts, textOf(out), lang);
+    if (!issues.length) {
+      try {
+        issues = await judge(facts, textOf(out), lang);
+      } catch (err) {
+        stopIfQuota(err);
+        issues = [`judge failed: ${(err as Error).message.slice(0, 200)}`];
+        continue; // an unjudged card is never saved
+      }
+    }
     if (!issues.length) {
       log.push({ variant, item, attempts: attempt, passed: true, issues: [] });
       return out;
@@ -136,6 +156,14 @@ async function produce<T>(
 }
 
 async function runChain(m: MatchBundle, lang: Lang, level: Level) {
+  try {
+    await writeChain(m, lang, level);
+  } catch (err) {
+    if (!(err instanceof QuotaStop)) throw err;
+  }
+}
+
+async function writeChain(m: MatchBundle, lang: Lang, level: Level) {
   const id = m.timeline.matchId;
   const variant = `${id}/${lang}.${level}`;
   const file = cardsPath(id, lang, level);
@@ -274,6 +302,10 @@ async function main() {
   // a summary of the whole card library (not just this run) for the "How it works" page
   save(path.join(root, "src/data/generation-report.json"), { status: "done", ...librarySummary(), lastRun: { ...report, failed: report.failed.length } });
   console.log(`\n${report.passed}/${report.items} passed (${firstTry} first try, ${report.fixedAfterFeedback} fixed after feedback, ${report.failed.length} failed) in ${report.minutes} min`);
+  if (stopped) {
+    console.log(`\nStopped early: the daily quota for ${stopped} is used up. Everything that passed is saved; run the same command again once the quota resets (or after enabling billing) to continue.`);
+    process.exitCode = 2;
+  }
 }
 
 main().catch((err) => {
