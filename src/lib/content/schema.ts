@@ -72,7 +72,6 @@ export interface Profile {
   side: Side;
   lang: Lang;
   level: Level;
-  interest?: Interest;
 }
 
 export const ProfileSchema = z.object({
@@ -80,7 +79,6 @@ export const ProfileSchema = z.object({
   side: z.enum(["A", "B"]),
   lang: z.enum(LANGS),
   level: z.enum(LEVELS),
-  interest: z.enum(INTERESTS).optional(),
 });
 
 /** JSON Schema for Gemini's structured output (without the "$schema" key, which the API doesn't need). */

@@ -62,7 +62,7 @@ export function Companion({ bundle, summary, otherMatchId }: { bundle: MatchBund
   const clientReady = useClientReady();
   const saved = useResume();
   // Position changes must not recreate the profile or restart live requests.
-  const profileParams = new URLSearchParams(Array.from(params.entries()).filter(([key]) => ["side", "lang", "level", "interest"].includes(key))).toString();
+  const profileParams = new URLSearchParams(Array.from(params.entries()).filter(([key]) => ["side", "lang", "level"].includes(key))).toString();
   const profile = useMemo(() => profileFromParams(summary.id, new URLSearchParams(profileParams)), [summary.id, profileParams]);
   if (!profile) {
     return (
@@ -281,7 +281,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
                 resultCard={resultMoment ? cardFor(resultMoment) : undefined}
                 terms={matchTerms}
                 onShare={() => setSheet("share")}
-                otherHref={otherMatchId ? `/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}` : null}
+                otherHref={otherMatchId ? `/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}` : null}
               />
             )}
             {loadingCards ? (

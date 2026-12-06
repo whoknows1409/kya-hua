@@ -36,7 +36,7 @@ export function background(m: MatchBundle) {
 }
 
 export function profileKey(p: Profile): string {
-  return `${p.matchId}:${p.lang}:${p.level}:${p.side}:${p.interest ?? "-"}`;
+  return `${p.matchId}:${p.lang}:${p.level}:${p.side}`;
 }
 
 export function inRange(m: MatchBundle, ...positions: number[]): boolean {

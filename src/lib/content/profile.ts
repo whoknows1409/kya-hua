@@ -7,14 +7,12 @@ export function profileFromParams(matchId: string, params: URLSearchParams): Pro
     side: params.get("side") ?? undefined,
     lang: params.get("lang") ?? undefined,
     level: params.get("level") ?? undefined,
-    interest: params.get("interest") ?? undefined,
   });
   return parsed.success ? parsed.data : null;
 }
 
 export function watchUrl(p: Profile, at?: number): string {
   const q = new URLSearchParams({ side: p.side, lang: p.lang, level: p.level });
-  if (p.interest) q.set("interest", p.interest);
   if (at !== undefined && at >= 0) q.set("t", String(at));
   return `/watch/${p.matchId}?${q}`;
 }
