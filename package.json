@@ -13,7 +13,8 @@
     "data:model": "cp pipeline/out/winprob_model.json src/data/model/",
     "test:e2e": "playwright test",
     "cards": "tsx --env-file=.env.local scripts/generate-cards.ts",
-    "gemini:check": "tsx --env-file=.env.local scripts/check-gemini.ts"
+    "gemini:check": "tsx --env-file=.env.local scripts/check-gemini.ts",
+    "cards:audit": "tsx --env-file=.env.local scripts/audit-cards.ts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
