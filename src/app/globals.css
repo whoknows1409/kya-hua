@@ -12,6 +12,8 @@
   --color-dim: #86a394;
   --color-marigold: #ffb627;
   --color-vermilion: #f0643c;
+  --color-warning: #ff9975;
+  --color-ink-red: #a83316;
   --color-mint: #7ed9a6;
 
   --font-display: var(--font-teko), "Arial Narrow", sans-serif;
@@ -87,3 +89,25 @@ body {
 
 /* thin scrollbars inside the phone frame */
 .scroll-quiet { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+.modal::backdrop { background: rgb(0 0 0 / 0.65); }
+.sheet-modal {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 680px;
+  max-height: 85dvh;
+  border-radius: 20px 20px 0 0;
+}
+.sheet-modal[open] { display: flex; flex-direction: column; }
+.guide-modal {
+  margin: auto;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  border-radius: 12px;
+  padding: 20px;
+  background: var(--color-plate);
+  color: var(--color-pitch);
+}
+.guide-modal :focus-visible { outline-color: var(--color-pitch); }
