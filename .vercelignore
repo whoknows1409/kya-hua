@@ -1,0 +1,5 @@
+# The Python pipeline (model training) and raw Cricsheet files run offline only;
+# the website reads the exported model and match files from src/data.
+pipeline/
+data/cricsheet/
+e2e/
