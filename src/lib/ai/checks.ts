@@ -58,6 +58,19 @@ export function languageIssues(text: string, lang: Lang): string[] {
   return issues;
 }
 
+/**
+ * Wording that assumes the reader's gender, or is too familiar ("tu").
+ * Catches the obvious cases; the LLM judge looks for subtler ones.
+ */
+export function genderIssues(text: string, lang: Lang): string[] {
+  const issues: string[] = [];
+  if ((lang === "hi" || lang === "mr") && /(^|\s)तू(?=\s|[,.!?।]|$)/.test(text)) issues.push("addresses the reader as 'तू'");
+  if (lang === "hinglish" && /\btu\b/i.test(text)) issues.push("addresses the reader as 'tu'");
+  if (lang === "hi" && /(^|\s)मैं\s[^।!?\n]{0,30}?(गया|गई|गयी|रहा|रही|था|थी)(?=\s|[,.!?।]|$)/.test(text)) issues.push("a first-person line shows gender (मैं ... गया/गई)");
+  if (lang === "hinglish" && /\b(main|mai)\b[^.!?\n]{0,30}?\b(gaya|gayi|gyi|raha|rahi|tha|thi)\b/i.test(text)) issues.push("a first-person line shows gender (main ... gaya/gayi)");
+  return issues;
+}
+
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 export function cardText(c: MomentCard): string {
@@ -82,7 +95,7 @@ export function checkCard(c: MomentCard, facts: unknown, lang: Lang, isResult: b
     const hits = spoilerHits(text, lang);
     if (hits.length) issues.push(`may reveal what happens later: "${hits.join('", "')}"`);
   }
-  issues.push(...languageIssues(text, lang));
+  issues.push(...languageIssues(text, lang), ...genderIssues(text, lang));
   if (words(c.headline) > 10) issues.push("headline is longer than 8 words");
   for (const side of ["A", "B"] as const) if (words(c.sides[side].say) > 18) issues.push(`sides.${side}.say is longer than 15 words`);
   return { ok: issues.length === 0, issues };
@@ -95,7 +108,7 @@ export function checkBriefing(b: Briefing, facts: unknown, lang: Lang, squadIds:
   if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
   const hits = spoilerHits(text, lang);
   if (hits.length) issues.push(`may reveal what happens later: "${hits.join('", "')}"`);
-  issues.push(...languageIssues(text, lang));
+  issues.push(...languageIssues(text, lang), ...genderIssues(text, lang));
   for (const c of b.cast) if (!squadIds.has(c.player)) issues.push(`cast player "${c.player}" is not a squad id`);
   if (new Set(b.cast.map((c) => c.player)).size !== b.cast.length) issues.push("the same player appears twice in the cast");
   return { ok: issues.length === 0, issues };

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import final from "@/data/matches/1415755.json";
 import indpak from "@/data/matches/1415719.json";
 import type { MatchBundle } from "@/lib/match/bundle";
-import { languageIssues, spoilerHits, unknownNumbers } from "./checks";
+import { genderIssues, languageIssues, spoilerHits, unknownNumbers } from "./checks";
 import { oversText } from "@/lib/cricket/engine";
 import { ballName, momentFacts, preMatchFacts, rangeFacts, stateFacts } from "./facts";
 
@@ -56,6 +56,17 @@ describe("checks", () => {
     expect(spoilerHits("India jeet gaya bhai", "hinglish")).not.toEqual([]);
     expect(spoilerHits("भारत जीत गया", "hi")).not.toEqual([]);
     expect(spoilerHits("भारताने सामना जिंकला", "mr")).not.toEqual([]);
+  });
+
+  it("flags wording that assumes the reader's gender", () => {
+    expect(genderIssues("तू कहाँ था?", "hi")).not.toEqual([]);
+    expect(genderIssues("मैं तो डर गया", "hi")).not.toEqual([]);
+    expect(genderIssues("डर लग रहा है, पर भरोसा रखो", "hi")).toEqual([]);
+    expect(genderIssues("Main toh dar gayi yaar", "hinglish")).not.toEqual([]);
+    expect(genderIssues("Tu dekh raha hai?", "hinglish")).not.toEqual([]);
+    expect(genderIssues("Dar lag raha hai, par tum dekhte raho", "hinglish")).toEqual([]);
+    expect(genderIssues("तू कुठं गेला होतास?", "mr")).not.toEqual([]);
+    expect(genderIssues("तुम्ही कुठं होता? आता नीट बघा", "mr")).toEqual([]);
   });
 
   it("checks language and script", () => {
