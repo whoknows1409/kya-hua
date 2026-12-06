@@ -35,3 +35,16 @@ test("a broken link sends people to set up", async ({ page }) => {
   await page.goto("/watch/1415755?lang=xx");
   await expect(page.getByRole("link", { name: "Set up" })).toBeVisible();
 });
+
+test("Ask opens, takes a suggested question and never crashes the page", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/watch/1415755?side=A&lang=en&level=new&t=60");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await page.getByRole("button", { name: "Why is everyone so tense?" }).click();
+  const sheet = page.getByRole("dialog", { name: "Ask" });
+  // the question shows, then an answer (from the AI, or the offline message without a key)
+  await expect(sheet.getByText("Why is everyone so tense?")).toBeVisible();
+  await expect(sheet.locator("ol li p").nth(1)).not.toHaveText(/^\s*$/, { timeout: 20_000 });
+  expect(errors).toEqual([]);
+});
