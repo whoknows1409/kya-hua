@@ -249,6 +249,9 @@ export function Menu({ t, onShare, onPreferences, profile, at }: { t: Translate;
       <Link href={`/how-it-works?lang=${profile.lang}&return=${encodeURIComponent(watchUrl(profile, at))}`} className={item}>
         {t("howItWorks")}
       </Link>
+      <Link href="/" className={item}>
+        {t("backToStart")}
+      </Link>
     </div>
   );
 }

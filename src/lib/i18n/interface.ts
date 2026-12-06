@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/content/schema";
 // Product UI copy kept separate from the generated match stories.
 export const UI_COPY: Record<Lang, Record<string, string>> = {
   en: {
+  "backToStart": "Back to start",
   "home": "Home",
   "needPlain": "{team} need {runs} runs from {balls} balls",
   "purpose": "Understand the match in your language.",
@@ -50,6 +51,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "Personalize explanations (optional)"
 },
   hi: {
+  "backToStart": "शुरुआत पर वापस जाएँ",
   "home": "होम",
   "needPlain": "{team} को {balls} गेंदों में {runs} रन चाहिए",
   "purpose": "मैच को अपनी भाषा में समझें।",
@@ -97,6 +99,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समझाने का अंदाज़ चुनें (वैकल्पिक)"
 },
   mr: {
+  "backToStart": "सुरुवातीला परत जा",
   "home": "होम",
   "needPlain": "{team}ला {balls} चेंडूंमध्ये {runs} रन हवेत",
   "purpose": "मॅच तुमच्या भाषेत समजून घ्या.",
@@ -144,6 +147,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समजावण्याची पद्धत निवडा (ऐच्छिक)"
 },
   hinglish: {
+  "backToStart": "Start par wapas jao",
   "home": "Home",
   "needPlain": "{team} ko {balls} balls mein {runs} runs chahiye",
   "purpose": "Match apni language mein samjho.",
