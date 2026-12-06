@@ -112,9 +112,12 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
       <section aria-label={t("currentState")} className="px-4 pb-1 pt-2">
         <p className="text-lg font-semibold leading-snug">{lead}</p>
         <p className="mt-1 text-sm text-chalk">{context.score}</p>
-        <button type="button" onClick={onExplain} className="flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-chalk underline underline-offset-4">
-          <span>{t("overs", { o: oversText(b.legalBalls) })}</span><span aria-hidden>·</span><span>{t("scoreDetails")}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-x-4 text-sm text-chalk">
+          <span>{t("overs", { o: oversText(b.legalBalls) })}</span>
+          <button type="button" onClick={onExplain} className="min-h-11 underline underline-offset-4 hover:text-plate">
+            {t("scoreDetails")}
+          </button>
+        </div>
       </section>
     );
   }

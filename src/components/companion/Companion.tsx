@@ -170,7 +170,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
       suggestions: { tense: t("q1"), watch: t("q2"), score: t("q3") },
       note: t("askOffline"),
       current: context.summary,
-      previousLabel: earlierBall ? `${t("previousMoment")} · ${t("atBall", { inning: earlierBall.inning, over: oversText(earlierBall.legalBalls) })}` : t("previousMoment"),
+      previousLabel: earlierBall ? `${t("previousMoment")}, ${t("atBall", { inning: earlierBall.inning, over: oversText(earlierBall.legalBalls) })}` : t("previousMoment"),
     });
   };
 
