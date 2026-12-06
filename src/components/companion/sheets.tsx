@@ -74,22 +74,24 @@ export function Catchup(props: {
     return () => ctrl.abort();
   }, [profile, from, to, nothing]);
 
-  if (nothing) return <p className="py-4 text-xl">{t("nothingMissed")}</p>;
+  if (nothing || (state === "offline" && !missed.length)) return <p className="py-4 text-xl">{t("nothingMissed")}</p>;
+  // Without live AI the catch-up is told by the pre-written AI cards of the
+  // biggest moments, in the viewer's language: no error message needed.
+  const offline = state === "offline";
   return (
     <div className="pb-2">
-      {state === "offline" ? (
-        <p className="text-chalk">{t("aiOffline")}</p>
-      ) : (
+      {!offline && (
         <p className="min-h-16 text-xl leading-snug text-plate" aria-live="polite">
           {text || <span className="text-dim">{t("aiBusy")}</span>}
         </p>
       )}
       {missed.length > 0 && (
-        <ol className="mt-5 border-t border-line">
+        <ol className={offline ? "" : "mt-5 border-t border-line"}>
           {missed.map(({ mo, card }) => (
             <li key={mo.id} className="border-b border-line py-2.5">
               <p className="font-display text-2xl">{card.headline}</p>
               <p className="text-sm text-chalk">{card.what}</p>
+              {offline && <p className="mt-1 text-sm text-plate">{card.why}</p>}
             </li>
           ))}
         </ol>
