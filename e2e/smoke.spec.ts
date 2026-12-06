@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+// The first-time guide has its own test; elsewhere, start as a returning viewer.
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.includes("guide")) await page.addInitScript(() => localStorage.setItem("kyahua:guide-seen", "1"));
+});
+
 test("an occasional fan can set up, jump to the drama and catch up", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Pick your language/ })).toBeVisible();
@@ -47,4 +52,18 @@ test("Ask opens, takes a suggested question and never crashes the page", async (
   await expect(sheet.getByText("Why is everyone so tense?")).toBeVisible();
   await expect(sheet.locator("ol li p").nth(1)).not.toHaveText(/^\s*$/, { timeout: 20_000 });
   expect(errors).toEqual([]);
+});
+
+test("the first-time guide walks through three steps once, then never again", async ({ page }) => {
+  await page.goto("/watch/1415755?side=A&lang=en&level=new&t=100");
+  const guide = page.getByRole("dialog", { name: "Kya Hua?" });
+  await expect(guide).toContainText("This rope is the match");
+  await guide.getByRole("button", { name: "Next" }).click();
+  await expect(guide).toContainText("Only the big moments show up here");
+  await guide.getByRole("button", { name: "Next" }).click();
+  await guide.getByRole("button", { name: "Got it" }).click();
+  await expect(guide).toHaveCount(0);
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole("dialog", { name: "Kya Hua?" })).toHaveCount(0);
 });
