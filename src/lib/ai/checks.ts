@@ -86,9 +86,14 @@ export interface CheckResult {
   issues: string[];
 }
 
+/** The prompts ask for digits 0-9 in every language, so scores read the same everywhere. */
+export function digitIssues(text: string): string[] {
+  return /[०-९]/.test(text) ? ["uses Devanagari digits: write numbers with 0-9"] : [];
+}
+
 export function checkCard(c: MomentCard, facts: unknown, lang: Lang, isResult: boolean): CheckResult {
   const text = cardText(c);
-  const issues: string[] = [];
+  const issues: string[] = [...digitIssues(text)];
   const unknown = unknownNumbers(text, facts);
   if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
   if (!isResult) {
@@ -103,7 +108,7 @@ export function checkCard(c: MomentCard, facts: unknown, lang: Lang, isResult: b
 
 export function checkBriefing(b: Briefing, facts: unknown, lang: Lang, squadIds: Set<string>): CheckResult {
   const text = briefingText(b);
-  const issues: string[] = [];
+  const issues: string[] = [...digitIssues(text)];
   const unknown = unknownNumbers(text, facts);
   if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
   const hits = spoilerHits(text, lang);

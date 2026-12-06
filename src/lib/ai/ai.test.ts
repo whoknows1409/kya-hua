@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import final from "@/data/matches/1415755.json";
 import indpak from "@/data/matches/1415719.json";
 import type { MatchBundle } from "@/lib/match/bundle";
-import { genderIssues, languageIssues, spoilerHits, unknownNumbers } from "./checks";
+import { digitIssues, genderIssues, languageIssues, spoilerHits, unknownNumbers } from "./checks";
 import { oversText } from "@/lib/cricket/engine";
 import { ballName, momentFacts, preMatchFacts, rangeFacts, stateFacts } from "./facts";
 
@@ -56,6 +56,11 @@ describe("checks", () => {
     expect(spoilerHits("India jeet gaya bhai", "hinglish")).not.toEqual([]);
     expect(spoilerHits("भारत जीत गया", "hi")).not.toEqual([]);
     expect(spoilerHits("भारताने सामना जिंकला", "mr")).not.toEqual([]);
+  });
+
+  it("asks for digits 0-9 in every language", () => {
+    expect(digitIssues("5 बॉलमध्ये 16 रन")).toEqual([]);
+    expect(digitIssues("५ बॉलमध्ये १६ रन")).not.toEqual([]);
   });
 
   it("flags wording that assumes the reader's gender", () => {
