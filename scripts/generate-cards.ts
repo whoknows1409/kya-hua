@@ -11,7 +11,8 @@
 // stopped and re-run: it only fills what is missing (or everything with --force).
 //
 // For each card: generate -> deterministic checks (numbers, spoilers,
-// language, length) -> LLM judge (grounded, no spoiler, right language).
+// language, gender, length) -> LLM judge (grounded, no spoiler, right
+// language, gender-neutral).
 // A failure is fed back to the model as a correction, up to 3 attempts.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -55,6 +56,7 @@ const JudgeSchema = z.object({
   grounded: z.boolean(),
   spoiler: z.boolean(),
   language: z.boolean(),
+  genderNeutral: z.boolean(),
   issues: z.array(z.string()),
 });
 
@@ -96,6 +98,7 @@ async function judge(facts: unknown, text: string, lang: Lang): Promise<string[]
   if (!verdict.grounded) problems.push("not grounded in the facts");
   if (verdict.spoiler) problems.push("reveals what happens later");
   if (!verdict.language) problems.push("wrong language or script");
+  if (!verdict.genderNeutral) problems.push("assumes the reader's gender");
   return problems.length ? [...problems, ...verdict.issues] : [];
 }
 
