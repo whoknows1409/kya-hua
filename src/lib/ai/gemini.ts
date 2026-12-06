@@ -30,6 +30,14 @@ function ai(): GoogleGenAI {
 
 export class GeminiUnavailable extends Error {}
 
+/**
+ * The fastest thinking level each model accepts. Flash-Lite models support
+ * MINIMAL; the bigger Flash models reject it (400) and need at least LOW.
+ */
+export function liveThinking(model: string): ThinkingLevel {
+  return model.includes("flash-lite") ? ThinkingLevel.MINIMAL : ThinkingLevel.LOW;
+}
+
 function status(err: unknown): number | undefined {
   const e = err as { status?: number; code?: number; message?: string };
   if (typeof e?.status === "number") return e.status;
@@ -114,7 +122,7 @@ export async function streamLive(req: TextRequest): Promise<AsyncGenerator<strin
               systemInstruction: req.system,
               temperature: 0.7,
               maxOutputTokens: req.maxOutputTokens ?? 400,
-              thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+              thinkingConfig: { thinkingLevel: liveThinking(model) },
               abortSignal: req.signal,
             },
           }),
@@ -126,7 +134,9 @@ export async function streamLive(req: TextRequest): Promise<AsyncGenerator<strin
       })();
     } catch (err) {
       lastErr = err;
-      if (err instanceof GeminiUnavailable || !retryable(err)) break;
+      // no key: nothing will work. Anything else (busy, bad model id,
+      // unsupported option): the backup model may still answer.
+      if (err instanceof GeminiUnavailable || req.signal?.aborted) break;
     }
   }
   throw lastErr;
@@ -135,10 +145,10 @@ export async function streamLive(req: TextRequest): Promise<AsyncGenerator<strin
 /** Live JSON answer (short), with the same model fallback. */
 export async function liveJson<T>(req: Omit<JsonRequest<T>, "model">): Promise<T> {
   try {
-    return await generateJson({ ...req, model: MODELS.live, thinking: ThinkingLevel.MINIMAL, attempts: 2 });
+    return await generateJson({ ...req, model: MODELS.live, thinking: liveThinking(MODELS.live), attempts: 2 });
   } catch (err) {
-    if (err instanceof GeminiUnavailable || !retryable(err)) throw err;
-    return generateJson({ ...req, model: MODELS.liveFallback, thinking: ThinkingLevel.MINIMAL, attempts: 2 });
+    if (err instanceof GeminiUnavailable || req.signal?.aborted) throw err;
+    return generateJson({ ...req, model: MODELS.liveFallback, thinking: liveThinking(MODELS.liveFallback), attempts: 2 });
   }
 }
 
