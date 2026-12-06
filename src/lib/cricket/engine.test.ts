@@ -61,5 +61,9 @@ describe.each(cases)("match $id", (c) => {
     const ch = detectChapters(t);
     expect(ch[0].id).toBe("start");
     expect(ch.map((x) => x.at)).toEqual([...ch.map((x) => x.at)].sort((a, b) => a - b));
+    // both innings can be reached, and each chapter knows its innings
+    expect(ch.filter((x) => x.inning === 1).map((x) => x.id)).toEqual(["start", "powerplay", "last5_first"]);
+    expect(ch.some((x) => x.inning === 2 && x.id === "chase")).toBe(true);
+    for (const x of ch) if (x.at >= 0) expect(t.balls[x.at + 1].inning).toBe(x.inning);
   });
 });
