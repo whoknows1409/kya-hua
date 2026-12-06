@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "cards": "tsx --env-file=.env.local scripts/generate-cards.ts",
     "gemini:check": "tsx --env-file=.env.local scripts/check-gemini.ts",
-    "cards:audit": "tsx --env-file=.env.local scripts/audit-cards.ts"
+    "cards:audit": "tsx --env-file=.env.local scripts/audit-cards.ts",
+    "cards:count": "tsx scripts/library.ts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",

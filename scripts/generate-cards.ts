@@ -35,9 +35,9 @@ import {
   type MomentCard,
 } from "../src/lib/content/schema";
 import type { MatchBundle } from "../src/lib/match/bundle";
+import { librarySummary, MATCH_IDS } from "./library";
 
 const root = path.resolve(import.meta.dirname, "..");
-const MATCH_IDS = ["1415755", "1415719"];
 const MAX_ATTEMPTS = 3;
 
 const { values: args } = parseArgs({
@@ -245,26 +245,6 @@ async function writeChain(m: MatchBundle, lang: Lang, level: Level) {
   console.log(`✓ ${variant}: ${Object.keys(set.cards).length}/${total} cards, briefing ${set.briefing ? "ok" : "missing"}`);
 }
 
-/** Counts every saved card across all matches, languages and levels. */
-function librarySummary() {
-  let cards = 0;
-  let briefings = 0;
-  let expected = 0;
-  for (const id of MATCH_IDS) {
-    const m = loadBundle(id);
-    for (const lang of LANGS)
-      for (const level of LEVELS) {
-        expected += m.moments.length;
-        const file = cardsPath(id, lang, level);
-        if (!existsSync(file)) continue;
-        const set: CardSet = JSON.parse(readFileSync(file, "utf8"));
-        cards += Object.keys(set.cards).length;
-        if (set.briefing) briefings += 1;
-      }
-  }
-  return { cards, expectedCards: expected, briefings, variants: MATCH_IDS.length * LANGS.length * LEVELS.length, models: { gen: MODELS.gen, judge: MODELS.judge } };
-}
-
 async function pool<T>(items: T[], size: number, fn: (x: T) => Promise<void>) {
   const queue = [...items];
   await Promise.all(
@@ -298,7 +278,7 @@ async function main() {
   };
   save(path.join(root, "docs/ai-reports", `generation-${new Date().toISOString().replace(/[:.]/g, "-")}.json`), report);
   // a summary of the whole card library (not just this run) for the "How it works" page
-  save(path.join(root, "src/data/generation-report.json"), { status: "done", ...librarySummary(), lastRun: { ...report, failed: report.failed.length } });
+  save(path.join(root, "src/data/generation-report.json"), { status: "done", ...librarySummary() });
   console.log(`\n${report.passed}/${report.items} passed (${firstTry} first try, ${report.fixedAfterFeedback} fixed after feedback, ${report.failed.length} failed) in ${report.minutes} min`);
   if (stopped) {
     console.log(`\nStopped early: a Gemini quota or the project's spending cap is used up (${stopped}). Everything that passed is saved; run the same command again after raising the cap or once the quota resets.`);
