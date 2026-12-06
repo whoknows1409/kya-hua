@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import audit from "@/data/audit-report.json";
 import report from "@/data/generation-report.json";
 import evaluation from "@/data/model/winprob_eval.json";
 
@@ -28,7 +29,14 @@ function pct(v: number) {
   return `${Math.round(v * 100)}%`;
 }
 
+interface Audit {
+  model: string;
+  audited: number;
+  clean: number;
+}
+
 export default function HowItWorks() {
+  const auditDone = "audited" in audit ? (audit as unknown as Audit) : null;
   const gen = report as { status: string; cards?: number; expectedCards?: number; briefings?: number; variants?: number; lastRun?: { items: number; passed: number; passedFirstTry: number; fixedAfterFeedback: number; failed: number } };
   return (
     <div className="min-h-dvh bg-pitch">
@@ -158,6 +166,12 @@ export default function HowItWorks() {
             Card library: {gen.cards} moment cards and {gen.briefings} briefings across {gen.variants} language and level
             versions. In the last run, {gen.lastRun.passed} of {gen.lastRun.items} items passed: {gen.lastRun.passedFirstTry}{" "}
             on the first try and {gen.lastRun.fixedAfterFeedback} after feedback.
+          </p>
+        ) : null}
+        {auditDone ? (
+          <p className="mt-3 rounded-md border border-line bg-board px-4 py-3 text-plate">
+            Independent audit: a different, stronger model ({auditDone.model}) re-checked {auditDone.audited} randomly chosen
+            cards against their facts. {auditDone.clean} of {auditDone.audited} had no problems.
           </p>
         ) : null}
 
