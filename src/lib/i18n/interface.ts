@@ -3,6 +3,9 @@ import type { Lang } from "@/lib/content/schema";
 // Product UI copy kept separate from the generated match stories.
 export const UI_COPY: Record<Lang, Record<string, string>> = {
   en: {
+  "ch_powerplay": "Powerplay done",
+  "inningsBatting": "{team} batting (1st innings)",
+  "inningsChasing": "{team} chasing (2nd innings)",
   "backToStart": "Back to start",
   "home": "Home",
   "needPlain": "{team} need {runs} runs from {balls} balls",
@@ -51,6 +54,9 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "Personalize explanations (optional)"
 },
   hi: {
+  "ch_powerplay": "पावरप्ले खत्म",
+  "inningsBatting": "{team} की बैटिंग (पहली पारी)",
+  "inningsChasing": "{team} की बैटिंग, लक्ष्य का पीछा (दूसरी पारी)",
   "backToStart": "शुरुआत पर वापस जाएँ",
   "home": "होम",
   "needPlain": "{team} को {balls} गेंदों में {runs} रन चाहिए",
@@ -99,6 +105,9 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समझाने का अंदाज़ चुनें (वैकल्पिक)"
 },
   mr: {
+  "ch_powerplay": "पॉवरप्ले संपला",
+  "inningsBatting": "{team}ची बॅटिंग (पहिला डाव)",
+  "inningsChasing": "{team}ची बॅटिंग, लक्ष्याचा पाठलाग (दुसरा डाव)",
   "backToStart": "सुरुवातीला परत जा",
   "home": "होम",
   "needPlain": "{team}ला {balls} चेंडूंमध्ये {runs} रन हवेत",
@@ -147,6 +156,9 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समजावण्याची पद्धत निवडा (ऐच्छिक)"
 },
   hinglish: {
+  "ch_powerplay": "Powerplay khatam",
+  "inningsBatting": "{team} ki batting (1st innings)",
+  "inningsChasing": "{team} ka chase (2nd innings)",
   "backToStart": "Start par wapas jao",
   "home": "Home",
   "needPlain": "{team} ko {balls} balls mein {runs} runs chahiye",
