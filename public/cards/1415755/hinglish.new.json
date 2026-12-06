@@ -3,7 +3,7 @@
  "lang": "hinglish",
  "level": "new",
  "model": "gemini-3.5-flash",
- "generatedAt": "2026-12-06T09:15:15.229Z",
+ "generatedAt": "2026-12-06T09:29:19.614Z",
  "briefing": {
   "hook": "T20 World Cup 2024 ka final clash: Undefeated India vs Undefeated South Africa!",
   "stakes": "Dono teams ab tak is tournament mein unbeaten rahi hain. South Africa apna pehla men's World Cup final khel rahi hai, jabki India 2013 ke baad apni pehli ICC trophy jeetne ke liye utari hai.",
@@ -323,6 +323,595 @@
      "meaning": "Innings ke aakhri 5 overs (overs 16-20), jahan batters bina darr ke fast runs banane ki koshish karte hain."
     }
    ]
+  },
+  "milestone-104": {
+   "headline": "Virat Kohli Ka Fifty, Big Match Player!",
+   "what": "Virat Kohli ne single lekar 48 balls mein apne 50 runs poor kiye.",
+   "why": "India ka score 130/4 ho gaya hai aur win chance 63% par bana hua hai. Par score 148 runs hai, toh final ke aakhri overs mein ab bada score banana zaroori hai.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone chhod kar screen dekho, Virat ne base set kar diya hai!",
+     "say": "King Kohli ne fifty maar di, ab yahan se scoring fast honi chahiye!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Matches abhi control mein hain, par death overs shuru ho chuke hain.",
+     "say": "Acha hai Kohli ko boundary nahi mil rahi, ek aur wicket chahiye abhi."
+    }
+   },
+   "terms": [
+    {
+     "term": "fifty",
+     "meaning": "Jab ek batter kisi innings mein 50 runs poore kar leta hai."
+    }
+   ]
+  },
+  "wicket-118": {
+   "headline": "Virat Kohli Out After Brilliant 76 Runs!",
+   "what": "Marco Jansen ki ball par Kagiso Rabada ne catch pakad kar Virat Kohli ko 76 runs par out kar diya.",
+   "why": "Kohli ke out hone se win chance mein sirf 2 percent ka chhota sa swing aaya hai (76% se 74%). India abhi bhi 163/5 ke score par mazboot sthiti mein hai aur unka palda bhari hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhodiye aur Kohli ke liye taaliyan bajaiye, unhone apna kaam kar diya!",
+     "say": "Shabash Kohli! Kya kamaal ki 76 runs ki innings kheli hai big match mein."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Screen par dekhiye, Jansen ne South Africa ko aakhri over se pehle badi relief di hai.",
+     "say": "Chalo finally Kohli out hua! Ab aakhri runs rokne honge."
+    }
+   },
+   "terms": [
+    {
+     "term": "catch",
+     "meaning": "Jab batsman ki hit ki hui ball hawa mein ho aur fielder zameen par girne se pehle use pakad le, toh batsman out ho jata hai."
+    }
+   ]
+  },
+  "wicket-124": {
+   "headline": "Shivam Dube Out, Last Over Mein Wicket!",
+   "what": "Anrich Nortje ki ball par Shivam Dube 27 runs banakar David Miller ke haath pakde gaye.",
+   "why": "Shivam Dube ke out hone se 2% win chance South Africa ki taraf jhuka hai, lekin 174/6 ke score par India abhi bhi 75% win chance ke saath strong position mein hai.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Tension ki koi baat nahi hai, India abhi bhi achhe control mein hai.",
+     "say": "Shivam Dube ne 27 runs ki achhi innings kheli, badiya total ban gaya hai."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Phone side rakho, South Africa ko 20th over mein wicket mila hai!",
+     "say": "Nortje ne Dube ko out karke kuch runs zaroor bachaye hain."
+    }
+   },
+   "terms": [
+    {
+     "term": "Wicket",
+     "meaning": "Jab koi batter out hokar batting chhodta hai, use wicket kehte hain."
+    }
+   ]
+  },
+  "innings_break-126": {
+   "headline": "India Ne Banaye 176 Runs!",
+   "what": "India ki innings 176/7 par khatam hui aur South Africa ko jeetne ke liye 177 runs chahiye.",
+   "why": "Par score 148 runs tha, toh India ne 176 banakar strong position pakdi hai. India ki jeetne ki umeed abhi 73% hai jabki South Africa ki 27%.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone rakho aur shanti se break enjoy karo, India solid target de chuki hai.",
+     "say": "177 ka target achha hai, hamare bowlers isko defend kar lenge."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Tension mat lo, South Africa ki batting abhi baaki hai.",
+     "say": "Target bada hai par hamare paas ache hitters hain, chase ho sakta hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "par score",
+     "meaning": "In conditions mein expected score jo pitch aur purane matches ko dekh kar tay hota hai."
+    },
+    {
+     "term": "innings",
+     "meaning": "Ek team ke bat karne ka daur jo 20 overs ya 10 wickets girne par khatam hota hai."
+    }
+   ]
+  },
+  "wicket-135": {
+   "headline": "Bumrah Magic! Early Wicket Hits South Africa",
+   "what": "Jasprit Bumrah bowled Reeza Hendricks out, knocking down the stumps.",
+   "why": "This early wicket boosts India's win chance from 73% to 82%. South Africa are now 7/1 and still need 170 runs from 111 balls.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhod kar dekho, Bumrah ne pehle hi over mein kamaal kar diya hai!",
+     "say": "Bumrah is unmatched, pehla wicket aa gaya!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Tension mat lo, abhi 9 wickets baaki hain aur chase shuru hi hua hai.",
+     "say": "Early wicket gira hai par target abhi door nahi hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "When the bowler's ball hits the stumps behind the batter, putting the batter out."
+    },
+    {
+     "term": "stumps",
+     "meaning": "The three wooden posts behind the batter that the bowler tries to hit to get them out."
+    }
+   ]
+  },
+  "wicket-141": {
+   "headline": "Arshdeep Strikes! Captain Aiden Markram Out",
+   "what": "Arshdeep Singh got Aiden Markram out, caught by wicketkeeper Rishabh Pant for 4 runs.",
+   "why": "South Africa are now 12/2 and still need 165 runs from 105 balls. With another wicket down, India's win chance jumped from 82% to 90%.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhodo aur screen dekho, Arshdeep ne doosra wicket gira diya hai!",
+     "say": "Arshdeep ne Markram ko bhi out kar diya, India bilkul dominating lag rahi hai!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Look up now, South Africa match ke shuruat mein hi bohot mushkil mein hai.",
+     "say": "Shuruat mein hi 2 wickets gir gaye, ab partnership ki sakht zaroorat hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielder who stands directly behind the stumps to catch balls that pass the batter, like Rishabh Pant."
+    }
+   ]
+  },
+  "powerplay_end-162": {
+   "headline": "Powerplay Khatam, India Ab Bhi Aage!",
+   "what": "South Africa ne first 6 overs ke powerplay mein 2 wickets khokar 42 runs banaye hain.",
+   "why": "South Africa ko jeetne ke liye ab 84 balls mein 135 runs chahiye. India abhi bhi 83% win chance ke saath aage hai, lekin South Africa ke paas 8 wickets baaki hain.",
+   "sides": {
+    "A": {
+     "mood": "calm",
+     "feel": "Chill karo! 2 early wickets girne ke baad India match pe control banaye huye hai.",
+     "say": "Shuruat acchi rahi hai, bas continuous wickets nikalte rehna hai."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Phone side mein rakh do, powerplay ke baad ab fielding spread hogi aur run banana thoda alag hoga.",
+     "say": "135 runs 84 balls mein mushkil hain, par partnership banti dikh rahi hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "powerplay",
+     "meaning": "Pehle 6 overs jab boundary par sirf 2 fielders hote hain aur run banana aasan hota hai."
+    }
+   ]
+  },
+  "six-175": {
+   "headline": "Tristan Stubbs Hits Big Six off Axar!",
+   "what": "Tristan Stubbs hits Axar Patel for a big six on the first ball of over 9.",
+   "why": "South Africa are fighting back. They still need 109 runs off 71 balls with 8 wickets in hand, but this shot moves their win chance from 24% up to 29%.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Thoda tension ka moment hai, phone side pe rakh ke over dekho.",
+     "say": "Chinta ki baat nahi hai, bas ek wicket nikalne ki zaroorat hai."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Ek bada shot aaya hai, screen par dhyan lagao!",
+     "say": "Aisa hi chalta raha toh match ban jayega!"
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "When the batter hits the ball over the boundary line without it touching the ground, scoring 6 runs."
+    }
+   ]
+  },
+  "wicket-179": {
+   "headline": "Axar Ka Badla! Tristan Stubbs Clean Bowled",
+   "what": "Axar Patel ne Tristan Stubbs ko clean bowled kar diya.",
+   "why": "South Africa ko jeetne ke liye 67 balls par 107 runs chahiye aur unke 3 wickets gir chuke hain. Is wicket se India ka win chance 71% se badhkar 83% ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhod kar dekho, Six khane ke baad Axar ne Stubbs ko out kar diya!",
+     "say": "Axar ne kya badla liya hai, Stubbs ko seedha bowled kar diya!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Tension badh gayi hai, set batter out ho gaya hai.",
+     "say": "Stubbs out ho gaya, ab yahan se chase mushkil lag raha hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "Jab bowler ki daali hui ball direct stumps par lagti hai aur batter out ho jata hai."
+    }
+   ]
+  },
+  "wicket-202": {
+   "headline": "Arshdeep Takes De Kock! Big Breakthrough!",
+   "what": "Arshdeep Singh got Quinton de Kock caught by Kuldeep Yadav for 39 runs.",
+   "why": "Quinton de Kock was looking dangerous, but this wicket jumped India's win chance from 61% to 76%. South Africa now need 71 runs off 45 balls with 6 wickets left.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up right now! Arshdeep just broke a major partnership.",
+     "say": "Arshdeep ne match pakad liya hai, de Kock ka wicket sabse bada tha!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Put the phone away, South Africa lost a huge set batter.",
+     "say": "De Kock ka out hona bohot bada setback hai humare liye."
+    }
+   },
+   "terms": []
+  },
+  "six-211": {
+   "headline": "David Miller Ka Bada Six, Match Mein Garmi!",
+   "what": "Kuldeep Yadav ki over ki aakhri ball par David Miller ne six laga diya.",
+   "why": "South Africa ko jeetne ke liye ab 36 balls mein 54 runs chahiye aur 6 wickets baaki hain. Is big shot se South Africa ke jeetne ka chance 30% se badhkar 41% ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone side pe rakh do, over mehnga nikal gaya hai aur tension badh rahi hai.",
+     "say": "Ye over thoda mehnga pad gaya, ab agle overs tight rakhne honge."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Telly par nazar tikao, South Africa ab tezi se runs bana rahi hai!",
+     "say": "Miller ne sahi time par six mara hai, match ab aamne-saamne ka hai!"
+    }
+   },
+   "terms": [
+    {
+     "term": "Six",
+     "meaning": "Jab batter ball ko zameen par tappe bina boundary line ke paar bhejta hai toh 6 runs milte hain."
+    }
+   ]
+  },
+  "six-216": {
+   "headline": "Heinrich Klaasen Ka Bada Six, South Africa Aage!",
+   "what": "Heinrich Klaasen ne Axar Patel ki ball par ek shandar six mara.",
+   "why": "South Africa ko jeetne ke liye ab 33 balls mein 42 runs chahiye aur 6 wickets baki hain. Iss six se South Africa ki win chance 52% se badhkar 67% ho gayi hai, jo India ke liye bada jhatka hai.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone chhod kar screen par dhyan do, tension badh rahi hai.",
+     "say": "Ye run-rate toh tezi se kam ho raha hai, ek wicket chahiye abhi."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Ab screen se nazrein mat hatao, South Africa jeet ke kareeb ja rahi hai!",
+     "say": "Klaasen toh kamaal kar raha hai, target ab bohot paas lag raha hai!"
+    }
+   },
+   "terms": []
+  },
+  "big_over-219": {
+   "headline": "Klaasen Ka Tufan! 24 Runs Ka Over",
+   "what": "Axar Patel ke is over mein South Africa ne 2 boundaries, 2 sixes aur wides milakar 24 runs loot liye.",
+   "why": "South Africa ki jeet ki umeed 41% se seedha 89% ho gayi hai. Ab unhe 30 balls mein sirf 30 runs chahiye aur 6 wickets bache hain.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Phone chhod kar screen dekho, match haath se nikal raha hai.",
+     "say": "Ye over toh bohot mehenga pad gaya, ab wickets chahiye."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Phone side rakho aur celebrate karo, trophies ab bohot paas lag rahi hai!",
+     "say": "Klaasen ne toh game hi palat diya, 30 ball mein 30 runs easy hain!"
+    }
+   },
+   "terms": [
+    {
+     "term": "sixes",
+     "meaning": "Jab ball bina zameen ko chhue boundary ke paar chali jaati hai, toh batting team ko 6 runs milte hain."
+    },
+    {
+     "term": "wides",
+     "meaning": "Jab bowler ball ko batter se itna door phenkta hai ki wo shot na maar sake, toh 1 extra run milta hai aur ball dobara phenkni padti hai."
+    }
+   ]
+  },
+  "death_overs-219": {
+   "headline": "Aakhri 5 Overs: South Africa 89% Aage!",
+   "what": "15 overs khatam hone par South Africa ne 147/4 bana liye hain aur unhe jeet ke liye 30 ball mein bas 30 runs chahiye.",
+   "why": "South Africa ki win chance 89% ho chuki hai kyunki Heinrich Klaasen 49 runs par khel rahe hain aur unke paas 6 wickets bache hain. India ki win chance bas 11% hai, yahan se koi magical spell hi India ko bacha sakta hai.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Phone side rakh do, aakhri 5 overs ka ye thrilling moment bilkul miss mat karo.",
+     "say": "Bas ek wicket mil jaye, wahan se match dubara palat sakta hai."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Smile ke saath screen dekho, trophy ab bahut kareeb nazar aa rahi hai.",
+     "say": "30 ball mein 30 runs hi toh chahiye, bas run aate rehne do!"
+    }
+   },
+   "terms": [
+    {
+     "term": "death overs",
+     "meaning": "Innings ke aakhri 5 overs (16 se 20) jahan batting team tezi se runs banane ki koshish karti hai."
+    }
+   ]
+  },
+  "milestone-221": {
+   "headline": "Klaasen Ka Fifty! South Africa 91% Aage",
+   "what": "Heinrich Klaasen ne 2 runs lekar 23 balls mein apni fifty puri kar li hai.",
+   "why": "South Africa ko ab win ke liye 28 balls mein bas 27 runs chahiye aur unke 6 wickets baki hain. India ki jeet ki ummeed ab sirf 9% reh gayi hai.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Screen se nazar hatana mushkil hai, match haath se nikal raha hai.",
+     "say": "Bumrah bhai ko abhi ek magic wicket nikalna hi padega."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Trophy ab bilkul paas lag rahi hai, khush ho jao!",
+     "say": "Klaasen kya gazab khele hain, bas 27 runs aur chahiye!"
+    }
+   },
+   "terms": [
+    {
+     "term": "fifty",
+     "meaning": "Jab koi batter ek innings mein 50 runs pure kar leta hai."
+    }
+   ]
+  },
+  "wicket-226": {
+   "headline": "Klaasen Out! Hardik Ne Diya Bada Break",
+   "what": "Hardik Pandya ne dangerous Heinrich Klaasen ko Rishabh Pant ke haathon catch karwaya.",
+   "why": "Heinrich Klaasen 52 runs banakar out ho gaye hain, jisse India ke jeetne ke chance 12% se badhkar 22% ho gaye hain. Ab South Africa ko jeetne ke liye 23 balls mein 26 runs chahiye aur unke 5 wickets baki hain.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone chhod kar screen dekho, ye wicket India ko game mein wapas laya hai!",
+     "say": "Hardik ne kamaal kar diya, abhi bhi match baki hai!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Thoda tension ka moment hai, phone side rakh kar game par nazar rakho.",
+     "say": "Klaasen out ho gaye, par runs zyada nahi chahiye."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "Wicket ke peeche khada hone wala fielder jo catch pakadta hai, jaise Rishabh Pant ne pakda."
+    }
+   ]
+  },
+  "big_over-231": {
+   "headline": "Hardik Ka Shandar Over, Game Me Wapasi!",
+   "what": "Hardik Pandya ne Over 17 me sirf 4 runs diye aur Heinrich Klaasen ka bada wicket liya.",
+   "why": "Is over se India ki jeetne ki umeed 12% se badhkar 24% ho gayi hai. South Africa ko ab jeetne ke liye 18 balls me 22 runs chahiye aur unke 5 wickets baki hain.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone chhodo aur TV dekho, match abhi baki hai!",
+     "say": "Kya tight over tha, Hardik ne match me jaan daal di!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Thoda tension ka mahol hai, screen par najrein banaye rakho.",
+     "say": "Bas 22 runs chahiye, calm reh kar run banane honge."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "Ek aisi ball jis par batter koi bhi run nahi bana pata."
+    }
+   ]
+  },
+  "swing-232": {
+   "headline": "Bumrah Ki Dot Ball, Pressure Built!",
+   "what": "Jasprit Bumrah ne 18th over ki pehli ball dot nikali, David Miller koi run nahi bana paye.",
+   "why": "South Africa ko jeet ke liye ab 17 balls me 22 runs chahiye. Har ek dot ball se India ke jeetne ke chances thode badh jate hain, aur ab India ka win chance 24% se 28% ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone chhod kar screen pe dekho, Bumrah pressure bana rahe hain!",
+     "say": "Bumrah ki har dot ball humein match me waapas la rahi hai!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Thoda tension ka mahaul hai, par 5 wickets baki hain.",
+     "say": "Bas ek boundary nikal jaye to pressure kam ho jayega."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "Aisi ball jis par batter koi bhi run nahi bana pata."
+    }
+   ]
+  },
+  "wicket-235": {
+   "headline": "Bumrah Ne Urwaye Stumps, India Aage!",
+   "what": "Jasprit Bumrah ne Marco Jansen ko bowled kar ke South Africa ka chhatha wicket gira diya.",
+   "why": "South Africa ko jeet ke liye 14 balls mein 21 runs chahiye aur unke 4 wickets bache hain. Is wicket se India ki win chance 32% se seedha 51% ho gayi hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone rakh do aur screen dekho, Bumrah ne match palat diya hai!",
+     "say": "Boom Boom Bumrah! Ye wicket sabse bada tha boss!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Tension badh gayi hai, phone chhod kar screen par dhyan do.",
+     "say": "Ek aur wicket gir gaya, ab poora match Miller par hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "Jab bowler ki feki hui ball batter ko beat karke seedhe stumps par lagti hai aur batter out ho jata hai."
+    }
+   ]
+  },
+  "big_over-237": {
+   "headline": "Bumrah Ka Magic Over, Match India Ke Saath!",
+   "what": "Jasprit Bumrah ne apne aakhri over me sirf 2 runs diye aur Marco Jansen ko bowled kiya.",
+   "why": "Is dream over ne match poora palat diya, jisse India ki jeetne ki umeed 24% se seedha 59% ho gayi. Ab South Africa ko 12 balls me 20 runs chahiye aur 4 wickets bachi hain.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhodo aur TV screen par chipak jao, Boom Boom Bumrah ne game badal diya hai!",
+     "say": "Bumrah ne toh kamaal hi kar diya, ab trophy hamari hai!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Ab thoda tension ka mahaul hai, par David Miller abhi bhi crease par hain.",
+     "say": "Bas Miller bhai aakhri do overs me match nikal dein."
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "Jab bowler ki ball seedha wicket par lag kar stumps ko gira deti hai aur batter out ho jata hai."
+    },
+    {
+     "term": "dot ball",
+     "meaning": "Aisi ball jis par batter koi bhi run nahi bana pata."
+    }
+   ]
+  },
+  "swing-239": {
+   "headline": "Ek Aur Dot Ball, India Ka Control!",
+   "what": "Arshdeep Singh ne Keshav Maharaj ko over 19 ki doosri ball par koi run nahi lene diya.",
+   "why": "South Africa ko jeet ke liye 10 balls me 20 runs chahiye aur unke 4 wickets bache hain. Ek aur dot ball se India ki win chance 66% se badhkar 73% ho gayi hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone side par rakho aur har ball ko dhyan se dekho, game India ke haath me aa raha hai.",
+     "say": "Shabaash Arshdeep, ek aur dot ball! Pressure poora South Africa par hai."
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "TV par hi nazar rakho, required rate 12.00 ho chuka hai aur tension badhti ja rahi hai.",
+     "say": "Har ball dot ja rahi hai, ab jaldi se boundary chahiye."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "Aisi ball jis par batting kar rahi team koi run nahi bana pati."
+    }
+   ]
+  },
+  "big_over-243": {
+   "headline": "Arshdeep Ka Brilliant Over, India Super Close!",
+   "what": "Arshdeep Singh ne 19th over me sirf 4 runs diye aur koi wicket nahi girne diya.",
+   "why": "Is over se India ke jeetne ke chances 59% se seedha 85% ho gaye hain. Ab South Africa ko aakhri 6 balls me 16 runs chahiye, jo bilkul aasan nahi hone wala.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone side me rakho aur screen par chipak jao, Trophy ab bas ek over door hai!",
+     "say": "Kya over daala hai Arshdeep ne, bas 6 ball aur!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Nazrein TV screen par rakho, ab har ball par big shot lagna zaroori hai.",
+     "say": "Bas 6 balls me 16 runs chahiye, Miller abhi bhi crease par hai!"
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "Aisi ball jis par batter koi bhi run nahi bana pata."
+    }
+   ]
+  },
+  "final_over-243": {
+   "headline": "Aakhri Over, 16 Runs: Drama Full On!",
+   "what": "Arshdeep Singh gave away just 4 runs in the 19th over, leaving South Africa needing 16 runs off the final 6 balls to win.",
+   "why": "India's win chance is now 85% as South Africa need 16 runs in the last over with 4 wickets in hand. A brilliant 19th over has shifted the momentum heavily in India's favor.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Phone side pe rakho, aakhri 6 balls bachi hain aur India aage hai!",
+     "say": "Bas ek acchha over aur Trophy humari hai!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Screen se nazrein mat hatao, 6 balls mein 16 runs chahiye.",
+     "say": "Miller abhi bhi crease par hai, game over nahi hua."
+    }
+   },
+   "terms": []
+  },
+  "wicket-244": {
+   "headline": "Suryakumar Ka Unbelievable Catch, Miller Out!",
+   "what": "Hardik Pandya ki pehli ball par David Miller ne bada shot mara, aur Suryakumar Yadav ne boundary rope par adbhut catch pakad liya.",
+   "why": "David Miller ke out hone se match ab poori tarah India ke paas hai. South Africa ko ab jeetne ke liye 5 balls me 16 runs chahiye, aur India ki win chance 94% ho gayi hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone chhodo aur TV screen par dekho, ye catch trophy jitwa sakta hai!",
+     "say": "Kya incredible catch pakda hai Suryakumar ne boundary line par!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Ab toh bohot mushkil hai, phone dekhne ki zarurat nahi.",
+     "say": "Miller out ho gaya, ab 5 balls me 16 runs banana bohot hard hai."
+    }
+   },
+   "terms": [
+    {
+     "term": "boundary rope",
+     "meaning": "Khel ke maidan ki outer line, jiske paar ball chali jaye toh runs milte hain."
+    }
+   ]
+  },
+  "wicket-249": {
+   "headline": "Kagiso Rabada Out, Match Bilkul India Ke Haath!",
+   "what": "Hardik Pandya ne Kagiso Rabada ko Suryakumar Yadav ke haathon catch out karwa diya.",
+   "why": "South Africa ko ab 1 ball mein 9 runs chahiye, jo impossible ke barabar hai. India ki win chance ab 100% ho chuki hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone bilkul rakh do, ab bas aakhri ball ka jashn baki hai!",
+     "say": "Hardik ne 3rd wicket le liya, ab toh jeet pakki hai!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "Dil toot chuka hai, ab 1 ball mein 9 runs nahi ban sakte.",
+     "say": "Aakhri ball pe 9 runs impossible hain, match haath se nikal gaya."
+    }
+   },
+   "terms": []
+  },
+  "result-250": {
+   "headline": "India Champions Ban Gaya, T20 World Cup Jeeta!",
+   "what": "India ne South Africa ko 7 runs se hara kar T20 World Cup 2024 ka title jeet liya hai.",
+   "why": "South Africa 20 overs me 169/8 hi bana saki aur target 177 se 7 runs piche reh gayi. India ka win chance 100% ho chuka hai aur match khatam ho gaya hai.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Phone rakho aur jashn manao, India world champion hai!",
+     "say": "Ham jeet gaye, 7 runs se World Cup hamara hai!"
+    },
+    "B": {
+     "mood": "gutted",
+     "feel": "TV se nazrein hata sakte ho, final haath se nikal gaya.",
+     "say": "Bahut accha khele, par 7 runs se reh gaye."
+    }
+   },
+   "terms": []
   }
  }
 }
