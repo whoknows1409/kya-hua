@@ -54,8 +54,16 @@ describe("checks", () => {
     expect(spoilerHits("India won the toss", "en")).toEqual([]);
     expect(spoilerHits("Their last trophy was the 2013 Champions Trophy", "en")).toEqual([]);
     expect(spoilerHits("India jeet gaya bhai", "hinglish")).not.toEqual([]);
+    expect(spoilerHits("Final jeet liya India ne", "hinglish")).not.toEqual([]);
+    expect(spoilerHits("India ne toss jeet liya", "hinglish")).toEqual([]);
+    expect(spoilerHits("Semi-final jeet liya tha", "hinglish")).toEqual([]);
     expect(spoilerHits("भारत जीत गया", "hi")).not.toEqual([]);
+    expect(spoilerHits("भारत ने फ़ाइनल जीत लिया", "hi")).not.toEqual([]);
+    expect(spoilerHits("भारत ने टॉस जीत लिया", "hi")).toEqual([]);
     expect(spoilerHits("भारताने सामना जिंकला", "mr")).not.toEqual([]);
+    expect(spoilerHits("भारत जिंकला", "mr")).not.toEqual([]);
+    expect(spoilerHits("भारताने टॉस जिंकला", "mr")).toEqual([]);
+    expect(spoilerHits("दक्षिण आफ्रिकेने सगळे 8 सामने जिंकले", "mr")).toEqual([]);
   });
 
   it("asks for digits 0-9 in every language", () => {

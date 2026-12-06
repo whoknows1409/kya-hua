@@ -21,11 +21,33 @@ export function unknownNumbers(text: string, facts: unknown): number[] {
   return [...new Set(numbersIn(text))].filter((n) => !(Number.isInteger(n) && n <= 20) && !allowed.has(n));
 }
 
+// Phrases that would give away the result. They target "won the match /
+// final / World Cup" and "<team> won", not any form of "win": "won the toss"
+// and "won all 8 of their matches" are fine. The LLM judge is the main
+// spoiler check; these are a cheap backstop for cards.
+const TEAMS_HI = "(भारत|इंडिया|दक्षिण अफ़्रीका|दक्षिण अफ्रीका|साउथ अफ्रीका|पाकिस्तान)";
+const TEAMS_MR = "(भारत|दक्षिण आफ्रिका|साऊथ आफ्रिका|पाकिस्तान)";
 const SPOILERS: Record<Lang, RegExp[]> = {
   en: [/\bwon the (match|final|title|trophy|world cup|game)\b/i, /\bchampions?\b(?! trophy)/i, /\bwent on to\b/i, /\beventually\b/i, /\bwould (go on|prove|turn out)\b/i, /\bin hindsight\b/i],
-  hinglish: [/\bjeet (gaya|gayi|gaye|liya|li)\b/i, /\bchampion ban (gaya|gaye|gayi)\b/i, /\bwon the (match|final|title|trophy|world cup)\b/i, /\bbaad mein pata chala\b/i],
-  hi: [/जीत (गया|गई|गए|लिया|ली)/, /चैंपियन बन (गया|गई|गए)/, /विश्व विजेता बन/, /आगे चलकर/],
-  mr: [/जिंक(ला|ली|ले)/, /विजेते? ठर(ला|ली|ले)/, /पुढे जाऊन/],
+  hinglish: [
+    /\b(match|(?<!semi[- ]?)final|world cup|trophy|title)\s+(\w+\s+)?jeet\s+(gaya|gayi|gaye|liya|li)\b/i,
+    /\b(india|south africa|pakistan)\s+(ne\s+)?(?!toss)(\w+\s+)?jeet\s+(gaya|gayi|gaye|liya|li)\b/i,
+    /\bchampion ban (gaya|gaye|gayi)\b/i,
+    /\bbaad mein pata chala\b/i,
+  ],
+  hi: [
+    /(मैच|मुकाबला|(?<!सेमी)फ़ाइनल|(?<!सेमी)फाइनल|वर्ल्ड कप|विश्व कप|ट्रॉफी|ख़िताब|खिताब)\s+(\S+\s+)?जीत (गया|गई|गए|लिया|ली)/,
+    new RegExp(`${TEAMS_HI}\\s+(ने\\s+)?(?!टॉस)(\\S+\\s+)?जीत (गया|गई|गए|लिया|ली)`),
+    /चैंपियन बन (गया|गई|गए)/,
+    /विश्व विजेता बन/,
+    /आगे चलकर/,
+  ],
+  mr: [
+    /(सामना|मॅच|(?<!सेमी)फायनल|अंतिम सामना|वर्ल्ड कप|विश्वचषक|ट्रॉफी|विजेतेपद)\s+(\S+\s+)?जिंक(ला|ली|ले|लं)/,
+    new RegExp(`${TEAMS_MR}\\S*\\s+(?!टॉस)(\\S+\\s+)?जिंक(ला|ली|ले|लं)`),
+    /विश्वविजेते? ठर(ला|ली|ले)/,
+    /पुढे जाऊन/,
+  ],
 };
 
 export function spoilerHits(text: string, lang: Lang): string[] {
@@ -111,8 +133,9 @@ export function checkBriefing(b: Briefing, facts: unknown, lang: Lang, squadIds:
   const issues: string[] = [...digitIssues(text)];
   const unknown = unknownNumbers(text, facts);
   if (unknown.length) issues.push(`uses numbers that are not in the facts: ${unknown.join(", ")}`);
-  const hits = spoilerHits(text, lang);
-  if (hits.length) issues.push(`may reveal what happens later: "${hits.join('", "')}"`);
+  // no phrase-based spoiler check here: the briefing's background is full of
+  // past wins ("won all 8 matches"), which look like spoilers to a regex. The
+  // briefing only ever sees pre-match facts, and the judge checks it.
   issues.push(...languageIssues(text, lang), ...genderIssues(text, lang));
   for (const c of b.cast) if (!squadIds.has(c.player)) issues.push(`cast player "${c.player}" is not a squad id`);
   if (new Set(b.cast.map((c) => c.player)).size !== b.cast.length) issues.push("the same player appears twice in the cast");
