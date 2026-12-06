@@ -3,11 +3,11 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { markLiveDown, useLiveAvailable } from "@/lib/client/live";
-import { postJson, streamText } from "@/lib/client/stream";
+import { postJson } from "@/lib/client/stream";
 import { STRUCTURAL, type Moment } from "@/lib/cricket/moments";
 import type { Ball } from "@/lib/cricket/types";
 import type { MomentCard, Mood, Profile } from "@/lib/content/schema";
-import { INTEREST_NAMES, type Translate } from "@/lib/i18n/strings";
+import type { Translate } from "@/lib/i18n/strings";
 import type { MatchBundle } from "@/lib/match/bundle";
 
 const MOOD_BAR: Record<Mood, string> = {
@@ -123,36 +123,6 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
   );
 }
 
-function Analogy({ profile, mo, t }: { profile: Profile; mo: Moment; t: Translate }) {
-  const [text, setText] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const live = useLiveAvailable();
-  if (!profile.interest || (!live && text === null)) return null;
-  const run = async () => {
-    setBusy(true);
-    setText("");
-    try {
-      await streamText("/api/analogy", { profile, momentId: mo.id }, setText);
-    } catch {
-      setText(t("lineError"));
-      markLiveDown();
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="mt-3">
-      {text === null ? (
-        <button type="button" onClick={run} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-base text-chalk hover:bg-board-2 hover:text-plate">
-          {t("explainWith", { interest: INTEREST_NAMES[profile.lang][profile.interest] })}
-        </button>
-      ) : (
-        <p className="border-l-2 border-marigold pl-3 text-base text-plate">{text || (busy ? t("analogyLoading") : "")}</p>
-      )}
-    </div>
-  );
-}
-
 export function FeedItem(props: {
   mo: Moment;
   card: MomentCard;
@@ -212,7 +182,6 @@ export function FeedItem(props: {
           <p className={`mt-2 font-semibold ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
           <SayLine initial={view.say} profile={profile} at={mo.at} t={t} />
           <Terms card={card} />
-          <Analogy profile={profile} mo={mo} t={t} />
         </article>
       ) : (
         <h2>
