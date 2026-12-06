@@ -18,6 +18,7 @@ export function StoryLine(props: {
   side: Side;
   height: number;
   label: string;
+  description?: string;
   /** Labels under the axis (start, innings break, end), for the full-size version. */
   axis?: [string, string, string];
 }) {
@@ -47,7 +48,7 @@ export function StoryLine(props: {
 
   return (
     <figure className="w-full">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={height} role="img" aria-label={props.label} className="block overflow-visible">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" width="100%" height={height} role="img" aria-label={[props.label, props.description].filter(Boolean).join(". ")} className="block overflow-visible">
         <defs>
           <clipPath id={`${id}-up`}>
             <rect x="0" y="0" width={W} height={H / 2} />
