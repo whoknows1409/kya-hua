@@ -102,6 +102,7 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
   if (!b) {
     return (
       <div className="px-4 pb-1 pt-2">
+        <h2 className="sr-only">{t("currentState")}</h2>
         <p className="font-display text-3xl">
           {flags[A]} {teamName(A, lang)} <span className="text-dim">–</span> {teamName(B, lang)} {flags[B]}
         </p>
@@ -120,7 +121,8 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
           t("needToBeat", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft, other: teamName(A, lang), score: timeline.innings[0].score })
         : context.situation;
     return (
-      <section aria-label={t("currentState")} className="px-4 pb-1 pt-2">
+      <section aria-labelledby="score-heading" className="px-4 pb-1 pt-2">
+        <h2 id="score-heading" className="sr-only">{t("currentState")}</h2>
         <p className="text-lg font-semibold leading-snug">{lead}</p>
         <p className="mt-1 text-sm text-chalk">{context.score}</p>
         <div className="flex flex-wrap items-center gap-x-4 text-sm text-chalk">
@@ -143,6 +145,7 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
           : "";
   return (
     <div className="px-4 pb-1.5 pt-1">
+      <h2 className="sr-only">{t("currentState")}</h2>
       <div className="flex items-end gap-3">
         <span className="text-3xl leading-none" aria-hidden>
           {flags[batting]}
@@ -215,7 +218,9 @@ export function Rope(props: {
   const x = 50 - (yourWp - 0.5) * 92;
 
   return (
-    <section aria-label={t("chanceOfWinning")} className="border-y border-line bg-board/50 px-4 py-2.5">
+    <section aria-labelledby="chance-heading" className="border-y border-line bg-board/50 px-4 py-2.5">
+      {/* screen-reader headings: title, score, chance, then the cards */}
+      <h2 id="chance-heading" className="sr-only">{t("chanceOfWinning")}</h2>
       <p className="mb-1 text-sm text-chalk">{t("supporting", { team: teamName(props.yourTeam, props.lang) })}</p>
       <div className="flex items-center gap-2.5">
         <span className="shrink-0 text-sm font-semibold">
