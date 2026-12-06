@@ -4,8 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
   timeout: 60_000,
-  use: { baseURL: "http://localhost:3200", ...devices["Pixel 7"] },
-  webServer: {
+  use: { baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3200", ...devices["Pixel 7"] },
+  webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
     command: "npm run build && npx next start -p 3200",
     url: "http://localhost:3200",
     timeout: 240_000,
