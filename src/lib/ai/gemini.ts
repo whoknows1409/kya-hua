@@ -6,10 +6,14 @@ import type { z } from "zod";
 import { jsonSchema } from "@/lib/content/schema";
 
 export const MODELS = {
-  /** Offline card generation: quality matters more than speed. */
-  gen: process.env.GEMINI_GEN_MODEL || "gemini-3.8-flash",
+  /**
+   * Offline card writing. Benchmarked on the same hard moments: 3.5 Flash wrote
+   * natural Hindi and Marathi in ~3 s a card; 3.8 Flash took 40-70 s and hit
+   * quota limits; 3.5 Flash-Lite made factual slips.
+   */
+  gen: process.env.GEMINI_GEN_MODEL || "gemini-3.5-flash",
   /** Offline judge for generated cards. */
-  judge: process.env.GEMINI_JUDGE_MODEL || "gemini-3.8-flash",
+  judge: process.env.GEMINI_JUDGE_MODEL || "gemini-3.5-flash",
   /** Live answers in the app. Benchmarked: first words in ~1 s, natural Hindi and Marathi. */
   live: process.env.GEMINI_LIVE_MODEL || "gemini-3.5-flash-lite",
   /** Used when the live model is busy or down. Also ~1-2 s; bigger Flash models took 30+ s. */
