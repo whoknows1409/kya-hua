@@ -4,6 +4,7 @@
 // one part of the screen above a dimmed backdrop, with a short explanation
 // placed right next to it in the page flow (so it never covers the target).
 import type { Translate } from "@/lib/i18n/strings";
+import { Modal } from "@/components/Modal";
 
 export const GUIDE_KEY = "kyahua:guide-seen";
 export type GuideStep = 1 | 2 | 3;
@@ -33,7 +34,7 @@ export function GuideBackdrop() {
 
 export function GuideCallout({ step, t, onNext, onDone }: { step: GuideStep; t: Translate; onNext: () => void; onDone: () => void }) {
   return (
-    <div role="dialog" aria-modal="true" aria-label="Kya Hua?" className="relative z-50 mx-3 my-2 rounded-lg bg-plate px-4 py-3 text-pitch shadow-lg">
+    <Modal open onClose={onDone} title="Kya Hua?" className="guide-modal">
       <p className="text-base font-medium leading-snug">{t(`guide${step}`)}</p>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-sm font-semibold text-pitch/60">{step}/3</span>
@@ -43,11 +44,11 @@ export function GuideCallout({ step, t, onNext, onDone }: { step: GuideStep; t: 
               {t("skip")}
             </button>
           )}
-          <button type="button" onClick={step < 3 ? onNext : onDone} autoFocus className="min-h-11 rounded-full bg-pitch px-5 text-base font-semibold text-plate">
+          <button type="button" onClick={step < 3 ? onNext : onDone} className="min-h-11 rounded-full bg-pitch px-5 text-base font-semibold text-plate">
             {step < 3 ? t("next") : t("guideOk")}
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
