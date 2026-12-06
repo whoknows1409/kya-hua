@@ -20,6 +20,25 @@ import { SPEEDS, useReplay } from "./useReplay";
 
 type SheetName = "catchup" | "ask" | "share" | "chapters" | "menu" | null;
 
+/** Shown for the moment it takes to load the cards, so no other language flashes up. */
+function Placeholder() {
+  return (
+    <div className="grid h-full place-items-center" aria-busy="true">
+      <p className="animate-pulse font-display text-5xl text-marigold motion-reduce:animate-none">Kya Hua?</p>
+    </div>
+  );
+}
+
+function FeedPlaceholder() {
+  return (
+    <div className="space-y-3 p-4" aria-busy="true">
+      {[0, 1].map((k) => (
+        <div key={k} className="h-28 animate-pulse rounded-md bg-board/60 motion-reduce:animate-none" />
+      ))}
+    </div>
+  );
+}
+
 /** The n moments that moved the match most, kept in match order. */
 function biggest(moments: Moment[], n: number): Moment[] {
   const swing = (m: Moment) => Math.abs(m.wpAfter - m.wpBefore) + (m.kind === "innings_break" ? 1 : 0);
@@ -69,7 +88,11 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   // With AI cards loaded, only moments that have a card in the viewer's
   // language are told: never switch to English mid-feed. The plain English
   // fallback is used only when a language has no AI cards at all.
-  const told = useMemo(() => (set ? moments.filter((m) => set.cards[m.id]) : moments), [set, moments]);
+  const loadingCards = cards.status === "loading";
+  const told = useMemo(
+    () => (set ? moments.filter((m) => set.cards[m.id]) : cards.status === "missing" ? moments : []),
+    [set, cards.status, moments],
+  );
 
   const visible = useMemo(() => told.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [told, pos, started]);
   const missed = useMemo(() => told.filter((m) => m.at > seenAt && m.at <= pos), [told, seenAt, pos]);
@@ -132,7 +155,9 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
 
   return (
     <div lang={LANG_TAG[profile.lang]} className="relative flex h-full flex-col">
-      {!started ? (
+      {!started && loadingCards ? (
+        <Placeholder />
+      ) : !started ? (
         <Briefing
           briefing={set?.briefing ?? fallbackBriefing(bundle)}
           bundle={bundle}
@@ -184,7 +209,9 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
                 </div>
               </section>
             )}
-            {visible.length === 0 ? (
+            {loadingCards ? (
+              <FeedPlaceholder />
+            ) : visible.length === 0 ? (
               <p className="p-6 text-chalk">{t("emptyFeed")}</p>
             ) : (
               <ol>
