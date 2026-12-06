@@ -20,10 +20,10 @@ function gap(prev: Ball | undefined, next: Ball, speed: Speed): number {
   return Math.max(0.35, s * scale);
 }
 
-export function useReplay(balls: Ball[], initialAt: number) {
+export function useReplay(balls: Ball[], initialAt: number, initialSpeed: Speed = "quick") {
   const [pos, setPos] = useState(initialAt);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<Speed>("quick");
+  const [speed, setSpeed] = useState<Speed>(initialSpeed);
   const budget = useRef(0);
   const last = useRef<number | null>(null);
   const posRef = useRef(pos);
