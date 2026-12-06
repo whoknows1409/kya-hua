@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fallbackBriefing, fallbackCard } from "@/lib/content/fallback";
+import { offlineAnswer } from "@/lib/content/offline";
 import { profileFromParams } from "@/lib/content/profile";
 import type { MomentCard } from "@/lib/content/schema";
 import type { Moment } from "@/lib/cricket/moments";
-import { LANG_TAG, teamName, translator } from "@/lib/i18n/strings";
-import type { MatchBundle } from "@/lib/match/bundle";
+import { LANG_TAG, translator } from "@/lib/i18n/strings";
+import { namesFor, type MatchBundle } from "@/lib/match/bundle";
 import type { MatchSummary } from "@/lib/match/registry";
 import { Briefing } from "./Briefing";
 import { FeedItem } from "./Feed";
@@ -92,8 +93,18 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   const ball = pos >= 0 ? timeline.balls[pos] : undefined;
   const watchNow = Boolean(ball && ball.phase === "death" && yourWp > 0.2 && yourWp < 0.8);
   const flags = bundle.teamInfo ? Object.fromEntries(Object.entries(bundle.teamInfo).map(([k, v]) => [k, v.flag])) : {};
-  const situation =
-    ball?.inning === 2 && ball.runsNeeded! > 0 ? t("need", { team: teamName(B, profile.lang), runs: ball.runsNeeded!, balls: ball.ballsLeft }) : "";
+
+  // "Ask" without live AI: answered from the cards and briefing already on screen
+  const offline = (question: string) =>
+    offlineAnswer(question, {
+      latest: visible.filter((m) => m.at >= 0).map(cardFor),
+      briefing: set?.briefing ?? null,
+      involved: ball ? [ball.batter, ball.nonStriker, ball.bowler] : [],
+      nameOf: namesFor(bundle).full,
+      side: profile.side,
+      suggestions: { tense: t("q1"), watch: t("q2"), score: t("q3") },
+      note: t("askOffline"),
+    });
 
   const start = () => {
     setStarted(true);
@@ -199,7 +210,7 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
         <Catchup profile={profile} from={seenAt} to={pos} missed={biggest(missed, 6).map((mo) => ({ mo, card: cardFor(mo) }))} t={t} />
       </Sheet>
       <Sheet open={sheet === "ask"} onClose={() => setSheet(null)} title={t("ask")} t={t}>
-        <Ask profile={profile} at={pos} t={t} situation={situation} />
+        <Ask profile={profile} at={pos} t={t} offline={offline} />
       </Sheet>
       <Sheet open={sheet === "share"} onClose={() => setSheet(null)} title={t("share")} t={t}>
         <Share profile={profile} at={pos} t={t} />

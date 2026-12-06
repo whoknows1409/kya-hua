@@ -107,7 +107,7 @@ interface Turn {
   failed?: boolean;
 }
 
-export function Ask({ profile, at, t, situation }: { profile: Profile; at: number; t: Translate; situation: string }) {
+export function Ask({ profile, at, t, offline }: { profile: Profile; at: number; t: Translate; offline: (question: string) => string }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -130,7 +130,7 @@ export function Ask({ profile, at, t, situation }: { profile: Profile; at: numbe
     try {
       await streamText("/api/ask", { profile, at, question, history }, (a) => update({ a }));
     } catch {
-      update({ a: `${t("aiOffline")} ${situation}`, failed: true });
+      update({ a: offline(question), failed: true });
     } finally {
       setBusy(false);
     }
