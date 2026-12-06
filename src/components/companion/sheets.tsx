@@ -111,7 +111,11 @@ export function Ask({ profile, at, t, situation }: { profile: Profile; at: numbe
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [turns]);
+  // block body on purpose: browsers now return a Promise from scrollIntoView,
+  // and React would treat a returned value as the effect's clean-up function
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "end" });
+  }, [turns]);
 
   const ask = async (q: string) => {
     const question = q.trim().slice(0, 300);
