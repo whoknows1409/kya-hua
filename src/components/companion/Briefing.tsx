@@ -1,6 +1,7 @@
 "use client";
 
 import type { Chapter } from "@/lib/cricket/moments";
+import { chapterLabel } from "./sheets";
 import type { Briefing as BriefingT, Profile } from "@/lib/content/schema";
 import { teamName, type Translate } from "@/lib/i18n/strings";
 import type { MatchBundle } from "@/lib/match/bundle";
@@ -72,7 +73,7 @@ export function Briefing(props: {
             .filter((c) => c.at >= 0)
             .map((c) => (
               <button key={c.id} type="button" onClick={() => props.onJump(c.at)} className="shrink-0 rounded-full border border-line px-3 py-1 text-chalk hover:bg-board hover:text-plate">
-                {t(`ch_${c.id}`)}
+                {chapterLabel(c, t, teamName(A, profile.lang))}
               </button>
             ))}
         </div>
