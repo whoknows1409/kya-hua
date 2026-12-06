@@ -13,6 +13,7 @@ import { namesFor, type MatchBundle } from "@/lib/match/bundle";
 import type { MatchSummary } from "@/lib/match/registry";
 import { Briefing } from "./Briefing";
 import { FeedItem } from "./Feed";
+import { GuideBackdrop, GuideCallout, guideSeen, lift, markGuideSeen, type GuideStep } from "./Guide";
 import { Dock, ReplayBar, Rope, ScoreStrip } from "./parts";
 import { StoryLine } from "./StoryLine";
 import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
@@ -83,6 +84,8 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   const [nudge, setNudge] = useState<{ key: number; text: string } | null>(null);
   // one older card can be opened at a time; the newest is always open
   const [openId, setOpenId] = useState<string | null>(null);
+  const [guide, setGuide] = useState<GuideStep | null>(null);
+  const { setPlaying } = replay;
   const prevPos = useRef(pos);
 
   const set = cards.status === "ready" ? cards.set : null;
@@ -133,6 +136,22 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
       suggestions: { tense: t("q1"), watch: t("q2"), score: t("q3") },
       note: t("askOffline"),
     });
+
+  // first visit: a three-step guide, once the live screen has settled
+  useEffect(() => {
+    if (!started || loadingCards || guide !== null || guideSeen()) return;
+    const timer = window.setTimeout(() => {
+      setGuide(1);
+      setPlaying(false);
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [started, loadingCards, guide, setPlaying]);
+  const finishGuide = () => {
+    markGuideSeen();
+    setGuide(null);
+    setPlaying(true);
+  };
+  const nextGuide = () => setGuide((g) => (g && g < 3 ? ((g + 1) as GuideStep) : g));
 
   const start = () => {
     setStarted(true);
@@ -185,13 +204,17 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
             onMenu={() => setSheet("menu")}
             finished={finished}
           />
-          <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
-          <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
-            {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} />}
-          </Rope>
+          <div className={lift(guide === 1)}>
+            <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
+            <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
+              {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} />}
+            </Rope>
+          </div>
+          {guide === 1 && <GuideCallout step={1} t={t} onNext={nextGuide} onDone={finishGuide} />}
           {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk">{t("englishFallback")}</p>}
 
-          <main className="scroll-quiet flex-1 overflow-y-auto">
+          <main className={`scroll-quiet flex-1 overflow-y-auto ${lift(guide === 2)}`}>
+            {guide === 2 && <GuideCallout step={2} t={t} onNext={nextGuide} onDone={finishGuide} />}
             {finished && (
               <section className="border-b border-line px-4 py-5">
                 <h2 className="font-display text-3xl text-chalk">{t("storyTitle")}</h2>
@@ -244,7 +267,11 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
             )}
           </main>
 
-          <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={() => setSheet("catchup")} onAsk={() => setSheet("ask")} />
+          {guide === 3 && <GuideCallout step={3} t={t} onNext={nextGuide} onDone={finishGuide} />}
+          <div className={lift(guide === 3)}>
+            <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={() => setSheet("catchup")} onAsk={() => setSheet("ask")} />
+          </div>
+          {guide !== null && <GuideBackdrop />}
 
           {nudge && (
             <div key={nudge.key} role="status" className="lookup pointer-events-none absolute inset-x-3 top-3 z-20 rounded-lg bg-marigold px-4 py-2 text-pitch shadow-lg" onAnimationEnd={() => setNudge(null)}>
