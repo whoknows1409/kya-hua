@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { markLiveDown } from "@/lib/client/live";
 import { streamText } from "@/lib/client/stream";
 import type { Chapter, Moment } from "@/lib/cricket/moments";
 import type { MomentCard, Profile } from "@/lib/content/schema";
@@ -70,7 +71,11 @@ export function Catchup(props: {
     const ctrl = new AbortController();
     streamText("/api/catchup", { profile, from, to }, setText, ctrl.signal)
       .then(() => setState("done"))
-      .catch(() => !ctrl.signal.aborted && setState("offline"));
+      .catch(() => {
+        if (ctrl.signal.aborted) return;
+        setState("offline");
+        markLiveDown();
+      });
     return () => ctrl.abort();
   }, [profile, from, to, nothing]);
 
@@ -131,6 +136,7 @@ export function Ask({ profile, at, t, offline }: { profile: Profile; at: number;
       await streamText("/api/ask", { profile, at, question, history }, (a) => update({ a }));
     } catch {
       update({ a: offline(question), failed: true });
+      markLiveDown();
     } finally {
       setBusy(false);
     }

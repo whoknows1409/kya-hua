@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
+import { markLiveDown, useLiveAvailable } from "@/lib/client/live";
 import { postJson, streamText } from "@/lib/client/stream";
 import { STRUCTURAL, type Moment } from "@/lib/cricket/moments";
 import type { Ball } from "@/lib/cricket/types";
@@ -85,6 +86,7 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
   const [lines, setLines] = useState([initial]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const live = useLiveAvailable();
   const more = async () => {
     setBusy(true);
     setError(false);
@@ -93,6 +95,7 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
       setLines((l) => [...l, line]);
     } catch {
       setError(true);
+      markLiveDown();
     } finally {
       setBusy(false);
     }
@@ -103,9 +106,11 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
       <blockquote className="relative mt-1 rounded-2xl rounded-bl-sm bg-board-2 px-3 py-2 text-lg leading-snug text-plate">
         “{lines.at(-1)}”
       </blockquote>
-      <button type="button" onClick={more} disabled={busy} className="mt-1 text-sm text-chalk underline underline-offset-4 hover:text-plate disabled:opacity-50">
-        {busy ? t("aiBusy") : t("anotherLine")}
-      </button>
+      {live && (
+        <button type="button" onClick={more} disabled={busy} className="mt-1 text-sm text-chalk underline underline-offset-4 hover:text-plate disabled:opacity-50">
+          {busy ? t("aiBusy") : t("anotherLine")}
+        </button>
+      )}
       {error && <p className="text-sm text-vermilion">{t("lineError")}</p>}
     </figure>
   );
@@ -114,7 +119,8 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
 function Analogy({ profile, mo, t }: { profile: Profile; mo: Moment; t: Translate }) {
   const [text, setText] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  if (!profile.interest) return null;
+  const live = useLiveAvailable();
+  if (!profile.interest || (!live && text === null)) return null;
   const run = async () => {
     setBusy(true);
     setText("");
@@ -122,6 +128,7 @@ function Analogy({ profile, mo, t }: { profile: Profile; mo: Moment; t: Translat
       await streamText("/api/analogy", { profile, momentId: mo.id }, setText);
     } catch {
       setText(t("lineError"));
+      markLiveDown();
     } finally {
       setBusy(false);
     }
