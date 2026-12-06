@@ -1,0 +1,46 @@
+{
+  "_note": "Display names and roles for the demo squads. Keys are Cricsheet names.",
+  "teams": {
+    "India": { "short": "IND", "flag": "🇮🇳" },
+    "South Africa": { "short": "SA", "flag": "🇿🇦" },
+    "Pakistan": { "short": "PAK", "flag": "🇵🇰" }
+  },
+  "players": {
+    "RG Sharma": { "name": "Rohit Sharma", "short": "Rohit", "role": "captain, opening batter" },
+    "V Kohli": { "name": "Virat Kohli", "short": "Kohli", "role": "batter (opened in this tournament)" },
+    "RR Pant": { "name": "Rishabh Pant", "short": "Pant", "role": "wicketkeeper, batter" },
+    "SA Yadav": { "name": "Suryakumar Yadav", "short": "Suryakumar", "role": "batter" },
+    "AR Patel": { "name": "Axar Patel", "short": "Axar", "role": "all-rounder, left-arm spin bowler" },
+    "S Dube": { "name": "Shivam Dube", "short": "Dube", "role": "batting all-rounder" },
+    "HH Pandya": { "name": "Hardik Pandya", "short": "Hardik", "role": "all-rounder, fast-medium bowler" },
+    "RA Jadeja": { "name": "Ravindra Jadeja", "short": "Jadeja", "role": "all-rounder, left-arm spin bowler" },
+    "Kuldeep Yadav": { "name": "Kuldeep Yadav", "short": "Kuldeep", "role": "left-arm wrist-spin bowler" },
+    "Arshdeep Singh": { "name": "Arshdeep Singh", "short": "Arshdeep", "role": "left-arm fast bowler" },
+    "JJ Bumrah": { "name": "Jasprit Bumrah", "short": "Bumrah", "role": "fast bowler" },
+    "Mohammed Siraj": { "name": "Mohammed Siraj", "short": "Siraj", "role": "fast bowler" },
+
+    "RR Hendricks": { "name": "Reeza Hendricks", "short": "Hendricks", "role": "opening batter" },
+    "Q de Kock": { "name": "Quinton de Kock", "short": "de Kock", "role": "wicketkeeper, opening batter" },
+    "AK Markram": { "name": "Aiden Markram", "short": "Markram", "role": "captain, batter" },
+    "T Stubbs": { "name": "Tristan Stubbs", "short": "Stubbs", "role": "batter" },
+    "H Klaasen": { "name": "Heinrich Klaasen", "short": "Klaasen", "role": "batter, big hitter" },
+    "DA Miller": { "name": "David Miller", "short": "Miller", "role": "batter, finisher" },
+    "M Jansen": { "name": "Marco Jansen", "short": "Jansen", "role": "all-rounder, left-arm fast bowler" },
+    "KA Maharaj": { "name": "Keshav Maharaj", "short": "Maharaj", "role": "left-arm spin bowler" },
+    "K Rabada": { "name": "Kagiso Rabada", "short": "Rabada", "role": "fast bowler" },
+    "A Nortje": { "name": "Anrich Nortje", "short": "Nortje", "role": "fast bowler" },
+    "T Shamsi": { "name": "Tabraiz Shamsi", "short": "Shamsi", "role": "left-arm wrist-spin bowler" },
+
+    "Mohammad Rizwan": { "name": "Mohammad Rizwan", "short": "Rizwan", "role": "wicketkeeper, opening batter" },
+    "Babar Azam": { "name": "Babar Azam", "short": "Babar", "role": "captain, batter" },
+    "Usman Khan": { "name": "Usman Khan", "short": "Usman", "role": "batter" },
+    "Fakhar Zaman": { "name": "Fakhar Zaman", "short": "Fakhar", "role": "batter" },
+    "Imad Wasim": { "name": "Imad Wasim", "short": "Imad", "role": "all-rounder, left-arm spin bowler" },
+    "Shadab Khan": { "name": "Shadab Khan", "short": "Shadab", "role": "all-rounder, leg-spin bowler" },
+    "Iftikhar Ahmed": { "name": "Iftikhar Ahmed", "short": "Iftikhar", "role": "batter" },
+    "Shaheen Shah Afridi": { "name": "Shaheen Shah Afridi", "short": "Shaheen", "role": "left-arm fast bowler" },
+    "Naseem Shah": { "name": "Naseem Shah", "short": "Naseem", "role": "fast bowler" },
+    "Mohammad Amir": { "name": "Mohammad Amir", "short": "Amir", "role": "left-arm fast bowler" },
+    "Haris Rauf": { "name": "Haris Rauf", "short": "Rauf", "role": "fast bowler" }
+  }
+}
