@@ -1,5 +1,7 @@
 // Interface text in all four languages. AI writes the match content; these
 // are the fixed words around it. Keep them short: they sit on small buttons.
+// Hindi and Marathi verbs carry gender: never phrase anything so that it
+// assumes the reader (or the app) is male or female.
 import type { Interest, Lang } from "@/lib/content/schema";
 
 type Dict = Record<string, string>;
@@ -104,7 +106,7 @@ const hi: Dict = {
   menu: "और",
   matchStarts: "मैच शुरू",
   watchOther: "दूसरा मैच देखें",
-  analogyLoading: "सही मिसाल ढूँढ रहा हूँ…",
+  analogyLoading: "सही मिसाल आ रही है…",
   lineError: "अभी नई लाइन नहीं मिल पाई।",
   scanToJoin: "दूसरे फ़ोन पर जुड़ने के लिए स्कैन करें",
   copyLink: "लिंक कॉपी करें",
@@ -157,7 +159,7 @@ const hi: Dict = {
   mood_even: "किसी का भी मैच है",
   mood_worried: "थोड़ी चिंता की बात है",
   mood_miracle: "अब चमत्कार चाहिए",
-  mood_won: "आप जीत गए!",
+  mood_won: "आपकी टीम जीत गई!",
   mood_lost: "आज नहीं हुआ",
   watchNow: "अभी देखिए: हर गेंद अहम है",
   batting: "{team} की बैटिंग",
@@ -166,10 +168,10 @@ const hi: Dict = {
   overs: "{o} ओवर",
   inningsBreak: "इनिंग्स ब्रेक",
   beforeStart: "मैच शुरू होने वाला है",
-  catchupTitle: "जब आप नहीं देख रहे थे",
+  catchupTitle: "इस बीच क्या हुआ",
   nothingMissed: "कुछ बड़ा नहीं हुआ। आप अप-टू-डेट हैं।",
   aiOffline: "AI अभी जवाब नहीं दे पा रहा। फ़ीड के हिसाब से:",
-  aiBusy: "सोच रहा हूँ…",
+  aiBusy: "एक सेकंड…",
   recapTitle: "मैच ख़त्म",
   learned: "आज आपने सीखा",
   share: "साथ बैठे दोस्तों को भेजें",
@@ -194,7 +196,7 @@ const mr: Dict = {
   menu: "अजून",
   matchStarts: "मॅच सुरू",
   watchOther: "दुसरी मॅच बघा",
-  analogyLoading: "योग्य उदाहरण शोधतोय…",
+  analogyLoading: "योग्य उदाहरण येतंय…",
   lineError: "आत्ता नवी ओळ मिळाली नाही.",
   scanToJoin: "दुसऱ्या फोनवर जॉइन करायला स्कॅन करा",
   copyLink: "लिंक कॉपी करा",
@@ -259,7 +261,7 @@ const mr: Dict = {
   catchupTitle: "तुम्ही बघत नव्हता तेव्हा",
   nothingMissed: "काही मोठं घडलं नाही. तुम्ही अपडेट आहात.",
   aiOffline: "AI आत्ता उत्तर देऊ शकत नाही. फीडनुसार:",
-  aiBusy: "विचार करतोय…",
+  aiBusy: "एक सेकंद…",
   recapTitle: "मॅच संपली",
   learned: "आज तुम्ही शिकलात",
   share: "सोबतच्या मित्रांना पाठवा",
@@ -284,7 +286,7 @@ const hinglish: Dict = {
   menu: "Aur",
   matchStarts: "Match shuru",
   watchOther: "Doosra match dekho",
-  analogyLoading: "Sahi example dhoondh raha hoon…",
+  analogyLoading: "Sahi example aa raha hai…",
   lineError: "Abhi nayi line nahi mili.",
   scanToJoin: "Doosre phone pe join karne ke liye scan karo",
   copyLink: "Link copy karo",
@@ -346,10 +348,10 @@ const hinglish: Dict = {
   overs: "{o} overs",
   inningsBreak: "Innings break",
   beforeStart: "Match shuru hone wala hai",
-  catchupTitle: "Jab tum nahi dekh rahe the",
+  catchupTitle: "Is beech kya hua",
   nothingMissed: "Kuch bada nahi hua. Sab updated ho.",
   aiOffline: "AI abhi jawab nahi de pa raha. Feed ke hisaab se:",
-  aiBusy: "Soch raha hoon…",
+  aiBusy: "Ek second…",
   recapTitle: "Match khatam",
   learned: "Aaj tumne seekha",
   share: "Couch walon ko bhejo",
