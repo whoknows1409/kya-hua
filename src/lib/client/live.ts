@@ -4,14 +4,20 @@
 // outage, no key), so buttons that need live AI can step aside instead of
 // failing again. Everything else keeps working from the pre-written cards.
 import { useSyncExternalStore } from "react";
+import { LiveRequestError } from "./stream";
 
 const KEY = "kyahua:live-down";
 const listeners = new Set<() => void>();
 
-export function markLiveDown(): void {
+export function markLiveDown(error?: unknown): void {
   try {
-    sessionStorage.setItem(KEY, "1");
+    sessionStorage.setItem(KEY, error instanceof LiveRequestError && error.status === 429 ? "rate" : "offline");
   } catch {}
+  for (const listener of listeners) listener();
+}
+
+export function retryLive() {
+  try { sessionStorage.removeItem(KEY); } catch {}
   for (const listener of listeners) listener();
 }
 
@@ -24,7 +30,7 @@ function subscribe(listener: () => void) {
 
 function isAvailable(): boolean {
   try {
-    return sessionStorage.getItem(KEY) !== "1";
+    return sessionStorage.getItem(KEY) === null;
   } catch {
     return true;
   }
@@ -33,3 +39,6 @@ function isAvailable(): boolean {
 export function useLiveAvailable(): boolean {
   return useSyncExternalStore(subscribe, isAvailable, () => true);
 }
+
+function reason() { try { return sessionStorage.getItem(KEY); } catch { return null; } }
+export function useLiveFailure() { return useSyncExternalStore(subscribe, reason, () => null); }

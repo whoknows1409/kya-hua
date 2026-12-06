@@ -1,3 +1,6 @@
+export class LiveRequestError extends Error {
+  constructor(public status: number) { super(String(status)); }
+}
 // Reads a streamed text answer from one of the app's AI routes.
 export async function streamText(
   url: string,
@@ -11,7 +14,7 @@ export async function streamText(
     body: JSON.stringify(body),
     signal,
   });
-  if (!res.ok || !res.body) throw new Error(`${res.status}`);
+  if (!res.ok || !res.body) throw new LiveRequestError(res.status);
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let full = "";
@@ -32,6 +35,6 @@ export async function postJson<T>(url: string, body: unknown, signal?: AbortSign
     body: JSON.stringify(body),
     signal,
   });
-  if (!res.ok) throw new Error(`${res.status}`);
+  if (!res.ok) throw new LiveRequestError(res.status);
   return res.json() as Promise<T>;
 }
