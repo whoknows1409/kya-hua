@@ -219,7 +219,7 @@ export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void
         <span className="text-sm font-semibold leading-tight">{t("kyaHuaHint")}</span>
         {props.missed > 0 && (
           <span className="absolute -top-2.5 right-4 rounded-full bg-vermilion px-2 py-0.5 text-sm font-bold text-plate">
-            {t("missedCount", { n: props.missed })}
+            {t("missedCount", { n: props.missed > 9 ? "9+" : props.missed })}
           </span>
         )}
       </button>
