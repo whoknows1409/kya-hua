@@ -1,0 +1,355 @@
+{
+ "matchId": "1415755",
+ "lang": "en",
+ "level": "new",
+ "model": "gemini-3.5-flash",
+ "generatedAt": "2026-12-06T09:15:22.225Z",
+ "briefing": {
+  "hook": "It's the ultimate showdown: two undefeated teams meet in the T20 World Cup final!",
+  "stakes": "Both teams enter this final completely unbeaten. South Africa are playing in their first-ever men's World Cup final after years of knockout heartbreak. India are desperate for their first ICC trophy since 2013, especially after losing the 50-over World Cup final just 7 months ago.",
+  "teamPitch": {
+   "A": "Root for India if you want to see them end an 11-year drought and lift their first T20 World Cup since 2007.",
+   "B": "Root for South Africa to complete an incredible 9-match winning streak and capture their historic first World Cup title."
+  },
+  "howToWatch": "Each team gets up to 20 overs (120 balls) to score as many runs as possible. India bats first to set a target, and then South Africa will try to chase it down. Keep an eye on whether India can score above the 148-run average for this ground.",
+  "cast": [
+   {
+    "player": "RG Sharma",
+    "tagline": "India's captain leading from the front",
+    "story": "Rohit Sharma has been in brilliant form, scoring 248 runs in the tournament so far. That includes a blistering 92 against Australia to help propel his side here.",
+    "watchFor": "Aggressive shots early in the innings to set a huge tone."
+   },
+   {
+    "player": "JJ Bumrah",
+    "tagline": "India's lethal strike bowler",
+    "story": "Jasprit Bumrah has been almost impossible to score off, picking up 13 wickets in the tournament. He gives India massive control whenever he bowls.",
+    "watchFor": "Fast, unplayable deliveries that break crucial partnerships."
+   },
+   {
+    "player": "Q de Kock",
+    "tagline": "South Africa's explosive opening batter",
+    "story": "Quinton de Kock leads the way for South Africa's batting lineup with 204 runs in the tournament. His fast starts set the platform for their entire chase.",
+    "watchFor": "Crisp boundary hitting right from the start of the innings."
+   },
+   {
+    "player": "H Klaasen",
+    "tagline": "The dangerous middle-order big hitter",
+    "story": "Heinrich Klaasen is known across the world as one of the cleanest hitters against spin bowling. If South Africa need to accelerate late in the game, he is the key man.",
+    "watchFor": "Huge hits clearing the boundary ropes against spin."
+   }
+  ]
+ },
+ "cards": {
+  "wicket-11": {
+   "headline": "Disaster strikes as Rishabh Pant falls for zero",
+   "what": "Rishabh Pant was caught by wicketkeeper Quinton de Kock off Keshav Maharaj for zero runs.",
+   "why": "That is two big wickets in just three balls for Keshav Maharaj, pushing South Africa's win chance up to 56%. With India now at 23/2 after 2 overs, the pressure shifts massively onto the remaining batters.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Put down the phone right now, India is in trouble after losing two batters so quickly.",
+     "say": "That was way too risky, we cannot afford to lose another wicket right now!"
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up and cheer, South Africa just pulled off a double blow in one over!",
+     "say": "What an over by Maharaj! Two huge wickets already!"
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielding player who stands directly behind the stumps to catch balls missed or edged by the batter."
+    }
+   ]
+  },
+  "four-21": {
+   "headline": "Kohli hits back with a boundary",
+   "what": "Virat Kohli hits Keshav Maharaj for a four in the fourth over.",
+   "why": "India lost two quick wickets earlier, so this boundary helps rebuild the innings and pushes India's win chance up to 47%.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! Virat Kohli is taking on the bowler to rebuild this innings.",
+     "say": "Good shot by Kohli, we needed that boundary after losing two wickets."
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Stay tuned, South Africa still lead with a 53% win chance but India are fighting back.",
+     "say": "We need to get Kohli out before this partnership grows."
+    }
+   },
+   "terms": [
+    {
+     "term": "four",
+     "meaning": "A shot that reaches the boundary fence after touching the ground, giving the batting team 4 runs."
+    }
+   ]
+  },
+  "wicket-26": {
+   "headline": "Suryakumar falls as India lose third wicket early",
+   "what": "Suryakumar Yadav was caught by Heinrich Klaasen off Kagiso Rabada's bowling for just 3 runs.",
+   "why": "This is a major blow to India early in the match. Losing 3 wickets for 34 runs drops India's win chance down to 36%, putting South Africa firmly in control at 64%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Put down your phone right now, this is a serious crisis for India.",
+     "say": "That's three wickets down already, we really need a big partnership now."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up and cheer, your bowlers are dominating the final!",
+     "say": "Rabada gets Suryakumar! We are completely on top in this Powerplay."
+    }
+   },
+   "terms": [
+    {
+     "term": "Powerplay",
+     "meaning": "The first 6 overs of an innings where fielding restrictions make it easier for batters to score boundaries."
+    },
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, bringing the bowling team one step closer to ending the innings."
+    }
+   ]
+  },
+  "wicket-9": {
+   "headline": "Big blow for India as Rohit Sharma falls",
+   "what": "Keshav Maharaj gets Rohit Sharma caught by Heinrich Klaasen for 9 runs.",
+   "why": "Rohit Sharma was off to a fast start, so losing him early shifts the win chance 9 percentage points toward South Africa. India are now at 55% to win with 23 runs on the board and 1 wicket down.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone now, India just lost their captain early.",
+     "say": "That is a huge wicket for them, but Virat is still out there."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Time to look up and celebrate a huge breakthrough!",
+     "say": "Maharaj got Rohit! That pulls us right back into this final."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, ending their turn to bat."
+    }
+   ]
+  },
+  "powerplay_end-35": {
+   "headline": "Powerplay ends with India stumbling at 45 for 3",
+   "what": "The first 6 overs are over, leaving India at 45 for 3 with Virat Kohli and Axar Patel at the crease.",
+   "why": "Losing 3 early wickets has put South Africa ahead with a 59% chance to win, though India have reached 45 runs against an expected par total of 148.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Keep your eyes on the screen as the fielding restrictions relax.",
+     "say": "We lost 3 quick wickets, but Kohli is still there to rebuild this innings."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone, South Africa are in a strong position after the powerplay.",
+     "say": "Getting 3 wickets in the powerplay is a massive start for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "powerplay",
+     "meaning": "The first 6 overs of an innings where only 2 fielders can stand outside the inner circle."
+    },
+    {
+     "term": "crease",
+     "meaning": "The marked area on the pitch where the batter stands to play."
+    }
+   ]
+  },
+  "six-44": {
+   "headline": "Axar Patel breaks free with a big six",
+   "what": "Axar Patel hit Aiden Markram over the rope for a six on the third ball of the 8th over.",
+   "why": "This shot shifts India's win chance up by 5 percentage points to 47%, taking India to 57 for 3 as they attempt to build a solid score after early wickets.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now, Axar Patel is bringing some momentum back to the batting side!",
+     "say": "That massive six from Axar Patel is exactly what India needed right now!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep an eye on the TV, South Africa need to break this partnership soon.",
+     "say": "That was a big shot, but South Africa are still ahead at 53% win chance."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "A shot that travels all the way over the boundary rope without bouncing, scoring 6 runs."
+    }
+   ]
+  },
+  "six-51": {
+   "headline": "Axar launches another huge six in Barbados",
+   "what": "Axar Patel hits Keshav Maharaj over the boundary for a massive six.",
+   "why": "This shot lifts India to 68 for 3 and pushes their win chance up from 48% to 53%. After losing 3 quick wickets early on, India are rebuilding well in the middle overs.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone now, Axar Patel is turning this innings around!",
+     "say": "Axar is playing such a clutch knock under pressure today!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep an eye on the screen as India start to counter-attack.",
+     "say": "Maharaj already has 2 wickets today, so one mistake can change everything."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "A hit that clears the boundary rope on the fly, scoring 6 runs instantly."
+    }
+   ]
+  },
+  "start--1": {
+   "headline": "The final is ready to begin!",
+   "what": "India won the toss and chose to bat first against South Africa in the final.",
+   "why": "Both teams enter the final unbeaten, with South Africa slightly favoured at 51% win chance to India's 49% before the first ball.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now, India are about to start their innings!",
+     "say": "India chose to bat first, let's get a huge total on the board!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Keep your eyes on the screen as South Africa get ready to bowl.",
+     "say": "South Africa are bowling first, let's keep them below the 148 par score!"
+    }
+   },
+   "terms": [
+    {
+     "term": "toss",
+     "meaning": "A coin flip before the match where the winning captain chooses whether to bat or bowl first."
+    },
+    {
+     "term": "innings",
+     "meaning": "The phase of the match where one team bats to set or chase a target of runs."
+    }
+   ]
+  },
+  "big_over-5": {
+   "headline": "Dream start for India as Kohli attacks early!",
+   "what": "Virat Kohli smashed 3 fours off Marco Jansen to help India score 15 runs in the very first over.",
+   "why": "A huge opening over pushes India's win chance up to 59% from 49%. Taking 15 runs from the first 6 balls puts South Africa under immediate pressure.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up from your phone, Kohli has hit the ground running!",
+     "say": "15 runs off the first over, what a fiery start by Kohli!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Don't panic yet, there are still 19 overs left in this innings.",
+     "say": "Rough start for Jansen, but we just need one early wicket to settle in."
+    }
+   },
+   "terms": [
+    {
+     "term": "Powerplay",
+     "meaning": "The first 6 overs of a match when only 2 fielders can stand outside the inner circle."
+    }
+   ]
+  },
+  "wicket-84": {
+   "headline": "Mix-up cuts Axar Patel's brilliant innings short",
+   "what": "Axar Patel is run out by Quinton de Kock for 47 runs after a miscommunication while running between the wickets.",
+   "why": "Axar had brought India back into the match with 47 runs from 31 balls, but this sudden wicket drops India's win chance from 65% to 60%.",
+   "sides": {
+    "A": {
+     "mood": "gutted",
+     "feel": "Look up from your phone, that is a really painful way for Axar to go after playing so well.",
+     "say": "Axar was playing so well for his 47, what a terrible way to get out."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Look up now! South Africa just got a crucial wicket out of nowhere.",
+     "say": "De Kock came through with that sharp throw, what a huge wicket for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "run out",
+     "meaning": "A way a batter is dismissed if the opposition hits the wickets with the ball before the batter reaches safety while running."
+    }
+   ]
+  },
+  "six-88": {
+   "headline": "Shivam Dube clears the boundary with a six",
+   "what": "Shivam Dube hits Marco Jansen over the boundary rope for six on the first ball of the 15th over.",
+   "why": "This shot pushes India to 114 for 4 and moves their win chance to 63%. It helps India regain momentum straight away after losing Axar Patel to a run out.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now, India is immediately going on the attack again!",
+     "say": "That is huge from Dube, exactly what we needed right now!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep watching closely, South Africa need to stop these quick boundaries.",
+     "say": "Jansen needs to pull back his length so Dube cannot swing freely."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "A hit that clears the boundary fence without touching the ground, adding 6 runs to the score."
+    }
+   ]
+  },
+  "death_overs-93": {
+   "headline": "Final five overs begin: time to launch",
+   "what": "India reach 118 for 4 with 15 overs done, entering the final five overs of their innings.",
+   "why": "With 30 balls left in the innings, India are sitting at a 63% win chance. Every extra run scored now pushes the total past expected conditions and squeezes South Africa.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now, the final sprint of the innings is starting.",
+     "say": "15 overs down, time for Kohli and Dube to hit out now!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep watching closely, these final five overs will set the chase.",
+     "say": "If we keep them quiet here, 118 for 4 isn't out of reach."
+    }
+   },
+   "terms": [
+    {
+     "term": "death overs",
+     "meaning": "The last five overs of an innings where batters try to score as fast as possible."
+    }
+   ]
+  },
+  "milestone-104": {
+   "headline": "Virat Kohli reaches a steady fifty in Barbados",
+   "what": "Virat Kohli took a single off Anrich Nortje to reach 50 runs from 48 balls.",
+   "why": "India are 130/4 in the 17th over with a 63% chance of winning. Kohli anchoring one end gives India stability as they head into the final overs.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up and clap for the milestone. He rebuilt the innings after early wickets.",
+     "say": "Kohli has his fifty! Now let us get a big finish in these overs."
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Stay glued to the screen. South Africa are keeping India's win chance at 63%.",
+     "say": "He got his 50, but we can still limit India if Nortje strikes soon."
+    }
+   },
+   "terms": [
+    {
+     "term": "fifty",
+     "meaning": "A milestone reached when a single batter scores 50 runs in an innings."
+    }
+   ]
+  }
+ }
+}
