@@ -17,7 +17,9 @@ When a big match is on, one person on the couch usually follows cricket and the 
 - **Look up!** The phone buzzes when the match swings, so you can stay on Instagram the rest of the time.
 - **Share with your couch:** a link or QR code that opens the same match at the same moment.
 
-The demo replays real matches ball by ball: the 2024 T20 World Cup final (India v South Africa) and India v Pakistan in New York. Reviewers can open it at any time and use *Jump to* to reach the drama.
+The demo replays a real match ball by ball: the 2024 T20 World Cup final (India v South Africa), with AI cards in all four languages at both levels. Reviewers can open it at any time and use *Jump to* to reach the drama. A second match, India v Pakistan in New York, has its data, model and part of its cards ready; it stays off the match list until every language is complete, rather than switching language mid-match.
+
+Live AI features (catch-up, Ask, new lines, analogies) need a Gemini key with quota. Without it, the app tells the catch-up from the pre-written cards and answers questions from what the cards already explain, in the viewer's language.
 
 ## How the AI is used
 
