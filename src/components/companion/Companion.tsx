@@ -65,20 +65,24 @@ function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; s
   const set = cards.status === "ready" ? cards.set : null;
   const cardFor = useCallback((mo: Moment): MomentCard => set?.cards[mo.id] ?? fallbackCard(bundle, mo), [set, bundle]);
   const usingFallback = cards.status === "missing" && profile.lang !== "en";
+  // With AI cards loaded, only moments that have a card in the viewer's
+  // language are told: never switch to English mid-feed. The plain English
+  // fallback is used only when a language has no AI cards at all.
+  const told = useMemo(() => (set ? moments.filter((m) => set.cards[m.id]) : moments), [set, moments]);
 
-  const visible = useMemo(() => moments.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [moments, pos, started]);
-  const missed = useMemo(() => moments.filter((m) => m.at > seenAt && m.at <= pos), [moments, seenAt, pos]);
+  const visible = useMemo(() => told.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [told, pos, started]);
+  const missed = useMemo(() => told.filter((m) => m.at > seenAt && m.at <= pos), [told, seenAt, pos]);
 
   // buzz and flash when something big happens while the replay plays
   useEffect(() => {
     const from = prevPos.current;
     prevPos.current = pos;
     if (!replay.playing || pos <= from) return;
-    const big = moments.filter((m) => m.at > from && m.at <= pos && isNudge(m)).at(-1);
+    const big = told.filter((m) => m.at > from && m.at <= pos && isNudge(m)).at(-1);
     if (!big) return;
     setNudge({ key: Date.now(), text: cardFor(big).headline });
     if ("vibrate" in navigator) navigator.vibrate?.([90, 60, 90]);
-  }, [pos, replay.playing, moments, cardFor]);
+  }, [pos, replay.playing, told, cardFor]);
 
   const [A, B] = timeline.teams;
   const yourTeam = profile.side === "A" ? A : B;
@@ -110,9 +114,9 @@ function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; s
   const learned = useMemo(() => {
     if (!finished) return [];
     const seen = new Map<string, string>();
-    for (const mo of moments) for (const term of cardFor(mo).terms) if (!seen.has(term.term.toLowerCase())) seen.set(term.term.toLowerCase(), term.term);
+    for (const mo of told) for (const term of cardFor(mo).terms) if (!seen.has(term.term.toLowerCase())) seen.set(term.term.toLowerCase(), term.term);
     return [...seen.values()];
-  }, [finished, moments, cardFor]);
+  }, [finished, told, cardFor]);
 
   const otherMatch = summary.id === "1415755" ? "1415719" : "1415755";
 
