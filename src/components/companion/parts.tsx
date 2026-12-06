@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { oversText } from "@/lib/cricket/engine";
 import { matchContext } from "@/lib/cricket/context";
@@ -10,6 +11,11 @@ import type { Speed } from "./useReplay";
 
 // ------------------------------------------------------------------ icons
 export const Icon = {
+  home: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" />
+    </svg>
+  ),
   play: (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
       <path d="M7 4.5v15l13-7.5z" />
@@ -58,6 +64,10 @@ export function ReplayBar(props: {
   const { t } = props;
   return (
     <div className="flex items-center gap-1 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] text-sm">
+      {/* the replay position is saved on every ball, so the start screen offers Resume */}
+      <Link href="/" aria-label={t("home")} title={t("home")} className="grid size-10 shrink-0 place-items-center rounded-full text-chalk hover:bg-board hover:text-plate">
+        {Icon.home}
+      </Link>
       <span className="mr-1 rounded-sm bg-board px-2 py-0.5 text-chalk" title={t("replayOf")}>
         {t("replay")}
       </span>

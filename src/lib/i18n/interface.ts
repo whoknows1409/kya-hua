@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/content/schema";
 // Product UI copy kept separate from the generated match stories.
 export const UI_COPY: Record<Lang, Record<string, string>> = {
   en: {
+  "home": "Home",
   "needPlain": "{team} need {runs} runs from {balls} balls",
   "purpose": "Understand the match in your language.",
   "purposeDetail": "What happened, why it matters, and what to watch next.",
@@ -49,6 +50,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "Personalize explanations (optional)"
 },
   hi: {
+  "home": "होम",
   "needPlain": "{team} को {balls} गेंदों में {runs} रन चाहिए",
   "purpose": "मैच को अपनी भाषा में समझें।",
   "purposeDetail": "क्या हुआ, क्यों ज़रूरी है और आगे क्या देखें।",
@@ -95,6 +97,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समझाने का अंदाज़ चुनें (वैकल्पिक)"
 },
   mr: {
+  "home": "होम",
   "needPlain": "{team}ला {balls} चेंडूंमध्ये {runs} रन हवेत",
   "purpose": "मॅच तुमच्या भाषेत समजून घ्या.",
   "purposeDetail": "काय झालं, ते महत्त्वाचं का आहे आणि पुढे काय पाहायचं.",
@@ -141,6 +144,7 @@ export const UI_COPY: Record<Lang, Record<string, string>> = {
   "optionalPersonalization": "समजावण्याची पद्धत निवडा (ऐच्छिक)"
 },
   hinglish: {
+  "home": "Home",
   "needPlain": "{team} ko {balls} balls mein {runs} runs chahiye",
   "purpose": "Match apni language mein samjho.",
   "purposeDetail": "Kya hua, kyun important hai aur aage kya dekhein.",
