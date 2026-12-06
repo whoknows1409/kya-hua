@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 test("a beginner understands score and overs without asking AI", async ({ page }) => {
   await page.goto("/watch/1415755?side=A&lang=en&level=new&t=229");
-  await expect(page.getByText("South Africa need 24 runs from 20 balls", { exact: true })).toBeVisible();
+  await expect(page.getByText("South Africa need 24 runs from 20 balls to beat India's 176", { exact: true })).toBeVisible();
   await expect(page.getByText("153 runs, 5 batters out, 5 wickets left", { exact: true })).toBeVisible();
   await expect(page.getByText("You're following India", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);

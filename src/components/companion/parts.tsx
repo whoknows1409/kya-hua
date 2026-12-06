@@ -116,7 +116,8 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
     const lead = context.finished
       ? context.batting
       : b.inning === 2
-        ? t("needPlain", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft })
+        ? // say what the target means: beat the first innings' total
+          t("needToBeat", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft, other: teamName(A, lang), score: timeline.innings[0].score })
         : context.situation;
     return (
       <section aria-label={t("currentState")} className="px-4 pb-1 pt-2">
