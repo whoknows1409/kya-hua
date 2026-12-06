@@ -29,7 +29,7 @@ function biggest(moments: Moment[], n: number): Moment[] {
 /** A moment worth buzzing the phone for: the match moved a lot. */
 const isNudge = (m: Moment) => Math.abs(m.wpAfter - m.wpBefore) >= 0.07 || (m.kind === "wicket" && m.importance >= 10) || m.kind === "final_over";
 
-export function Companion({ bundle, summary }: { bundle: MatchBundle; summary: MatchSummary }) {
+export function Companion({ bundle, summary, otherMatchId }: { bundle: MatchBundle; summary: MatchSummary; otherMatchId: string | null }) {
   const params = useSearchParams();
   const profile = useMemo(() => profileFromParams(summary.id, new URLSearchParams(params.toString())), [summary.id, params]);
   if (!profile) {
@@ -45,10 +45,10 @@ export function Companion({ bundle, summary }: { bundle: MatchBundle; summary: M
       </div>
     );
   }
-  return <Watch bundle={bundle} summary={summary} profile={profile} initialAt={Number(params.get("t") ?? -1)} />;
+  return <Watch bundle={bundle} summary={summary} profile={profile} initialAt={Number(params.get("t") ?? -1)} otherMatchId={otherMatchId} />;
 }
 
-function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; summary: MatchSummary; profile: NonNullable<ReturnType<typeof profileFromParams>>; initialAt: number }) {
+function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: MatchBundle; summary: MatchSummary; profile: NonNullable<ReturnType<typeof profileFromParams>>; initialAt: number; otherMatchId: string | null }) {
   const { timeline, moments, chapters } = bundle;
   const t = translator(profile.lang);
   const cards = useCards(profile.matchId, profile.lang, profile.level);
@@ -118,7 +118,6 @@ function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; s
     return [...seen.values()];
   }, [finished, told, cardFor]);
 
-  const otherMatch = summary.id === "1415755" ? "1415719" : "1415755";
 
   return (
     <div lang={LANG_TAG[profile.lang]} className="relative flex h-full flex-col">
@@ -166,9 +165,11 @@ function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; s
                   <button type="button" onClick={() => setSheet("share")} className="rounded-full bg-marigold px-5 py-2 font-semibold text-pitch">
                     {t("share")}
                   </button>
-                  <Link href={`/watch/${otherMatch}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}`} className="rounded-full border border-line px-5 py-2 text-plate hover:bg-board">
-                    {t("watchOther")}
-                  </Link>
+                  {otherMatchId && (
+                    <Link href={`/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}`} className="rounded-full border border-line px-5 py-2 text-plate hover:bg-board">
+                      {t("watchOther")}
+                    </Link>
+                  )}
                 </div>
               </section>
             )}

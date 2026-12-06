@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Companion } from "@/components/companion/Companion";
-import { getBundle, MATCH_IDS, matchSummaries } from "@/lib/match/registry";
+import { getBundle, listedSummaries, MATCH_IDS, matchSummaries } from "@/lib/match/registry";
 
 export function generateStaticParams() {
   return MATCH_IDS.map((matchId) => ({ matchId }));
@@ -22,5 +22,6 @@ async function Watch({ params }: { params: PageProps<"/watch/[matchId]">["params
   const bundle = getBundle(matchId);
   const summary = matchSummaries().find((m) => m.id === matchId);
   if (!bundle || !summary) notFound();
-  return <Companion bundle={bundle} summary={summary} />;
+  const otherMatchId = listedSummaries().find((m) => m.id !== matchId)?.id ?? null;
+  return <Companion bundle={bundle} summary={summary} otherMatchId={otherMatchId} />;
 }
