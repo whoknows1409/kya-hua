@@ -14,6 +14,7 @@ import type { MatchSummary } from "@/lib/match/registry";
 import { Briefing } from "./Briefing";
 import { FeedItem } from "./Feed";
 import { Dock, ReplayBar, Rope, ScoreStrip } from "./parts";
+import { StoryLine } from "./StoryLine";
 import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
 import { useCards } from "./useCards";
 import { SPEEDS, useReplay } from "./useReplay";
@@ -185,13 +186,20 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
             finished={finished}
           />
           <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
-          <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow} />
+          <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
+            {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} />}
+          </Rope>
           {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk">{t("englishFallback")}</p>}
 
           <main className="scroll-quiet flex-1 overflow-y-auto">
             {finished && (
               <section className="border-b border-line px-4 py-5">
-                <h2 className="font-display text-3xl text-chalk">{t("learned")}</h2>
+                <h2 className="font-display text-3xl text-chalk">{t("storyTitle")}</h2>
+                <p className="text-sm text-chalk">{t("storyHint")}</p>
+                <div className="mt-3">
+                  <StoryLine timeline={timeline} pos={pos} side={profile.side} height={110} label={t("storyAria")} axis={[t("storyStart"), t("inningsBreak"), t("storyEnd")]} />
+                </div>
+                <h2 className="mt-6 font-display text-3xl text-chalk">{t("learned")}</h2>
                 {learned.length > 0 && (
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {learned.map((term) => (

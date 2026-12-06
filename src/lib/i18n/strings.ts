@@ -7,6 +7,11 @@ import type { Interest, Lang } from "@/lib/content/schema";
 type Dict = Record<string, string>;
 
 const en: Dict = {
+  storyHint: "Above the dashed line, your team is ahead. Dots are wickets.",
+  storyAria: "Your team's chance of winning, ball by ball, so far",
+  storyTitle: "The match in one picture",
+  storyStart: "Start",
+  storyEnd: "End",
   batsFirst: "Bats first",
   chases: "Chases",
   overN: "Over {n}",
@@ -97,6 +102,11 @@ const en: Dict = {
 };
 
 const hi: Dict = {
+  storyHint: "बीच की लाइन से ऊपर, आपकी टीम आगे है। बिंदु विकेट हैं।",
+  storyAria: "अब तक, गेंद दर गेंद, आपकी टीम के जीतने का चांस",
+  storyTitle: "पूरा मैच, एक तस्वीर में",
+  storyStart: "शुरुआत",
+  storyEnd: "अंत",
   batsFirst: "पहले बैटिंग",
   chases: "पीछा करेगा",
   overN: "ओवर {n}",
@@ -187,6 +197,11 @@ const hi: Dict = {
 };
 
 const mr: Dict = {
+  storyHint: "मधल्या रेषेच्या वर, तुमची टीम पुढे आहे. ठिपके म्हणजे विकेट्स.",
+  storyAria: "आत्तापर्यंत, चेंडू दर चेंडू, तुमच्या टीमची जिंकण्याची शक्यता",
+  storyTitle: "संपूर्ण मॅच, एका चित्रात",
+  storyStart: "सुरुवात",
+  storyEnd: "शेवट",
   batsFirst: "आधी बॅटिंग",
   chases: "पाठलाग करेल",
   overN: "ओव्हर {n}",
@@ -277,6 +292,11 @@ const mr: Dict = {
 };
 
 const hinglish: Dict = {
+  storyHint: "Beech ki line se upar, tumhari team aage hai. Dots wickets hain.",
+  storyAria: "Ab tak, ball by ball, tumhari team ka jeetne ka chance",
+  storyTitle: "Poora match, ek picture mein",
+  storyStart: "Start",
+  storyEnd: "End",
   batsFirst: "Pehle batting",
   chases: "Chase karega",
   overN: "Over {n}",
