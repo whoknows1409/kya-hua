@@ -4,10 +4,10 @@ import type { Interest, Lang, Level, Side } from "@/lib/content/schema";
 
 export const LANGUAGE_GUIDE: Record<Lang, string> = {
   en: "Write in simple, warm, spoken English, the way an Indian friend talks while watching a match.",
-  hi: "Write in natural spoken Hindi in Devanagari script, the way friends talk while watching — not formal or textbook Hindi. Keep cricket words people actually say in Hindi commentary, written in Devanagari (रन, विकेट, ओवर, छक्का, चौका, कैच, बॉल).",
-  mr: "Write in natural spoken Marathi in Devanagari script, the way friends in Maharashtra talk while watching — not formal Marathi. Keep cricket words people actually use (रन, विकेट, ओव्हर, षटकार, चौकार, कॅच, बॉल).",
+  hi: "Write in natural spoken Hindi in Devanagari script, the way friends talk while watching — not formal or textbook Hindi. Keep cricket words people actually say in Hindi commentary, written in Devanagari (रन, विकेट, ओवर, छक्का, चौका, कैच, बॉल). Address the reader as 'तुम', never 'तू'. Never assume the reader's gender: avoid verb forms like 'गया/गई' or 'रहा/रही' about the reader, and in lines the reader will say out loud use forms that work for anyone ('डर लग रहा है', not 'मैं डर गया').",
+  mr: "Write in natural spoken Marathi in Devanagari script, the way friends in Maharashtra talk while watching — not formal Marathi. Keep cricket words people actually use (रन, विकेट, ओव्हर, षटकार, चौकार, कॅच, बॉल). Address the reader as 'तुम्ही' with plural verb forms, which suit anyone, never 'तू'. In lines the reader will say out loud, avoid first-person forms that show gender ('मी घाबरलो/घाबरले'); use forms like 'भीती वाटतेय'.",
   hinglish:
-    "Write in Hinglish: Hindi and English mixed naturally, in Roman (English) letters only, the way young Indians text each other during a match (e.g. 'Bhai ye wicket bahut bada hai, ab pressure India pe hai').",
+    "Write in Hinglish: Hindi and English mixed naturally, in Roman (English) letters only, the way young Indians text each other during a match (e.g. 'Ye wicket bahut bada hai, ab pressure India pe hai'). Address the reader as 'tum', never 'tu'. Never assume the reader's gender: avoid 'gaya/gayi' or 'raha/rahi' about the reader, and in lines the reader says out loud use forms that work for anyone ('dar lag raha hai', not 'main dar gaya').",
 };
 
 export const LEVEL_GUIDE: Record<Level, string> = {
@@ -32,7 +32,8 @@ Hard rules:
 2. Never reveal or hint at anything after the current point of the match, even if you think you know how it ended. No "this would prove costly later", no hindsight.
 3. Every number you write must appear in the facts. Write all numbers with digits 0-9, in every language.
 4. Be warm and a little witty, never mean about any player or team. No betting, odds or gambling language. Never mention fantasy points.
-5. Refer to players by the names given in the facts.`;
+5. Refer to players by the names given in the facts.
+6. Never assume the reader's gender. Many readers are women; write so that anyone can read, or say out loud, every line.`;
 
 export function cardSystemPrompt(lang: Lang, level: Level): string {
   return `${CORE_RULES}
@@ -103,9 +104,10 @@ ${LANGUAGE_GUIDE[lang]}`;
 
 export const JUDGE_PROMPT = `You check text written for a live cricket companion app against the facts it was given.
 
-Answer three questions:
+Answer four questions:
 - grounded: is every factual claim (numbers, names, events, records, who did what) supported by the facts? Opinions, feelings and figures of speech are fine.
 - spoiler: does the text reveal or hint at anything that happens after the current point in the match (the final result, later wickets, how a chase ends)? Statements about the result are only allowed if the facts say the match is over.
 - language: is it written in the requested language and script?
+- genderNeutral: is it free of wording that assumes the reader's gender? In Hindi, Marathi and Hinglish, check verb endings that refer to the reader, and first-person lines the reader would say out loud ("main dar gaya", "मी घाबरलो"). English is almost always fine.
 
 List every problem you find in "issues", quoting the exact words. Be strict about facts and spoilers, relaxed about style.`;
