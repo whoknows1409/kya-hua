@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 import { INTERESTS, LANGS, type CardSet, type Interest, type Lang, type Level, type Side } from "@/lib/content/schema";
 import { INTEREST_NAMES, LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
 import type { MatchSummary } from "@/lib/match/registry";
+import { clearResume, saveProfile, useResume } from "@/lib/client/session";
+import { watchUrl } from "@/lib/content/profile";
 
 type Step = "lang" | "match" | "level" | "team" | "interest";
 const STEPS: Step[] = ["lang", "match", "level", "team", "interest"];
-const STORE = "kyahua:profile";
 
 interface Draft {
   lang?: Lang;
@@ -33,8 +34,11 @@ function Row({ onClick, children, selected }: { onClick: () => void; children: R
 
 export function Setup({ matches }: { matches: MatchSummary[] }) {
   const router = useRouter();
+  const storedResume = useResume();
+  const resume = matches.some((match) => match.id === storedResume?.profile.matchId) ? storedResume : null;
   const [step, setStep] = useState<Step>("lang");
-  const [draft, setDraft] = useState<Draft>({});
+  const [choices, setDraft] = useState<Draft>({});
+  const draft: Draft = { ...resume?.profile, ...choices };
   const [pitch, setPitch] = useState<CardSet["briefing"]["teamPitch"] | null>(null);
 
   // load the AI's "why support this team" lines for the team step
@@ -63,7 +67,7 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
   const finish = (interest?: Interest) => {
     const final = { ...draft, interest };
     if (!final.matchId || !final.side || !final.level) return;
-    localStorage.setItem(STORE, JSON.stringify(final));
+    saveProfile({ ...final, matchId: final.matchId, side: final.side, level: final.level, lang: final.lang ?? "en" });
     const q = new URLSearchParams({ side: final.side, lang: final.lang ?? "en", level: final.level });
     if (interest) q.set("interest", interest);
     router.push(`/watch/${final.matchId}?${q}`);
@@ -94,6 +98,10 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
         >
           {step === "lang" && (
             <>
+              {resume && <div className="mb-6 rounded-lg border border-line bg-board p-4">
+                <button type="button" onClick={() => router.push(watchUrl(resume.profile, resume.at))} className="min-h-12 w-full rounded-full bg-marigold px-4 font-semibold text-pitch">{t("resume")}</button>
+                <button type="button" onClick={() => { clearResume(); window.location.reload(); }} className="mt-2 min-h-11 w-full text-chalk underline">{t("startOver")}</button>
+              </div>}
               <h1 className="font-display text-4xl leading-none">
                 Pick your language
                 <span lang="hi" className="mt-1 block text-2xl text-chalk">अपनी भाषा चुनें</span>
