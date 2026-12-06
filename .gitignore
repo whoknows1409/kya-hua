@@ -48,3 +48,10 @@ __pycache__/
 # playwright
 /test-results/
 /playwright-report/
+
+# UI/UX audit notes and screenshot evidence stay local
+/UI_UX_AUDIT.md
+/UI_UX_IMPLEMENTATION_PLAN.md
+/UI_UX_IMPLEMENTATION_RESULTS.md
+/audit-evidence/
+/implementation-evidence/
