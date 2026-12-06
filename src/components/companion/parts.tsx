@@ -108,12 +108,12 @@ export function ScoreStrip({ timeline, pos, lang, t, flags }: { timeline: Timeli
           ? t("batting", { team: teamName(A, lang) })
           : "";
   return (
-    <div className="px-4 pb-1 pt-2">
+    <div className="px-4 pb-1.5 pt-1">
       <div className="flex items-end gap-3">
         <span className="text-3xl leading-none" aria-hidden>
           {flags[batting]}
         </span>
-        <p className="font-display text-[44px] leading-none" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
+        <p className="font-display text-[38px] leading-none" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
           <span className="plate px-1.5">{b.score}</span>
           <span className="px-1 text-dim">/</span>
           <span className="plate px-1.5">{b.wickets}</span>
@@ -125,7 +125,7 @@ export function ScoreStrip({ timeline, pos, lang, t, flags }: { timeline: Timeli
           </p>
         )}
       </div>
-      {situation && <p className="mt-1.5 text-lg font-medium leading-snug">{situation}</p>}
+      {situation && <p className="mt-1 text-base font-medium leading-snug">{situation}</p>}
     </div>
   );
 }
@@ -165,6 +165,8 @@ export function Rope(props: {
   flags: Record<string, string>;
   finished: boolean;
   watchNow: boolean;
+  /** Shown under the rope: the story line of the match so far. */
+  children?: React.ReactNode;
 }) {
   const { yourWp, t } = props;
   const prev = useRef(yourWp);
@@ -179,27 +181,36 @@ export function Rope(props: {
   const x = 50 - (yourWp - 0.5) * 92;
 
   return (
-    <section aria-label={t("chanceOfWinning")} className="border-y border-line bg-board/50 px-4 py-3">
-      <div className="flex items-baseline justify-between text-sm">
-        <span className="font-semibold">
-          {props.flags[props.yourTeam]} {teamName(props.yourTeam, props.lang)} <span className="font-display text-2xl text-plate">{you}%</span>
+    <section aria-label={t("chanceOfWinning")} className="border-y border-line bg-board/50 px-4 py-2.5">
+      <div className="flex items-center gap-2.5">
+        <span className="shrink-0 text-sm font-semibold">
+          {props.flags[props.yourTeam]} <span className="font-display text-2xl text-plate">{you}%</span>
         </span>
-        <span className="text-chalk">
-          <span className="font-display text-2xl">{100 - you}%</span> {teamName(props.theirTeam, props.lang)} {props.flags[props.theirTeam]}
-        </span>
-      </div>
-      <div key={jolt} className={`relative mt-2 h-5 ${jolt ? "jolt" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={you} aria-valuetext={`${you}%`}>
-        <div className="rope absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full" />
-        <div className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-dim" aria-hidden />
         <div
-          className="absolute top-1/2 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-marigold shadow-[0_0_0_2px_var(--color-pitch)] transition-[left] duration-700 ease-tug motion-reduce:transition-none"
-          style={{ left: `${x}%` }}
-          aria-hidden
-        />
+          key={jolt}
+          className={`relative h-5 flex-1 ${jolt ? "jolt" : ""}`}
+          role="meter"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={you}
+          aria-valuetext={`${teamName(props.yourTeam, props.lang)} ${you}%, ${teamName(props.theirTeam, props.lang)} ${100 - you}%`}
+        >
+          <div className="rope absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full" />
+          <div className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-dim" aria-hidden />
+          <div
+            className="absolute top-1/2 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-marigold shadow-[0_0_0_2px_var(--color-pitch)] transition-[left] duration-700 ease-tug motion-reduce:transition-none"
+            style={{ left: `${x}%` }}
+            aria-hidden
+          />
+        </div>
+        <span className="shrink-0 text-sm text-chalk">
+          <span className="font-display text-2xl">{100 - you}%</span> {props.flags[props.theirTeam]}
+        </span>
       </div>
-      <p className={`mt-2 text-base font-semibold ${MOOD_COLOR[mood]}`}>
-        {t(`mood_${mood}`)}
-        {props.watchNow && !props.finished && <span className="block text-sm font-medium text-marigold">{t("watchNow")}</span>}
+      {props.children && <div className="mt-2">{props.children}</div>}
+      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
+        <span className={`text-base font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
+        {props.watchNow && !props.finished && <span className="text-sm font-medium text-marigold">{t("watchNow")}</span>}
       </p>
     </section>
   );
