@@ -1,0 +1,628 @@
+{
+ "matchId": "1415719",
+ "lang": "en",
+ "level": "new",
+ "model": "gemini-3.5-flash",
+ "generatedAt": "2026-12-06T09:41:08.327Z",
+ "briefing": {
+  "hook": "It's India versus Pakistan — cricket's absolute biggest rivalry, playing right here in New York!",
+  "stakes": "These two teams only get to play each other at giant tournament events like this one. Pakistan are under huge pressure after losing their opener to the United States, while India come in feeling good after defeating Ireland.",
+  "teamPitch": {
+   "A": "Root for India if you love a team riding high after winning their first game of the tournament.",
+   "B": "Root for Pakistan if you love a determined side fighting to turn their tournament around after a tough loss."
+  },
+  "howToWatch": "Each team gets up to 120 balls to score as many runs as possible. India sets the target by batting first, and then Pakistan tries to beat that total to win. The pitches at this ground have produced low-scoring games, so expected totals around 120 runs might be very competitive.",
+  "cast": [
+   {
+    "player": "RG Sharma",
+    "tagline": "India's captain leading from the front",
+    "story": "Rohit Sharma captains India and set the pace in their first game by scoring 52 runs. He will be setting the tone today as an opening batter.",
+    "watchFor": "Look out for him to start India's innings strong early on."
+   },
+   {
+    "player": "Babar Azam",
+    "tagline": "Pakistan's calm captain at the crease",
+    "story": "Babar Azam leads Pakistan and scored 44 runs in their opening tournament game. His team desperately needs a win today, so all eyes are on him to score big.",
+    "watchFor": "Watch how he anchors Pakistan's batting run chase."
+   },
+   {
+    "player": "HH Pandya",
+    "tagline": "India's wicket-taking all-rounder",
+    "story": "Hardik Pandya is a key all-rounder who bowls fast-medium pace. He already has 3 wickets in the tournament and brings serious threat to India's bowling attack.",
+    "watchFor": "Watch for him coming in to break up Pakistan's batting order."
+   },
+   {
+    "player": "Shaheen Shah Afridi",
+    "tagline": "Pakistan's dangerous left-arm fast bowler",
+    "story": "Shaheen Shah Afridi leads Pakistan's speed attack with his left-arm fast bowling. He also chipped in with 23 runs with the bat in their first match.",
+    "watchFor": "Watch for his fast bowling deliveries right at the start of India's batting."
+   }
+  ]
+ },
+ "cards": {
+  "start--1": {
+   "headline": "India vs Pakistan is about to start!",
+   "what": "Pakistan won the toss and chose to bowl first, so India will bat now.",
+   "why": "This is cricket's biggest rivalry, and Pakistan start with a slight 51% win chance to India's 49%. On a tough pitch where 120 is a par score, setting a safe early total will be everything.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Put your phone down now, Rohit Sharma and India are ready to bat!",
+     "say": "Let's get a strong start on this pitch today!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Babar Azam chose to bowl first, so look up for early wickets!",
+     "say": "Good decision to field first, let's get some quick wickets now!"
+    }
+   },
+   "terms": [
+    {
+     "term": "toss",
+     "meaning": "A coin flip before the match where the winning captain chooses whether to bat or bowl first."
+    },
+    {
+     "term": "par score",
+     "meaning": "The expected total number of runs a team should score on this specific pitch."
+    }
+   ]
+  },
+  "six-2": {
+   "headline": "Rohit Sharma smashes a huge six!",
+   "what": "Rohit Sharma flicked Shaheen Shah Afridi over the boundary for a six on the third ball of the match.",
+   "why": "It is a great start for India in the first over, pushing their win chance to 56%. Getting early boundaries during the Powerplay helps set up a solid score on a tough pitch.",
+   "sides": {
+    "A": {
+     "mood": "celebrate",
+     "feel": "Look up right now, Rohit Sharma has set the tone immediately!",
+     "say": "What a massive hit by Rohit to get us going early!"
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Keep watching, Shaheen Shah Afridi just got hit for a big one.",
+     "say": "Come on Shaheen, bounce back on the next ball!"
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "When the batter hits the ball completely over the boundary without it touching the ground, scoring 6 runs."
+    },
+    {
+     "term": "Powerplay",
+     "meaning": "The first 6 overs of an innings when strict field rules make it easier for batters to score boundaries."
+    }
+   ]
+  },
+  "wicket-8": {
+   "headline": "Huge blow for India as Virat Kohli falls!",
+   "what": "Virat Kohli was caught by Usman Khan off Naseem Shah's bowling for 4 runs.",
+   "why": "Losing a key batter so early shifts the win chance by 10 percentage points, giving Pakistan the edge at 52%. India are now 12/1 in the second over.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone now — that is a massive wicket to lose so early.",
+     "say": "Oh no, Kohli is out already! That is a big breakthrough for Pakistan."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Put down everything and cheer, this is the early wicket Pakistan needed!",
+     "say": "What a start! Naseem Shah got Kohli early!"
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "The bowler who delivered the ball that led to the batter getting out."
+    },
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, ending their turn to bat."
+    }
+   ]
+  },
+  "wicket-16": {
+   "headline": "Rohit Sharma falls as Pakistan strike again!",
+   "what": "Shaheen Shah Afridi got Rohit Sharma out, caught by Haris Rauf for 13 runs.",
+   "why": "With both openers back in the pavilion, India are down to 19/2 in the 3rd over. Pakistan's win chance jumped 10 percentage points to 58%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up right now, both key batters are out early.",
+     "say": "Both Rohit and Kohli gone already, we really need a solid partnership now."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Put the phone away and cheer, your bowlers are flying!",
+     "say": "Shaheen got Rohit! What a dream start for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "WICKET",
+     "meaning": "When a batter gets out and must leave the field, ending their turn to bat."
+    }
+   ]
+  },
+  "big_over-19": {
+   "headline": "Afridi removes Rohit after brilliant tight over!",
+   "what": "Shaheen Shah Afridi conceded just 1 run while taking the prized wicket of Rohit Sharma in a dominant third over.",
+   "why": "This fantastic over swung Pakistan's chance of winning up to 58%, leaving India in trouble at 20/2.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up right now, both of India's openers are back in the pavilion.",
+     "say": "That was a massive wicket, we really need a steady partnership now."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Put your phone down and cheer, Pakistan have completely taken charge of this match!",
+     "say": "Afridi got Rohit! What a dream start for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, leaving their team with one less player to bat."
+    }
+   ]
+  },
+  "six-27": {
+   "headline": "Axar Patel launches a big six off Afridi!",
+   "what": "Axar Patel hit Shaheen Shah Afridi straight over the boundary for a massive six.",
+   "why": "After losing two quick wickets, India needed to swing the momentum back, and this shot shifted the win chance by 7 percentage points in India's favor. India are now at 34 runs for 2 wickets in the fifth over, putting their win chance at 54%.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up right now! India are fighting back in style.",
+     "say": "That is massive from Axar! Exactly the counter-attack we needed right now."
+    },
+    "B": {
+     "mood": "worried",
+     "feel": "Look up from your phone, Pakistan's grip on the match just loosened a bit.",
+     "say": "Afridi was bowling so well, but Axar just hit him out of the park."
+    }
+   },
+   "terms": [
+    {
+     "term": "six",
+     "meaning": "A shot that goes all the way over the boundary rope without touching the ground, scoring 6 runs."
+    }
+   ]
+  },
+  "big_over-31": {
+   "headline": "Massive 14-run over shifts control to India!",
+   "what": "Shaheen Shah Afridi conceded 14 runs without taking a wicket in the fifth over, as Axar Patel hit a boundary and a six.",
+   "why": "India's win chance jumped from 43% to 56% after recovering to 38/2 in the powerplay. Scoring heavily in this over puts India ahead of the expected par score of 120 on a tricky pitch.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone right now, momentum has swung back to India!",
+     "say": "That massive over from Axar Patel has put us right back in charge!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put down your drink and watch, Pakistan just gave away a huge chunk of runs.",
+     "say": "Shaheen leaking 14 runs in that over really let India off the hook."
+    }
+   },
+   "terms": [
+    {
+     "term": "powerplay",
+     "meaning": "The first 6 overs of the innings where fielding rules make it easier for batters to score boundaries."
+    },
+    {
+     "term": "par score",
+     "meaning": "The expected total score for a team batting first based on pitch conditions, set at 120 here."
+    }
+   ]
+  },
+  "powerplay_end-37": {
+   "headline": "Powerplay ends with India at 50/2",
+   "what": "India finished the first 6 overs at 50 runs for 2 wickets, with Rishabh Pant and Axar Patel building a 31-run partnership.",
+   "why": "Even after losing 2 early wickets, India scored well above the standard run rate on a low-scoring ground. With 65% win chance, India remain ahead, but fielders can now spread out to slow down the scoring.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone, India bounced back great after those early wickets!",
+     "say": "Fifty runs in 6 overs after losing Rohit and Virat is a solid recovery!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Keep watching, the early restriction period is over and Pakistan can spread the field now.",
+     "say": "Now that the powerplay is over, we can control the boundaries better."
+    }
+   },
+   "terms": [
+    {
+     "term": "Powerplay",
+     "meaning": "The first 6 overs of an innings where only 2 outer fielders are allowed, making boundary hitting easier."
+    }
+   ]
+  },
+  "wicket-48": {
+   "headline": "Naseem Shah knocks over Axar Patel!",
+   "what": "Naseem Shah bowled Axar Patel out, taking his second wicket of the match.",
+   "why": "Axar Patel was building momentum, but this wicket drops India's win chance from 68% to 60%. Pakistan gets a crucial breakthrough to slow India down at 58/3.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Look up from your phone now, India just lost their third wicket.",
+     "say": "Axar was looking good, but Naseem got him. Need a big partnership now."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Time to celebrate, Pakistan just broke a dangerous partnership!",
+     "say": "Naseem Shah strikes again! That is huge for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "bowled",
+     "meaning": "When the bowler's ball hits the target behind the batter, putting the batter out immediately."
+    }
+   ]
+  },
+  "wicket-83": {
+   "headline": "Naseem Shah strikes again to dismiss Shivam Dube!",
+   "what": "Naseem Shah caught Shivam Dube off his own bowling to take his 3rd wicket of the match.",
+   "why": "India are now 5 wickets down at 95, lowering their win chance from 70% to 64%. It pulls Pakistan right back into the contest as India lose half their batting lineup.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Look up from your phone, another wicket has fallen for India.",
+     "say": "Naseem is bowling so well today, we really need Pant to stay till the end."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Time to cheer, Pakistan are picking up regular wickets!",
+     "say": "That is 3 wickets for Naseem Shah now, what a catch off his own bowling!"
+    }
+   },
+   "terms": [
+    {
+     "term": "caught",
+     "meaning": "When a batter hits the ball in the air and a fielder catches it before it touches the ground, putting the batter out."
+    },
+    {
+     "term": "wicket",
+     "meaning": "When a batter gets out, bringing the bowling team one step closer to ending the inning."
+    }
+   ]
+  },
+  "wicket-89": {
+   "headline": "Mohammad Amir gets Rishabh Pant for 42!",
+   "what": "Rishabh Pant was caught by Babar Azam off Mohammad Amir's bowling for 42 runs.",
+   "why": "This is a big blow for India as their top scorer is out, leaving them at 96/6 in over 15. Pakistan's chances of winning jumped by 7 percentage points up to 45%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone now, this is a dangerous situation for India.",
+     "say": "Pant was playing so well, we really needed him to stay till the end."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Definitely put your phone away and celebrate this huge wicket!",
+     "say": "Amir got Pant! That is the biggest wicket of the match for us!"
+    }
+   },
+   "terms": [
+    {
+     "term": "caught",
+     "meaning": "When a batter hits the ball in the air and a fielder catches it before it touches the ground, putting the batter out."
+    }
+   ]
+  },
+  "wicket-90": {
+   "headline": "Mohammad Amir strikes again on back-to-back balls!",
+   "what": "Ravindra Jadeja was caught by Imad Wasim off Mohammad Amir's bowling for 0 runs.",
+   "why": "This second straight wicket leaves India at 96/7 in over 15. The win chance swings by 8 percentage points, making Pakistan the favorites now at 53%.",
+   "sides": {
+    "A": {
+     "mood": "gutted",
+     "feel": "Look up right now, India are losing wickets on consecutive balls.",
+     "say": "Two wickets in two balls, we are really struggling at 96 for 7."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Time to look up from your phone and celebrate this double strike!",
+     "say": "Mohammad Amir is on fire with two wickets in two balls!"
+    }
+   },
+   "terms": [
+    {
+     "term": "caught",
+     "meaning": "When a batter hits the ball in the air and a fielder catches it before it touches the ground, putting the batter out."
+    }
+   ]
+  },
+  "big_over-94": {
+   "headline": "Mohammad Amir grabs two wickets in two balls!",
+   "what": "Mohammad Amir took two wickets off consecutive deliveries, removing Rishabh Pant and Ravindra Jadeja while giving away just one run in the 15th over.",
+   "why": "Pakistan flipped the match completely, pushing India down to 97 for 7 and shifting Pakistan's win chance from 38% to 54%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Put down your phone—India has lost seven wickets now and needs to survive the final overs.",
+     "say": "That over from Amir completely turned things around against us."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up right now! Pakistan has stormed into the lead after a dream over.",
+     "say": "Back-to-back wickets for Amir! We are totally in control now!"
+    }
+   },
+   "terms": [
+    {
+     "term": "over",
+     "meaning": "A set of six valid balls bowled by one bowler from one end of the pitch."
+    },
+    {
+     "term": "wickets",
+     "meaning": "When a batter is dismissed and out of the game, bringing in the next player."
+    }
+   ]
+  },
+  "death_overs-94": {
+   "headline": "Final 5 overs begin with India at 97/7",
+   "what": "India are 97/7 after 15 overs, with the final 5 overs of their innings about to start.",
+   "why": "With 7 wickets down, India need to push near the expected 120 par score to stay competitive. Pakistan currently hold a 54% win chance with 30 balls left in the innings.",
+   "sides": {
+    "A": {
+     "mood": "tense",
+     "feel": "Look up now, India need every single run in these last 30 balls.",
+     "say": "We really need to squeeze out another 20 or 30 runs here."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Keep watching, Pakistan can wrap this innings up very quickly now.",
+     "say": "Just 3 more wickets to go, let's keep the pressure on."
+    }
+   },
+   "terms": [
+    {
+     "term": "par score",
+     "meaning": "The expected total score for a team batting first based on match conditions, set at 120 here."
+    }
+   ]
+  },
+  "wicket-110": {
+   "headline": "Haris Rauf dismisses Hardik Pandya in 18th!",
+   "what": "Haris Rauf got Hardik Pandya out caught by Iftikhar Ahmed for 7 runs.",
+   "why": "Hardik Pandya was one of the key batters left to push India past the 120 par score. With India now 8 wickets down at 112, Pakistan's win chance jumped from 47% to 54%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now! India just lost another big wicket in the final overs.",
+     "say": "Oh no, Hardik is out! We really needed him to stay till the end."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up from your phone, Haris Rauf has broken through again!",
+     "say": "Huge wicket by Haris Rauf! We are completely in control now."
+    }
+   },
+   "terms": [
+    {
+     "term": "par score",
+     "meaning": "The expected total team score for this pitch based on earlier matches."
+    }
+   ]
+  },
+  "wicket-111": {
+   "headline": "Haris Rauf strikes twice, India down to 9!",
+   "what": "Jasprit Bumrah was caught by Imad Wasim off Haris Rauf for a first-ball duck, giving Rauf two wickets in two balls.",
+   "why": "India are now 9 wickets down for 112 runs in the 18th over, drastically hurting their chance of building a strong total. This big 8 percentage point swing pushes Pakistan's win chance up to 62%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now, India's last batting partnership is at the pitch with only 1 wicket left.",
+     "say": "That is 9 down now, we really need the last pair to push for every run."
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Eyes on the TV! Pakistan are just 1 wicket away from ending this innings.",
+     "say": "Haris Rauf is on fire! Just 1 more wicket to finish them off."
+    }
+   },
+   "terms": [
+    {
+     "term": "duck",
+     "meaning": "Getting out without scoring a single run, which Jasprit Bumrah just did on his very first ball."
+    }
+   ]
+  },
+  "wicket-118": {
+   "headline": "India bowled out for 119 runs",
+   "what": "Arshdeep Singh was run out by Mohammad Rizwan off the final ball of the 19th over, ending India's innings.",
+   "why": "India are all out for 119 runs, leaving Pakistan a target of 120 runs from 120 balls. India's win chance sits at 48% and Pakistan's at 52%.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now—the first innings is over and every run counts.",
+     "say": "119 is short, but on this pitch, our bowlers can definitely fight!"
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Time to look up from your phone; your team needs 120 runs to win.",
+     "say": "We bowled them out for 119, just 120 needed now!"
+    }
+   },
+   "terms": [
+    {
+     "term": "run out",
+     "meaning": "Dismissing a batter by hitting the stumps with the ball while they are running between the wickets."
+    }
+   ]
+  },
+  "four-171": {
+   "headline": "Usman Khan hits Hardik Pandya for four!",
+   "what": "Usman Khan hit a four off Hardik Pandya on the third ball of the ninth over.",
+   "why": "Pakistan now need 73 runs from 69 balls with 9 wickets in hand, pushing their win chance to 67%. Hits like this keep the chase comfortably on track.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now, India need wickets to defend this total.",
+     "say": "We need a quick wicket here to slow them down."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Time to smile, the chase is cruising along nicely.",
+     "say": "That four keeps the required rate well under control!"
+    }
+   },
+   "terms": [
+    {
+     "term": "four",
+     "meaning": "A shot that hits the boundary rope after bouncing, giving the batting team 4 runs."
+    }
+   ]
+  },
+  "wicket-181": {
+   "headline": "Review works! Axar Patel traps Usman Khan!",
+   "what": "India successfully reviewed a decision as Axar Patel trapped Usman Khan leg-before-wicket for 13.",
+   "why": "This breakthrough gives India a huge boost, raising their win chance from 26% to 37%. Pakistan still lead the chase needing 63 runs from 59 balls, but India finally have an opening.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up now! That smart review just gave India a massive lifeline.",
+     "say": "Great review by India! Axar gets us right back into this game!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put the phone away for a minute. That review has broken a solid partnership.",
+     "say": "That was close, but we still only need 63 runs from 59 balls."
+    }
+   },
+   "terms": [
+    {
+     "term": "LBW",
+     "meaning": "Short for leg before wicket, where the batter is out because the ball hit their leg when it was going to hit the stumps."
+    },
+    {
+     "term": "review",
+     "meaning": "A system where a team asks the TV umpire to re-check a referee's call using video replays."
+    }
+   ]
+  },
+  "six-184": {
+   "headline": "Fakhar Zaman launches Axar Patel for SIX!",
+   "what": "Fakhar Zaman smashed Axar Patel over the boundary for a six.",
+   "why": "Pakistan now need just 55 runs from 56 balls with 8 wickets left. This big shot pushed Pakistan's win chance up from 64% to 75%, snatching back the momentum right after losing a wicket.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Keep your eyes on the screen, this chase is getting away quickly.",
+     "say": "Axar just got us a wicket, but Fakhar hit that so hard!"
+    },
+    "B": {
+     "mood": "celebrate",
+     "feel": "Look up right now! That big hit put us firmly in charge.",
+     "say": "That is how you answer a wicket! What a huge six by Fakhar!"
+    }
+   },
+   "terms": [
+    {
+     "term": "SIX",
+     "meaning": "A hit that clears the outer boundary line through the air, awarding the batting team 6 runs instantly."
+    }
+   ]
+  },
+  "four-187": {
+   "headline": "Fakhar Zaman finds the fence against Arshdeep!",
+   "what": "Fakhar Zaman hit Arshdeep Singh's first ball of the over for a boundary.",
+   "why": "Pakistan now need 50 runs from 53 balls with 8 wickets in hand, pushing their chance of winning to 81%. This shot keeps the chase comfortable and puts pressure on India's defense.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up from your phone, India desperately need a wicket to stop this flow of runs.",
+     "say": "We need a wicket right now, or this game is slipping away."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Keep watching, Fakhar Zaman is scoring fast and putting Pakistan firmly ahead.",
+     "say": "Fakhar is looking dangerous today, another great shot!"
+    }
+   },
+   "terms": [
+    {
+     "term": "boundary",
+     "meaning": "When the ball crosses the outer edge of the field, giving the batting side automatic runs."
+    }
+   ]
+  },
+  "wicket-194": {
+   "headline": "Hardik strikes! Fakhar Zaman is caught!",
+   "what": "Hardik Pandya got Fakhar Zaman caught by wicketkeeper Rishabh Pant for 13 runs.",
+   "why": "Pakistan were building momentum, but this wicket boosts India's win chance by 11 percentage points up to 32%. Pakistan now need 47 runs from 46 balls.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up from your phone right now, India just found a big opening!",
+     "say": "Hardik got him! That is the breakthrough we desperately needed!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Do not panic just yet, but that was an unnecessary big shot.",
+     "say": "Fakhar was looking so dangerous, but 47 from 46 is still doable."
+    }
+   },
+   "terms": [
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielder who stands directly behind the stumps to catch balls, played here by Rishabh Pant."
+    }
+   ]
+  },
+  "big_over-198": {
+   "headline": "Hardik's dream over brings India right back!",
+   "what": "Hardik Pandya conceded just 1 run and took the key wicket of Fakhar Zaman in a brilliant 13th over.",
+   "why": "This miserly over shifted India's win chance from 21% up to 40%. Pakistan now need 47 runs from 42 balls with 7 wickets in hand.",
+   "sides": {
+    "A": {
+     "mood": "hopeful",
+     "feel": "Look up right now! That wicket and 4 straight dot balls completely changed the mood.",
+     "say": "Hardik just gave away 1 run and got a wicket, what an over!"
+    },
+    "B": {
+     "mood": "tense",
+     "feel": "Put the phone away. That was a rough over, but Pakistan still need under 7 runs an over.",
+     "say": "That over slipped away, but Rizwan is still out there holding it together."
+    }
+   },
+   "terms": [
+    {
+     "term": "dot ball",
+     "meaning": "A ball where the batter tries to hit but fails to score any runs."
+    },
+    {
+     "term": "wicketkeeper",
+     "meaning": "The fielding player standing directly behind the stumps to catch balls missed or edged by the batter."
+    }
+   ]
+  },
+  "four-200": {
+   "headline": "Imad Wasim breaks the pressure with a boundary!",
+   "what": "Imad Wasim hits Arshdeep Singh for a boundary to score four runs.",
+   "why": "Pakistan need 42 runs from 40 balls with 7 wickets in hand, and this boundary drops India's win chance down to 30%. It releases the pressure after a tight spell from India.",
+   "sides": {
+    "A": {
+     "mood": "worried",
+     "feel": "Look up now, that boundary put Pakistan firmly back in control of the chase.",
+     "say": "We really need a couple of tight balls here to build pressure again."
+    },
+    "B": {
+     "mood": "hopeful",
+     "feel": "Keep your eyes on the screen, Pakistan's chase is right on track now.",
+     "say": "That four was crucial, just 42 runs needed now with plenty of wickets left!"
+    }
+   },
+   "terms": [
+    {
+     "term": "boundary",
+     "meaning": "When the ball hits the ground and crosses the outer boundary rope, giving the batting team 4 runs."
+    }
+   ]
+  }
+ }
+}
