@@ -71,7 +71,7 @@ function Terms({ card }: { card: MomentCard }) {
             type="button"
             aria-expanded={open === k}
             onClick={() => setOpen(open === k ? null : k)}
-            className="rounded-sm border border-dashed border-dim px-2 py-0.5 text-sm text-chalk underline decoration-dotted underline-offset-4 hover:text-plate"
+            className="inline-flex min-h-11 items-center rounded-sm border border-dashed border-dim px-3 text-base text-chalk underline decoration-dotted underline-offset-4 hover:text-plate"
           >
             {term.term}
           </button>
@@ -102,12 +102,12 @@ function SayLine({ initial, profile, at, t }: { initial: string; profile: Profil
   };
   return (
     <figure className="mt-3">
-      <figcaption className="text-xs font-semibold text-dim">{t("sayThis")}</figcaption>
+      <figcaption className="text-sm font-semibold text-dim">{t("sayThis")}</figcaption>
       <blockquote className="relative mt-1 rounded-2xl rounded-bl-sm bg-board-2 px-3 py-2 text-lg leading-snug text-plate">
         “{lines.at(-1)}”
       </blockquote>
       {live && (
-        <button type="button" onClick={more} disabled={busy} className="mt-1 text-sm text-chalk underline underline-offset-4 hover:text-plate disabled:opacity-50">
+        <button type="button" onClick={more} disabled={busy} className="-ml-1 inline-flex min-h-11 items-center px-1 text-base text-chalk underline underline-offset-4 hover:text-plate disabled:opacity-50">
           {busy ? t("aiBusy") : t("anotherLine")}
         </button>
       )}
@@ -136,7 +136,7 @@ function Analogy({ profile, mo, t }: { profile: Profile; mo: Moment; t: Translat
   return (
     <div className="mt-3">
       {text === null ? (
-        <button type="button" onClick={run} className="rounded-full border border-line px-3 py-1 text-sm text-chalk hover:bg-board-2 hover:text-plate">
+        <button type="button" onClick={run} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-base text-chalk hover:bg-board-2 hover:text-plate">
           {t("explainWith", { interest: INTEREST_NAMES[profile.lang][profile.interest] })}
         </button>
       ) : (
@@ -186,7 +186,7 @@ export function FeedItem(props: {
           <h3 className={`font-display ${isResult ? "text-[44px]" : "text-[32px]"} text-plate`}>{card.headline}</h3>
           <Marker mo={mo} bundle={bundle} />
         </header>
-        {b && <p className="mt-0.5 text-xs text-dim">{t("overN", { n: b.over + 1 })}</p>}
+        {b && <p className="mt-0.5 text-sm text-dim">{t("overN", { n: b.over + 1 })}</p>}
         <p className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
         <p className="mt-1.5 text-base leading-snug text-chalk">{card.why}</p>
         <p className={`mt-2 font-semibold ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>

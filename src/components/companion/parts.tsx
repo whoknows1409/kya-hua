@@ -216,9 +216,9 @@ export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void
         className="relative flex flex-1 flex-col items-center justify-center rounded-full bg-marigold py-1.5 text-pitch hover:brightness-105 active:scale-[0.98]"
       >
         <span className="font-display text-[34px] leading-none">{t("kyaHua")}</span>
-        <span className="text-xs font-semibold leading-tight">{t("kyaHuaHint")}</span>
+        <span className="text-sm font-semibold leading-tight">{t("kyaHuaHint")}</span>
         {props.missed > 0 && (
-          <span className="absolute -top-2 right-4 rounded-full bg-vermilion px-2 py-0.5 text-xs font-bold text-plate">
+          <span className="absolute -top-2.5 right-4 rounded-full bg-vermilion px-2 py-0.5 text-sm font-bold text-plate">
             {t("missedCount", { n: props.missed })}
           </span>
         )}

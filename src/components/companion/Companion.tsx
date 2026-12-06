@@ -182,7 +182,7 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
           />
           <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
           <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow} />
-          {usingFallback && <p className="bg-board px-4 py-1 text-xs text-chalk">{t("englishFallback")}</p>}
+          {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk">{t("englishFallback")}</p>}
 
           <main className="scroll-quiet flex-1 overflow-y-auto">
             {finished && (
