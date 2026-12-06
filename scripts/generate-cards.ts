@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { checkBriefing, checkCard, briefingText, cardText } from "../src/lib/ai/checks";
+import { checkBriefing, checkCard, labelledBriefing, labelledCard } from "../src/lib/ai/checks";
 import { momentFacts, preMatchFacts } from "../src/lib/ai/facts";
 import { generateJson, isDailyQuota, MODELS, ThinkingLevel } from "../src/lib/ai/gemini";
 import { JUDGE_PROMPT, briefingSystemPrompt, cardSystemPrompt, LANGUAGE_GUIDE } from "../src/lib/ai/prompts";
@@ -195,7 +195,7 @@ async function writeChain(m: MatchBundle, lang: Lang, level: Level) {
           thinking: ThinkingLevel.LOW,
         }),
       (b) => checkBriefing(b, facts, lang, squadIds).issues,
-      briefingText,
+      (b) => labelledBriefing(b, m.timeline.teams),
       facts,
       lang,
     );
@@ -231,7 +231,7 @@ async function writeChain(m: MatchBundle, lang: Lang, level: Level) {
           thinking: ThinkingLevel.LOW,
         }),
       (c) => checkCard(c, facts, lang, mo.kind === "result").issues,
-      cardText,
+      (c) => labelledCard(c, m.timeline.teams),
       facts,
       lang,
     );

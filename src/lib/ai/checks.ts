@@ -99,6 +99,29 @@ export function cardText(c: MomentCard): string {
   return [c.headline, c.what, c.why, c.sides.A.feel, c.sides.A.say, c.sides.B.feel, c.sides.B.say, ...c.terms.flatMap((t) => [t.term, t.meaning])].join("\n");
 }
 
+/** The card as the judge reads it: every part labelled, each side's lines under its team. */
+export function labelledCard(c: MomentCard, teams: [string, string]): string {
+  return [
+    `Headline: ${c.headline}`,
+    `What happened: ${c.what}`,
+    `Why it matters: ${c.why}`,
+    ...(["A", "B"] as const).map((side, k) => `For fans of ${teams[k]} (mood: ${c.sides[side].mood})\n  How to feel: ${c.sides[side].feel}\n  Line to say out loud: ${c.sides[side].say}`),
+    ...c.terms.map((t) => `Cricket word explained: ${t.term} = ${t.meaning}`),
+  ].join("\n");
+}
+
+/** The briefing as the judge reads it, labelled the same way. */
+export function labelledBriefing(b: Briefing, teams: [string, string]): string {
+  return [
+    `Hook: ${b.hook}`,
+    `What's at stake: ${b.stakes}`,
+    `Why support ${teams[0]}: ${b.teamPitch.A}`,
+    `Why support ${teams[1]}: ${b.teamPitch.B}`,
+    `How the match works: ${b.howToWatch}`,
+    ...b.cast.map((c) => `Player to watch (${c.player}): ${c.tagline}. ${c.story} Watch for: ${c.watchFor}`),
+  ].join("\n");
+}
+
 export function briefingText(b: Briefing): string {
   return [b.hook, b.stakes, b.teamPitch.A, b.teamPitch.B, b.howToWatch, ...b.cast.flatMap((c) => [c.tagline, c.story, c.watchFor])].join("\n");
 }
