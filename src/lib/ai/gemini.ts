@@ -7,13 +7,13 @@ import { jsonSchema } from "@/lib/content/schema";
 
 export const MODELS = {
   /** Offline card generation: quality matters more than speed. */
-  gen: process.env.GEMINI_GEN_MODEL || "gemini-flash-latest",
+  gen: process.env.GEMINI_GEN_MODEL || "gemini-3.8-flash",
   /** Offline judge for generated cards. */
-  judge: process.env.GEMINI_JUDGE_MODEL || "gemini-flash-latest",
+  judge: process.env.GEMINI_JUDGE_MODEL || "gemini-3.8-flash",
   /** Live answers in the app: fast first. */
-  live: process.env.GEMINI_LIVE_MODEL || "gemini-flash-latest",
+  live: process.env.GEMINI_LIVE_MODEL || "gemini-3.8-flash",
   /** Used when the live model is rate-limited or down. */
-  liveFallback: process.env.GEMINI_LIVE_FALLBACK_MODEL || "gemini-flash-lite-latest",
+  liveFallback: process.env.GEMINI_LIVE_FALLBACK_MODEL || "gemini-3.5-flash-lite",
 };
 
 let client: GoogleGenAI | null = null;
