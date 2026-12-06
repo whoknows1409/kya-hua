@@ -1,0 +1,210 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { fallbackBriefing, fallbackCard } from "@/lib/content/fallback";
+import { profileFromParams } from "@/lib/content/profile";
+import type { MomentCard } from "@/lib/content/schema";
+import type { Moment } from "@/lib/cricket/moments";
+import { LANG_TAG, teamName, translator } from "@/lib/i18n/strings";
+import type { MatchBundle } from "@/lib/match/bundle";
+import type { MatchSummary } from "@/lib/match/registry";
+import { Briefing } from "./Briefing";
+import { FeedItem } from "./Feed";
+import { Dock, ReplayBar, Rope, ScoreStrip } from "./parts";
+import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
+import { useCards } from "./useCards";
+import { SPEEDS, useReplay } from "./useReplay";
+
+type SheetName = "catchup" | "ask" | "share" | "chapters" | "menu" | null;
+
+/** The n moments that moved the match most, kept in match order. */
+function biggest(moments: Moment[], n: number): Moment[] {
+  const swing = (m: Moment) => Math.abs(m.wpAfter - m.wpBefore) + (m.kind === "innings_break" ? 1 : 0);
+  const top = new Set([...moments].filter((m) => m.kind !== "start").sort((a, b) => swing(b) - swing(a)).slice(0, n));
+  return moments.filter((m) => top.has(m));
+}
+
+/** A moment worth buzzing the phone for: the match moved a lot. */
+const isNudge = (m: Moment) => Math.abs(m.wpAfter - m.wpBefore) >= 0.07 || (m.kind === "wicket" && m.importance >= 10) || m.kind === "final_over";
+
+export function Companion({ bundle, summary }: { bundle: MatchBundle; summary: MatchSummary }) {
+  const params = useSearchParams();
+  const profile = useMemo(() => profileFromParams(summary.id, new URLSearchParams(params.toString())), [summary.id, params]);
+  if (!profile) {
+    return (
+      <div className="grid h-full place-items-center p-8 text-center">
+        <div>
+          <p className="font-display text-5xl text-marigold">Kya Hua?</p>
+          <p className="mt-3 text-lg">Pick a language and a side first.</p>
+          <Link href="/" className="mt-6 inline-block rounded-full bg-marigold px-6 py-3 font-semibold text-pitch">
+            Set up
+          </Link>
+        </div>
+      </div>
+    );
+  }
+  return <Watch bundle={bundle} summary={summary} profile={profile} initialAt={Number(params.get("t") ?? -1)} />;
+}
+
+function Watch({ bundle, summary, profile, initialAt }: { bundle: MatchBundle; summary: MatchSummary; profile: NonNullable<ReturnType<typeof profileFromParams>>; initialAt: number }) {
+  const { timeline, moments, chapters } = bundle;
+  const t = translator(profile.lang);
+  const cards = useCards(profile.matchId, profile.lang, profile.level);
+  const startAt = Number.isFinite(initialAt) ? Math.max(-1, Math.min(timeline.balls.length - 1, initialAt)) : -1;
+  const replay = useReplay(timeline.balls, startAt);
+  const { pos, finished } = replay;
+  const [started, setStarted] = useState(startAt >= 0);
+  // someone joining mid-match from a shared link has seen nothing yet: Kya hua? catches them up on it all
+  const [seenAt, setSeenAt] = useState(-1);
+  const [sheet, setSheet] = useState<SheetName>(null);
+  const [nudge, setNudge] = useState<{ key: number; text: string } | null>(null);
+  const prevPos = useRef(pos);
+
+  const set = cards.status === "ready" ? cards.set : null;
+  const cardFor = useCallback((mo: Moment): MomentCard => set?.cards[mo.id] ?? fallbackCard(bundle, mo), [set, bundle]);
+  const usingFallback = cards.status === "missing" && profile.lang !== "en";
+
+  const visible = useMemo(() => moments.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [moments, pos, started]);
+  const missed = useMemo(() => moments.filter((m) => m.at > seenAt && m.at <= pos), [moments, seenAt, pos]);
+
+  // buzz and flash when something big happens while the replay plays
+  useEffect(() => {
+    const from = prevPos.current;
+    prevPos.current = pos;
+    if (!replay.playing || pos <= from) return;
+    const big = moments.filter((m) => m.at > from && m.at <= pos && isNudge(m)).at(-1);
+    if (!big) return;
+    setNudge({ key: Date.now(), text: cardFor(big).headline });
+    if ("vibrate" in navigator) navigator.vibrate?.([90, 60, 90]);
+  }, [pos, replay.playing, moments, cardFor]);
+
+  const [A, B] = timeline.teams;
+  const yourTeam = profile.side === "A" ? A : B;
+  const theirTeam = profile.side === "A" ? B : A;
+  const wpA = pos >= 0 ? timeline.balls[pos].wpA : timeline.wpStart;
+  const yourWp = profile.side === "A" ? wpA : 1 - wpA;
+  const ball = pos >= 0 ? timeline.balls[pos] : undefined;
+  const watchNow = Boolean(ball && ball.phase === "death" && yourWp > 0.2 && yourWp < 0.8);
+  const flags = bundle.teamInfo ? Object.fromEntries(Object.entries(bundle.teamInfo).map(([k, v]) => [k, v.flag])) : {};
+  const situation =
+    ball?.inning === 2 && ball.runsNeeded! > 0 ? t("need", { team: teamName(B, profile.lang), runs: ball.runsNeeded!, balls: ball.ballsLeft }) : "";
+
+  const start = () => {
+    setStarted(true);
+    setSeenAt(-1);
+    replay.setPlaying(true);
+  };
+  const jump = (at: number) => {
+    setStarted(true);
+    replay.seek(at);
+    replay.setPlaying(true);
+    setSheet(null);
+  };
+  const closeCatchup = () => {
+    setSeenAt(pos);
+    setSheet(null);
+  };
+
+  const learned = useMemo(() => {
+    if (!finished) return [];
+    const seen = new Map<string, string>();
+    for (const mo of moments) for (const term of cardFor(mo).terms) if (!seen.has(term.term.toLowerCase())) seen.set(term.term.toLowerCase(), term.term);
+    return [...seen.values()];
+  }, [finished, moments, cardFor]);
+
+  const otherMatch = summary.id === "1415755" ? "1415719" : "1415755";
+
+  return (
+    <div lang={LANG_TAG[profile.lang]} className="relative flex h-full flex-col">
+      {!started ? (
+        <Briefing
+          briefing={set?.briefing ?? fallbackBriefing(bundle)}
+          bundle={bundle}
+          profile={profile}
+          title={summary.title[profile.lang]}
+          t={t}
+          chapters={chapters}
+          onStart={start}
+          onJump={jump}
+        />
+      ) : (
+        <>
+          <ReplayBar
+            t={t}
+            playing={replay.playing}
+            onToggle={() => replay.setPlaying(!replay.playing)}
+            speed={replay.speed}
+            onSpeed={() => replay.setSpeed(SPEEDS[(SPEEDS.indexOf(replay.speed) + 1) % SPEEDS.length])}
+            onChapters={() => setSheet("chapters")}
+            onMenu={() => setSheet("menu")}
+            finished={finished}
+          />
+          <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} />
+          <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow} />
+          {usingFallback && <p className="bg-board px-4 py-1 text-xs text-chalk">{t("englishFallback")}</p>}
+
+          <main className="scroll-quiet flex-1 overflow-y-auto">
+            {finished && (
+              <section className="border-b border-line px-4 py-5">
+                <h2 className="font-display text-3xl text-chalk">{t("learned")}</h2>
+                {learned.length > 0 && (
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {learned.map((term) => (
+                      <li key={term} className="plate px-2 py-0.5 font-semibold">
+                        {term}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <button type="button" onClick={() => setSheet("share")} className="rounded-full bg-marigold px-5 py-2 font-semibold text-pitch">
+                    {t("share")}
+                  </button>
+                  <Link href={`/watch/${otherMatch}?side=A&lang=${profile.lang}&level=${profile.level}${profile.interest ? `&interest=${profile.interest}` : ""}`} className="rounded-full border border-line px-5 py-2 text-plate hover:bg-board">
+                    {t("watchOther")}
+                  </Link>
+                </div>
+              </section>
+            )}
+            {visible.length === 0 ? (
+              <p className="p-6 text-chalk">{t("emptyFeed")}</p>
+            ) : (
+              <ol>
+                {visible.map((mo, k) => (
+                  <FeedItem key={mo.id} mo={mo} card={cardFor(mo)} bundle={bundle} profile={profile} t={t} latest={k === 0} />
+                ))}
+              </ol>
+            )}
+          </main>
+
+          <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={() => setSheet("catchup")} onAsk={() => setSheet("ask")} />
+
+          {nudge && (
+            <div key={nudge.key} role="status" className="lookup pointer-events-none absolute inset-x-3 top-3 z-20 rounded-lg bg-marigold px-4 py-2 text-pitch shadow-lg" onAnimationEnd={() => setNudge(null)}>
+              <p className="font-display text-3xl leading-none">{t("lookUp")}</p>
+              <p className="font-semibold leading-tight">{nudge.text}</p>
+            </div>
+          )}
+        </>
+      )}
+
+      <Sheet open={sheet === "catchup"} onClose={closeCatchup} title={t("catchupTitle")} t={t}>
+        <Catchup profile={profile} from={seenAt} to={pos} missed={biggest(missed, 6).map((mo) => ({ mo, card: cardFor(mo) }))} t={t} />
+      </Sheet>
+      <Sheet open={sheet === "ask"} onClose={() => setSheet(null)} title={t("ask")} t={t}>
+        <Ask profile={profile} at={pos} t={t} situation={situation} />
+      </Sheet>
+      <Sheet open={sheet === "share"} onClose={() => setSheet(null)} title={t("share")} t={t}>
+        <Share profile={profile} at={pos} t={t} />
+      </Sheet>
+      <Sheet open={sheet === "chapters"} onClose={() => setSheet(null)} title={t("jumpTo")} t={t}>
+        <Chapters chapters={chapters} current={pos} onJump={jump} t={t} balls={timeline.balls} />
+      </Sheet>
+      <Sheet open={sheet === "menu"} onClose={() => setSheet(null)} title={t("menu")} t={t}>
+        <Menu t={t} onShare={() => setSheet("share")} />
+      </Sheet>
+    </div>
+  );
+}
