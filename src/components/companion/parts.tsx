@@ -102,9 +102,12 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
   const batting = b.inning === 1 ? A : B;
   if (level === "new") {
     const context = matchContext(timeline, pos, lang);
-    const lead = b.inning === 2 && !context.finished
-      ? t("needPlain", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft })
-      : context.situation;
+    // at full time the recap below leads with the result, so here: whose innings, and the final score
+    const lead = context.finished
+      ? context.batting
+      : b.inning === 2
+        ? t("needPlain", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft })
+        : context.situation;
     return (
       <section aria-label={t("currentState")} className="px-4 pb-1 pt-2">
         <p className="text-lg font-semibold leading-snug">{lead}</p>

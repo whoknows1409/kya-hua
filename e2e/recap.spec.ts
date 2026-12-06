@@ -14,6 +14,8 @@ for (const [name, width, height] of [["small mobile", 360, 800], ["laptop", 1280
     await expect(result).toHaveText(/India win by 7 runs/);
     await expect(result).toBeInViewport();
     await expect(page.getByText(/you learned/i)).toHaveCount(0);
+    // the result is told once, in the recap, not again in the score area above it
+    await expect(page.getByText("India win by 7 runs")).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "Terms from this match" })).toBeVisible();
   });
 }
