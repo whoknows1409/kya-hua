@@ -35,11 +35,18 @@ function ballChip(b: Ball): string {
   return String(b.runs);
 }
 
-function Marker({ mo, bundle }: { mo: Moment; bundle: MatchBundle }) {
+function Marker({ mo, bundle, compact = false }: { mo: Moment; bundle: MatchBundle; compact?: boolean }) {
   const b = mo.at >= 0 ? bundle.timeline.balls[mo.at] : undefined;
   if (!b) return null;
   if (mo.kind === "big_over" && mo.span) {
     const balls = bundle.timeline.balls.slice(mo.span[0], mo.span[1] + 1);
+    if (compact) {
+      return (
+        <span aria-hidden className="plate px-2 font-display text-3xl">
+          {balls.reduce((sum, x) => sum + x.runs, 0)}
+        </span>
+      );
+    }
     return (
       <span className="flex flex-wrap gap-1" aria-hidden>
         {balls.map((x) => (
@@ -153,8 +160,11 @@ export function FeedItem(props: {
   profile: Profile;
   t: Translate;
   latest: boolean;
+  /** Older cards fold to a headline; the newest is always open. */
+  expanded: boolean;
+  onToggle: () => void;
 }) {
-  const { mo, card, bundle, profile, t } = props;
+  const { mo, card, bundle, profile, t, expanded } = props;
   const view = card.sides[profile.side];
   const b = mo.at >= 0 ? bundle.timeline.balls[mo.at] : undefined;
 
@@ -166,12 +176,13 @@ export function FeedItem(props: {
           <span className="font-display text-xl text-chalk">{card.headline}</span>
           <span className="h-px flex-1 bg-line" />
         </div>
-        <p className="mt-1 text-center text-sm text-dim">{card.why || card.what}</p>
+        {props.latest && <p className="mt-1 line-clamp-2 text-center text-sm text-dim">{card.why || card.what}</p>}
       </motion.li>
     );
   }
 
   const isResult = mo.kind === "result";
+  const open = expanded || isResult;
   return (
     <motion.li
       layout
@@ -181,19 +192,44 @@ export function FeedItem(props: {
       className={`relative list-none overflow-hidden border-b border-line ${isResult ? "bg-board-2" : props.latest ? "bg-board" : "bg-board/40"}`}
     >
       <span className={`absolute inset-y-0 left-0 w-1.5 ${MOOD_BAR[view.mood]}`} aria-hidden />
-      <article className="py-4 pl-6 pr-4">
-        <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
-          <h3 className={`font-display ${isResult ? "text-[44px]" : "text-[32px]"} text-plate`}>{card.headline}</h3>
-          <Marker mo={mo} bundle={bundle} />
-        </header>
-        {b && <p className="mt-0.5 text-sm text-dim">{t("overN", { n: b.over + 1 })}</p>}
-        <p className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
-        <p className="mt-1.5 text-base leading-snug text-chalk">{card.why}</p>
-        <p className={`mt-2 font-semibold ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
-        <SayLine initial={view.say} profile={profile} at={mo.at} t={t} />
-        <Terms card={card} />
-        <Analogy profile={profile} mo={mo} t={t} />
-      </article>
+      {open ? (
+        <article className="py-4 pl-6 pr-4">
+          <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
+            {props.latest || isResult ? (
+              <h3 className={`font-display ${isResult ? "text-[44px]" : "text-[32px]"} text-plate`}>{card.headline}</h3>
+            ) : (
+              <h3>
+                <button type="button" onClick={props.onToggle} aria-expanded="true" className="text-left font-display text-[32px] text-plate">
+                  {card.headline}
+                </button>
+              </h3>
+            )}
+            <Marker mo={mo} bundle={bundle} />
+          </header>
+          {b && <p className="mt-0.5 text-sm text-dim">{t("overN", { n: b.over + 1 })}</p>}
+          <p className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
+          <p className="mt-1.5 text-base leading-snug text-chalk">{card.why}</p>
+          <p className={`mt-2 font-semibold ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
+          <SayLine initial={view.say} profile={profile} at={mo.at} t={t} />
+          <Terms card={card} />
+          <Analogy profile={profile} mo={mo} t={t} />
+        </article>
+      ) : (
+        <h3>
+          <button type="button" onClick={props.onToggle} aria-expanded="false" className="flex w-full items-center gap-3 py-3 pl-6 pr-4 text-left hover:bg-board/60">
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-2xl leading-tight text-plate">{card.headline}</span>
+              <span className="mt-0.5 block truncate text-sm text-chalk">
+                {b ? `${t("overN", { n: b.over + 1 })}: ` : ""}
+                {card.what}
+              </span>
+            </span>
+            <span className="shrink-0 scale-75">
+              <Marker mo={mo} bundle={bundle} compact />
+            </span>
+          </button>
+        </h3>
+      )}
     </motion.li>
   );
 }

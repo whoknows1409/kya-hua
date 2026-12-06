@@ -7,7 +7,7 @@ import { fallbackBriefing, fallbackCard } from "@/lib/content/fallback";
 import { offlineAnswer } from "@/lib/content/offline";
 import { profileFromParams } from "@/lib/content/profile";
 import type { MomentCard } from "@/lib/content/schema";
-import type { Moment } from "@/lib/cricket/moments";
+import { STRUCTURAL, type Moment } from "@/lib/cricket/moments";
 import { LANG_TAG, translator } from "@/lib/i18n/strings";
 import { namesFor, type MatchBundle } from "@/lib/match/bundle";
 import type { MatchSummary } from "@/lib/match/registry";
@@ -80,6 +80,8 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
   const [seenAt, setSeenAt] = useState(-1);
   const [sheet, setSheet] = useState<SheetName>(null);
   const [nudge, setNudge] = useState<{ key: number; text: string } | null>(null);
+  // one older card can be opened at a time; the newest is always open
+  const [openId, setOpenId] = useState<string | null>(null);
   const prevPos = useRef(pos);
 
   const set = cards.status === "ready" ? cards.set : null;
@@ -96,6 +98,8 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
 
   const visible = useMemo(() => told.filter((m) => m.at <= pos && (started || m.at < 0)).reverse(), [told, pos, started]);
   const missed = useMemo(() => told.filter((m) => m.at > seenAt && m.at <= pos), [told, seenAt, pos]);
+  // the newest real card stays open, even when a stage divider ("last 5 overs") came after it
+  const newestCard = visible.find((m) => !STRUCTURAL.has(m.kind) || m.kind === "result")?.id;
 
   // buzz and flash when something big happens while the replay plays
   useEffect(() => {
@@ -216,7 +220,17 @@ function Watch({ bundle, summary, profile, initialAt, otherMatchId }: { bundle: 
             ) : (
               <ol>
                 {visible.map((mo, k) => (
-                  <FeedItem key={mo.id} mo={mo} card={cardFor(mo)} bundle={bundle} profile={profile} t={t} latest={k === 0} />
+                  <FeedItem
+                    key={mo.id}
+                    mo={mo}
+                    card={cardFor(mo)}
+                    bundle={bundle}
+                    profile={profile}
+                    t={t}
+                    latest={k === 0 || mo.id === newestCard}
+                    expanded={mo.id === newestCard || mo.id === openId}
+                    onToggle={() => setOpenId((id) => (id === mo.id ? null : mo.id))}
+                  />
                 ))}
               </ol>
             )}
