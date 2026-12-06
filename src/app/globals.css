@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Kya Hua? — an old hand-operated scoreboard, seen from the couch at night.
+   Deep scoreboard green, cream number plates, marigold for "your moment". */
+@theme {
+  --color-pitch: #0f2a20;
+  --color-board: #163a2b;
+  --color-board-2: #1e4835;
+  --color-line: #2b5c46;
+  --color-plate: #efe6cf;
+  --color-chalk: #b9cdbf;
+  --color-dim: #86a394;
+  --color-marigold: #ffb627;
+  --color-vermilion: #f0643c;
+  --color-mint: #7ed9a6;
+
+  --font-display: var(--font-teko), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+
+  --ease-tug: cubic-bezier(0.34, 1.4, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* fractional glyph positions: without this, Chrome on Linux rounds the
+     advance of letters like "t" and "f" at 2x and opens visible gaps */
+  text-rendering: geometricPrecision;
+  background: var(--color-pitch);
+  color: var(--color-plate);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
 }
+
+/* Teko sits high in its box; pull it down so it aligns with Mukta */
+.font-display {
+  line-height: 0.95;
+  padding-top: 0.08em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The tin number plates of a manual scoreboard */
+.plate {
+  background: var(--color-plate);
+  color: var(--color-pitch);
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18);
+}
+
+/* Rope texture for the tug-of-war meter */
+.rope {
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--color-plate) 0 5px,
+    #cdbf9c 5px 8px
+  );
+}
+
+@keyframes jolt {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-3px); }
+  45% { transform: translateY(2px); }
+  70% { transform: translateY(-1px); }
+}
+.jolt { animation: jolt 420ms ease-out; }
+
+@keyframes lookup {
+  0% { opacity: 0; transform: translateY(-100%); }
+  12%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100%); }
+}
+.lookup { animation: lookup 3.2s ease-in-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jolt { animation: none; }
+  .lookup { animation: none; opacity: 1; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* thin scrollbars inside the phone frame */
+.scroll-quiet { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
