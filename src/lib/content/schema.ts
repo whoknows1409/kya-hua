@@ -5,12 +5,10 @@ import { z } from "zod";
 export const LANGS = ["en", "hi", "mr", "hinglish"] as const;
 export const LEVELS = ["new", "basics"] as const;
 export const MOODS = ["celebrate", "hopeful", "tense", "worried", "gutted", "calm"] as const;
-export const INTERESTS = ["movies", "gaming", "exams", "food", "music"] as const;
 
 export type Lang = (typeof LANGS)[number];
 export type Level = (typeof LEVELS)[number];
 export type Mood = (typeof MOODS)[number];
-export type Interest = (typeof INTERESTS)[number];
 /** "A" = the team batting first, "B" = the chasing team. */
 export type Side = "A" | "B";
 

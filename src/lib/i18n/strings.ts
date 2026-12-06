@@ -2,7 +2,7 @@
 // are the fixed words around it. Keep them short: they sit on small buttons.
 // Hindi and Marathi verbs carry gender: never phrase anything so that it
 // assumes the reader (or the app) is male or female.
-import type { Interest, Lang } from "@/lib/content/schema";
+import type { Lang } from "@/lib/content/schema";
 import { UI_COPY } from "./interface";
 
 type Dict = Record<string, string>;
@@ -26,7 +26,6 @@ const en: Dict = {
   menu: "More",
   matchStarts: "Match starts",
   watchOther: "Watch the other match",
-  analogyLoading: "Finding the right comparison…",
   lineError: "Couldn't get a new line right now.",
   scanToJoin: "Scan to join on another phone",
   copyLink: "Copy link",
@@ -42,8 +41,6 @@ const en: Dict = {
   levelBasicsHint: "I know runs, wickets and overs",
   teamQ: "Who are you with tonight?",
   pickForMe: "Pick for me",
-  interestQ: "Explain things through something you love?",
-  interestHint: "Optional. You can change it later.",
   skip: "Skip",
   next: "Next",
   back: "Back",
@@ -71,7 +68,6 @@ const en: Dict = {
   q3: "Is this a good score?",
   sayThis: "Say this",
   anotherLine: "Another line",
-  explainWith: "Explain with {interest}",
   lookUp: "Look up!",
   chanceOfWinning: "Chance of winning",
   mood_safe: "Relax, it's in hand",
@@ -124,7 +120,6 @@ const hi: Dict = {
   menu: "और",
   matchStarts: "मैच शुरू",
   watchOther: "दूसरा मैच देखें",
-  analogyLoading: "सही मिसाल आ रही है…",
   lineError: "अभी नई लाइन नहीं मिल पाई।",
   scanToJoin: "दूसरे फ़ोन पर जुड़ने के लिए स्कैन करें",
   copyLink: "लिंक कॉपी करें",
@@ -140,8 +135,6 @@ const hi: Dict = {
   levelBasicsHint: "रन, विकेट, ओवर पता हैं",
   teamQ: "आज आप किसके साथ हैं?",
   pickForMe: "आप ही चुन दो",
-  interestQ: "किसी पसंदीदा चीज़ के ज़रिए समझना चाहेंगे?",
-  interestHint: "ज़रूरी नहीं। बाद में बदल सकते हैं।",
   skip: "छोड़ें",
   next: "आगे",
   back: "पीछे",
@@ -169,7 +162,6 @@ const hi: Dict = {
   q3: "क्या ये अच्छा स्कोर है?",
   sayThis: "ये बोलिए",
   anotherLine: "दूसरी लाइन",
-  explainWith: "{interest} से समझाइए",
   lookUp: "ऊपर देखिए!",
   chanceOfWinning: "जीतने का चांस",
   mood_safe: "आराम से, मैच हाथ में है",
@@ -222,7 +214,6 @@ const mr: Dict = {
   menu: "अजून",
   matchStarts: "मॅच सुरू",
   watchOther: "दुसरी मॅच बघा",
-  analogyLoading: "योग्य उदाहरण येतंय…",
   lineError: "आत्ता नवी ओळ मिळाली नाही.",
   scanToJoin: "दुसऱ्या फोनवर जॉइन करायला स्कॅन करा",
   copyLink: "लिंक कॉपी करा",
@@ -238,8 +229,6 @@ const mr: Dict = {
   levelBasicsHint: "रन, विकेट, ओव्हर माहीत आहेत",
   teamQ: "आज तुम्ही कोणाच्या बाजूने?",
   pickForMe: "तुम्हीच निवडा",
-  interestQ: "आवडत्या गोष्टीतून समजून घ्यायचं?",
-  interestHint: "ऐच्छिक. नंतर बदलू शकता.",
   skip: "वगळा",
   next: "पुढे",
   back: "मागे",
@@ -267,7 +256,6 @@ const mr: Dict = {
   q3: "हा स्कोर चांगला आहे का?",
   sayThis: "हे बोला",
   anotherLine: "दुसरी ओळ",
-  explainWith: "{interest} वापरून समजवा",
   lookUp: "वर बघा!",
   chanceOfWinning: "जिंकण्याची शक्यता",
   mood_safe: "निवांत, मॅच हातात आहे",
@@ -320,7 +308,6 @@ const hinglish: Dict = {
   menu: "Aur",
   matchStarts: "Match shuru",
   watchOther: "Doosra match dekho",
-  analogyLoading: "Sahi example aa raha hai…",
   lineError: "Abhi nayi line nahi mili.",
   scanToJoin: "Doosre phone pe join karne ke liye scan karo",
   copyLink: "Link copy karo",
@@ -336,8 +323,6 @@ const hinglish: Dict = {
   levelBasicsHint: "Runs, wickets, overs pata hain",
   teamQ: "Aaj kiski side ho?",
   pickForMe: "Tum hi chun do",
-  interestQ: "Kisi favourite cheez se samjhaun?",
-  interestHint: "Optional hai. Baad mein badal sakte ho.",
   skip: "Skip",
   next: "Aage",
   back: "Peeche",
@@ -365,7 +350,6 @@ const hinglish: Dict = {
   q3: "Ye score accha hai kya?",
   sayThis: "Ye bolo",
   anotherLine: "Aur ek line",
-  explainWith: "{interest} se samjhao",
   lookUp: "Upar dekho!",
   chanceOfWinning: "Jeetne ka chance",
   mood_safe: "Chill, match haath mein hai",
@@ -406,13 +390,6 @@ export const LANGUAGE_NAMES: Record<Lang, string> = {
   hi: "हिंदी",
   mr: "मराठी",
   hinglish: "Hinglish",
-};
-
-export const INTEREST_NAMES: Record<Lang, Record<Interest, string>> = {
-  en: { movies: "Movies", gaming: "Gaming", exams: "Exams", food: "Food", music: "Music" },
-  hi: { movies: "फ़िल्में", gaming: "गेमिंग", exams: "परीक्षा", food: "खाना", music: "संगीत" },
-  mr: { movies: "चित्रपट", gaming: "गेमिंग", exams: "परीक्षा", food: "जेवण", music: "संगीत" },
-  hinglish: { movies: "Movies", gaming: "Gaming", exams: "Exams", food: "Khana", music: "Music" },
 };
 
 const TEAM_NAMES: Record<string, Partial<Record<Lang, string>>> = {
