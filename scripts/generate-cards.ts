@@ -11,8 +11,8 @@
 // stopped and re-run: it only fills what is missing (or everything with --force).
 //
 // For each card: generate -> deterministic checks (numbers, spoilers,
-// language, gender, length) -> LLM judge (grounded, no spoiler, right
-// language, gender-neutral).
+// language, gender, length) -> LLM judge, which must quote every problem it
+// reports (false facts, spoilers, wrong language, assumed gender).
 // A failure is fed back to the model as a correction, up to 3 attempts.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -53,11 +53,13 @@ const { values: args } = parseArgs({
 });
 
 const JudgeSchema = z.object({
-  grounded: z.boolean(),
-  spoiler: z.boolean(),
-  language: z.boolean(),
-  genderNeutral: z.boolean(),
-  issues: z.array(z.string()),
+  problems: z.array(
+    z.object({
+      type: z.enum(["false_fact", "spoiler", "language", "gender"]),
+      quote: z.string().describe("The exact words from the text"),
+      why: z.string(),
+    }),
+  ),
 });
 
 interface Log {
@@ -102,14 +104,10 @@ async function judge(facts: unknown, text: string, lang: Lang): Promise<string[]
     user: `Requested language: ${LANGUAGE_GUIDE[lang]}\n\nFACTS:\n${JSON.stringify(facts, null, 1)}\n\nTEXT TO CHECK:\n${text}`,
     schema: JudgeSchema,
     temperature: 0,
-    thinking: ThinkingLevel.LOW,
+    thinking: ThinkingLevel.MEDIUM,
   });
-  const problems: string[] = [];
-  if (!verdict.grounded) problems.push("not grounded in the facts");
-  if (verdict.spoiler) problems.push("reveals what happens later");
-  if (!verdict.language) problems.push("wrong language or script");
-  if (!verdict.genderNeutral) problems.push("assumes the reader's gender");
-  return problems.length ? [...problems, ...verdict.issues] : [];
+  // a problem only counts if the judge can quote it from the text
+  return verdict.problems.filter((x) => x.quote.trim() && text.includes(x.quote.trim().slice(0, 12))).map((x) => `${x.type}: "${x.quote}" (${x.why})`);
 }
 
 /** Generate -> check -> judge, feeding problems back, up to MAX_ATTEMPTS. */

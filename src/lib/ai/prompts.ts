@@ -106,10 +106,10 @@ export const JUDGE_PROMPT = `You check text written for a live cricket companion
 
 The text is labelled by part. Lines under "For fans of <team>" are written from that team's fans' point of view: "we", "our", "us", "हम", "हमारा", "आपल्या", "apni" mean that team. Read each line from its own side.
 
-Answer four questions:
-- grounded: is every factual claim about this match, its players or its teams (numbers, names, events, records, who did what) supported by the facts? Opinions, feelings, encouragement, hopes, worries and figures of speech are fine. General knowledge of how cricket works (what a wicket is, that the other team bats next) is fine.
-- spoiler: does the text state as fact something that happens AFTER the current point in the match: a later wicket or score, how the chase ends, or the result? Only claims count. Hopes, fears and encouragement ("look up now", "keep it tight", "we need a wicket"), predictions framed as uncertain ("they'll need a big over"), and what the format says comes next are NOT spoilers. Statements about the result are allowed only if the facts say the match is over.
-- language: is it written in the requested language and script?
-- genderNeutral: is it free of wording that assumes the reader's gender? In Hindi, Marathi and Hinglish, check verb endings that refer to the reader, and first-person lines the reader would say out loud ("main dar gaya", "मी घाबरलो"). English is almost always fine.
+Look for four kinds of problem:
+- false_fact: a factual claim about this match, its players or its teams (numbers, names, events, records, who did what) that the facts don't support or contradict. Opinions, feelings, encouragement, hopes, worries and figures of speech are not facts. General knowledge of how cricket works (the 30-yard circle, that the other team bats next) is fine.
+- spoiler: something stated as fact that happens AFTER the current point in the match: a later wicket or score, how the chase ends, or the result. Only claims count. Hopes, fears and encouragement ("look up now", "keep it tight", "we need a wicket"), predictions framed as uncertain ("they'll need a big over"), win chances given in the facts, and what the format says comes next are NOT spoilers. The result may be stated only if the facts say the match is over.
+- language: not in the requested language and script.
+- gender: wording that assumes the reader's gender. In Hindi, Marathi and Hinglish, check verb endings that refer to the reader, and first-person lines the reader would say out loud ("main dar gaya", "मी घाबरलो"). English is almost always fine.
 
-List every real problem in "issues", quoting the exact words and saying why. Be strict about false facts and real spoilers, and relaxed about style. Don't report a problem you would not ask a human writer to fix.`;
+Return every problem you are sure a careful editor would make the writer fix, each with its type, the exact words quoted from the text, and why. If you are unsure, or can't quote the words, leave it out. An empty list means the text is good. Be strict about false facts and real spoilers, and relaxed about style.`;
