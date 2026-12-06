@@ -222,18 +222,35 @@ export function Share({ profile, at, t }: { profile: Profile; at: number; t: Tra
 }
 
 // ---------------------------------------------------------------- chapters
-export function Chapters({ chapters, current, onJump, t, balls }: { chapters: Chapter[]; current: number; onJump: (at: number) => void; t: Translate; balls: { over: number; inning: number }[] }) {
+/** A chapter's name. With `team`, first-innings chapters say whose innings they are ("India: Last 5 overs"). */
+export function chapterLabel(c: Chapter, t: Translate, team?: string): string {
+  const label = t(c.id === "last5_first" ? "ch_last5" : `ch_${c.id}`);
+  return team && c.inning === 1 && c.id !== "start" ? `${team}: ${label}` : label;
+}
+
+/** Jump targets grouped by innings, under headings that name the batting team. */
+export function Chapters({ chapters, current, onJump, t, balls, teams }: { chapters: Chapter[]; current: number; onJump: (at: number) => void; t: Translate; balls: { over: number; inning: number }[]; teams: [string, string] }) {
+  const groups = ([1, 2] as const).map((inning) => ({ inning, items: chapters.filter((c) => c.inning === inning) })).filter((g) => g.items.length);
   return (
-    <ol className="border-t border-line pb-2">
-      {chapters.map((c) => (
-        <li key={c.id}>
-          <button type="button" onClick={() => onJump(c.at)} className="flex w-full items-baseline justify-between border-b border-line py-3 text-left hover:bg-board">
-            <span className={`font-display text-3xl ${c.at === current ? "text-marigold" : "text-plate"}`}>{t(`ch_${c.id}`)}</span>
-            {c.at >= 0 && balls[c.at + 1] && <span className="text-sm text-dim">{t("overN", { n: balls[c.at + 1].over + 1 })}</span>}
-          </button>
-        </li>
+    <div className="pb-2">
+      {groups.map((g) => (
+        <section key={g.inning} aria-labelledby={`innings-${g.inning}`} className="mt-2 first:mt-0">
+          <h3 id={`innings-${g.inning}`} className="pb-1 pt-2 text-sm font-semibold text-chalk">
+            {t(g.inning === 1 ? "inningsBatting" : "inningsChasing", { team: teams[g.inning - 1] })}
+          </h3>
+          <ol className="border-t border-line">
+            {g.items.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => onJump(c.at)} className="flex w-full items-baseline justify-between border-b border-line py-3 text-left hover:bg-board">
+                  <span className={`font-display text-3xl ${c.at === current ? "text-marigold" : "text-plate"}`}>{chapterLabel(c, t)}</span>
+                  {c.at >= 0 && balls[c.at + 1] && <span className="text-sm text-dim">{t("overN", { n: balls[c.at + 1].over + 1 })}</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
       ))}
-    </ol>
+    </div>
   );
 }
 

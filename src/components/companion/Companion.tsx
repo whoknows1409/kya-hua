@@ -337,7 +337,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
         <Share profile={profile} at={pos} t={t} />
       </Sheet>
       <Sheet open={sheet === "chapters"} onClose={() => setSheet(null)} title={t("jumpTo")} t={t}>
-        <Chapters chapters={chapters} current={pos} onJump={jump} t={t} balls={timeline.balls} />
+        <Chapters chapters={chapters} current={pos} onJump={jump} t={t} balls={timeline.balls} teams={[teamName(A, profile.lang), teamName(B, profile.lang)]} />
       </Sheet>
       <Sheet open={sheet === "menu"} onClose={() => setSheet(null)} title={t("menu")} t={t}>
         <Menu t={t} profile={profile} at={pos} onShare={() => setSheet("share")} onPreferences={() => setSheet("preferences")} />
