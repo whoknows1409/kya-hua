@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 // The first-time guide has its own test; elsewhere, start as a returning viewer.
 test.beforeEach(async ({ page }, info) => {
+  // Exercise the same UI without spending live AI quota in regression runs.
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Test fallback" }) }));
   if (!info.title.includes("guide")) await page.addInitScript(() => localStorage.setItem("kyahua:guide-seen", "1"));
 });
 
@@ -20,7 +22,7 @@ test("an occasional fan can set up, jump to the drama and catch up", async ({ pa
 
   // the live screen: score, win chance, feed
   await expect(page.getByRole("meter")).toBeVisible();
-  await expect(page.getByText(/South Africa need \d+ from \d+ balls/)).toBeVisible();
+  await expect(page.getByText(/South Africa need \d+ runs from \d+ balls/)).toBeVisible();
   await expect(page.locator("main li").first()).toBeVisible();
 
   // Kya hua? always answers, from the AI or from the feed
