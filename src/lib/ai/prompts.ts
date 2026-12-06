@@ -94,14 +94,6 @@ Give one new line a ${team} supporter could say out loud right now to the friend
 ${LANGUAGE_GUIDE[lang]}`;
 }
 
-export function analogyPrompt(lang: Lang, level: Level, interest: Interest) {
-  return `${CORE_RULES}
-
-Explain the moment described below with one comparison from ${INTEREST_GUIDE[interest]}, in at most 50 words. The comparison should make the stakes click, not just restate the score. Plain text, no markdown.
-${LEVEL_GUIDE[level]}
-${LANGUAGE_GUIDE[lang]}`;
-}
-
 export const JUDGE_PROMPT = `You check text written for a live cricket companion app against the facts it was given.
 
 The text is labelled by part. Lines under "For fans of <team>" are written from that team's fans' point of view: "we", "our", "us", "हम", "हमारा", "आपल्या", "apni" mean that team. Read each line from its own side.
