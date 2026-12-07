@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LANGS, type CardSet, type Lang, type Level, type Side } from "@/lib/content/schema";
-import { LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
+import { LANG_TAG, LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
 import type { MatchSummary } from "@/lib/match/registry";
 import { clearResume, saveProfile, useResume } from "@/lib/client/session";
 import { watchUrl } from "@/lib/content/profile";
@@ -80,7 +80,12 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
   };
 
   return (
-    <div className="mx-auto flex h-full w-full flex-col md:max-w-xl">
+    <div
+      // the first screen mixes three scripts and tags each one; after it, the chosen language
+      // (so screen readers pronounce Hindi, Marathi and Hinglish setup text correctly)
+      lang={step !== "lang" && draft.lang ? LANG_TAG[draft.lang] : undefined}
+      className="mx-auto flex h-full w-full flex-col md:max-w-xl"
+    >
       <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))]">
         <p className="caps flex items-center gap-2 font-display text-3xl font-semibold text-plate">
           <Logo size={30} />
