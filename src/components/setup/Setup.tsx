@@ -94,8 +94,12 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
           </button>
         )}
       </header>
-      <div className="mx-5 mt-3 h-1 rounded-full bg-white/15" aria-hidden>
-        <div className="h-1 rounded-full bg-plate transition-[width] duration-300" style={{ width: `${((index + 1) / STEPS.length) * 100}%` }} />
+      {/* the bar shows progress at a glance; the label says it in words */}
+      <div className="mx-5 mt-3 flex items-center gap-3">
+        <div className="h-1 flex-1 rounded-full bg-white/15" aria-hidden>
+          <div className="h-1 rounded-full bg-plate transition-[width] duration-300" style={{ width: `${((index + 1) / STEPS.length) * 100}%` }} />
+        </div>
+        <p className="shrink-0 text-xs font-semibold text-chalk">{t("stepOf", { n: index + 1, total: STEPS.length })}</p>
       </div>
 
       <AnimatePresence mode="wait">
