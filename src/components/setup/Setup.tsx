@@ -218,15 +218,22 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
               {/* how much you know, on the same screen: preselected, so one tap on a team is enough */}
               <fieldset className="mt-4">
                 <legend className="text-sm font-semibold text-chalk">{t("levelQ")}</legend>
-                <div className="mt-2 grid grid-cols-2 gap-2">
+                {/* the big level cards, side by side: the chosen one turns red and gets a tick */}
+                <div className="mt-2 grid grid-cols-2 gap-3">
                   {(["new", "basics"] as const).map((lv) => (
                     <label
                       key={lv}
-                      className={`flex min-h-16 cursor-pointer flex-col justify-center rounded-2xl px-3 py-2 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marigold ${level === lv ? "bg-plate text-hot" : "bg-board text-plate hover:bg-board-2"}`}
+                      className={`flex min-h-32 cursor-pointer flex-col rounded-[24px] p-4 transition-[filter] hover:brightness-110 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marigold has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-pitch ${level === lv ? "card-hot" : "card-deep"}`}
                     >
                       <input type="radio" name="level" value={lv} checked={level === lv} onChange={() => choose({ level: lv })} className="sr-only" />
-                      <span className="font-semibold leading-tight">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
-                      <span className={`mt-0.5 text-xs leading-tight ${level === lv ? "text-wine" : "text-chalk"}`}>{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
+                      <span
+                        className={`-mr-1 -mt-1 grid size-7 shrink-0 place-items-center self-end rounded-full text-sm font-bold ${level === lv ? "bg-plate text-hot" : "border border-white/30"}`}
+                        aria-hidden
+                      >
+                        {level === lv ? "✓" : ""}
+                      </span>
+                      <span className="caps mt-auto block pt-1 font-display text-3xl font-semibold leading-[0.9]">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
+                      <span className="mt-1.5 block text-sm leading-snug text-white/90">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
                     </label>
                   ))}
                 </div>
