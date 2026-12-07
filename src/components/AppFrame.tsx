@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
 // On phones the app fills the screen. On a laptop (where reviewers will
 // usually open it) it sits in a phone frame, with a short guide beside it.
@@ -7,7 +8,10 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:bg-[radial-gradient(120%_90%_at_0%_0%,#b5121b_0%,#5a0a0e_38%,#140708_75%)] lg:px-16 xl:px-24">
       <aside className="hidden lg:block lg:max-w-xl">
         <p className="text-lg text-chalk">For the friend on the couch</p>
-        <p className="caps mt-1 font-display text-8xl font-semibold text-plate">Kya Hua?</p>
+        <p className="caps mt-1 flex items-center gap-5 font-display text-8xl font-semibold text-plate">
+          <Logo size={88} className="drop-shadow-[0_12px_30px_rgb(0_0_0/0.45)]" />
+          Kya Hua?
+        </p>
         <p className="mt-4 text-2xl leading-snug text-plate">
           Big matches are watched together. Usually one person on the couch really follows cricket, and someone next to
           them doesn&apos;t. This app is for that second person.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import audit from "@/data/audit-report.json";
 import report from "@/data/generation-report.json";
 import evaluation from "@/data/model/winprob_eval.json";
+import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "How Kya Hua? works",
@@ -41,7 +42,8 @@ export default function HowItWorks() {
   return (
     <div className="min-h-dvh bg-pitch">
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-10">
-        <Link href="/" className="caps font-display text-4xl font-semibold text-plate">
+        <Link href="/" className="caps inline-flex items-center gap-2.5 font-display text-4xl font-semibold text-plate">
+          <Logo size={36} />
           Kya Hua?
         </Link>
         <h1 className="caps mt-8 font-display text-6xl font-semibold leading-[0.9]">How it works</h1>
