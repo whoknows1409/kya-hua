@@ -9,7 +9,7 @@ import type { MatchSummary } from "@/lib/match/registry";
 import { clearResume, saveProfile, useResume } from "@/lib/client/session";
 import { watchUrl } from "@/lib/content/profile";
 import { BallArt } from "@/components/BallArt";
-import { CrestPair } from "@/components/Crest";
+import { Crest, CrestPair } from "@/components/Crest";
 
 type Step = "lang" | "match" | "level" | "team";
 const STEPS: Step[] = ["lang", "match", "level", "team"];
@@ -187,15 +187,23 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
 
           {step === "level" && (
             <>
-              <h1 className="font-display text-4xl leading-none">{t("levelQ")}</h1>
-              <div className="mt-6">
+              <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("levelQ")}</h1>
+              <div className="mt-4 space-y-3">
                 {(["new", "basics"] as const).map((lv) => (
-                  <Row key={lv} selected={draft.level === lv} onClick={() => choose({ level: lv }, "team")}>
-                    <span>
-                      <span className="block font-display text-4xl">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
-                      <span className="block text-chalk">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
+                  <button
+                    key={lv}
+                    type="button"
+                    onClick={() => choose({ level: lv }, "team")}
+                    className={`group flex min-h-36 w-full items-end gap-4 rounded-[28px] p-5 text-left transition-[filter] hover:brightness-110 ${lv === "new" ? "card-hot" : "card-deep"} ${draft.level === lv ? "ring-2 ring-plate ring-offset-2 ring-offset-pitch" : ""}`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="caps block font-display text-5xl font-semibold leading-[0.9]">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
+                      <span className="mt-2 block leading-snug text-white/90">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
                     </span>
-                  </Row>
+                    <span className="glass grid size-11 shrink-0 place-items-center rounded-full font-display text-3xl transition-transform group-hover:translate-x-0.5" aria-hidden>
+                      ›
+                    </span>
+                  </button>
                 ))}
               </div>
             </>
@@ -203,27 +211,25 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
 
           {step === "team" && match && (
             <>
-              <h1 className="font-display text-4xl leading-none">{t("teamQ")}</h1>
-              <div className="mt-6 grid grid-cols-2 gap-3">
+              <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("teamQ")}</h1>
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 {(["A", "B"] as const).map((s, k) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => finish(s)}
-                    className={`flex min-h-44 flex-col items-start justify-between rounded-md border p-4 text-left transition-colors ${draft.side === s ? "border-marigold bg-board" : "border-line hover:bg-board/60"}`}
+                    className={`card-deep flex min-h-56 flex-col items-start justify-between gap-4 rounded-[28px] p-4 text-left transition-[filter] hover:brightness-125 ${draft.side === s ? "ring-2 ring-marigold ring-offset-2 ring-offset-pitch" : ""}`}
                   >
-                    <span className="text-5xl" aria-hidden>
-                      {match.flags[k]}
-                    </span>
+                    <Crest flag={match.flags[k]} size="lg" />
                     <span>
-                      <span className="block font-display text-4xl">{teamName(match.teams[k], lang)}</span>
-                      <span className="block text-sm font-semibold text-dim">{t(s === "A" ? "batsFirst" : "chases")}</span>
-                      {pitch && <span className="mt-1 block text-sm leading-snug text-chalk">{pitch[s]}</span>}
+                      <span className="caps block font-display text-4xl font-semibold leading-[0.9]">{teamName(match.teams[k], lang)}</span>
+                      <span className="mt-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold">{t(s === "A" ? "batsFirst" : "chases")}</span>
+                      {pitch && <span className="mt-2 block text-sm leading-snug text-white/85">{pitch[s]}</span>}
                     </span>
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={() => finish("A")} className="mt-5 text-chalk underline underline-offset-4 hover:text-plate">
+              <button type="button" onClick={() => finish("A")} className="glass mt-4 min-h-11 w-full rounded-full px-4 text-plate hover:bg-white/20">
                 {t("pickForMe")}
               </button>
             </>
