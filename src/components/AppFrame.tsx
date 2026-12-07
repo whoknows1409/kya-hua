@@ -4,9 +4,10 @@ import Link from "next/link";
 // usually open it) it sits in a phone frame, with a short guide beside it.
 export function AppFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lg:grid lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:px-16 xl:px-24">
+    <div className="lg:grid lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:bg-[radial-gradient(120%_90%_at_0%_0%,#b5121b_0%,#5a0a0e_38%,#140708_75%)] lg:px-16 xl:px-24">
       <aside className="hidden lg:block lg:max-w-xl">
-        <p className="font-display text-7xl text-marigold">Kya Hua?</p>
+        <p className="text-lg text-chalk">For the friend on the couch</p>
+        <p className="caps mt-1 font-display text-8xl font-semibold text-plate">Kya Hua?</p>
         <p className="mt-4 text-2xl leading-snug text-plate">
           Big matches are watched together. Usually one person on the couch really follows cricket, and someone next to
           them doesn&apos;t. This app is for that second person.
@@ -15,21 +16,21 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
           It explains the stakes and the story as the match happens, in their language, so the fan can keep watching
           instead of explaining.
         </p>
-        <h2 className="mt-10 font-display text-3xl text-plate">Try it in a minute</h2>
-        <ol className="mt-3 space-y-2 text-lg text-chalk">
+        <h2 className="caps mt-10 font-display text-4xl font-semibold text-plate">Try it in a minute</h2>
+        <ol className="mt-4 space-y-3 text-lg text-chalk">
           <li>
-            <span className="font-display text-2xl text-marigold">1</span> Pick a language, a match and a side.
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>1</span> Pick a language, a match and a side.
           </li>
           <li>
-            <span className="font-display text-2xl text-marigold">2</span> Use <em>Jump to</em> for the last 5 overs of
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>2</span> Use <em>Jump to</em> for the last 5 overs of
             the final.
           </li>
           <li>
-            <span className="font-display text-2xl text-marigold">3</span> Tap <em>Kya hua?</em> to catch up on what you
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>3</span> Tap <em>Kya hua?</em> to catch up on what you
             skipped.
           </li>
           <li>
-            <span className="font-display text-2xl text-marigold">4</span> Ask anything, or say the suggested line out
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>4</span> Ask anything, or say the suggested line out
             loud.
           </li>
         </ol>
@@ -41,7 +42,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
         </p>
       </aside>
 
-      <div className="relative mx-auto h-dvh w-full lg:h-[min(860px,94dvh)] lg:w-[400px] lg:overflow-hidden lg:rounded-[44px] lg:border-[10px] lg:border-[#050202] lg:shadow-[0_0_0_1px_#4d1c1f,0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+      <div className="relative mx-auto h-dvh w-full lg:h-[min(860px,94dvh)] lg:w-[400px] lg:overflow-hidden lg:rounded-[52px] lg:border-[12px] lg:border-[#050202] lg:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_50px_100px_-30px_rgb(0_0_0/0.9),0_0_120px_-20px_rgb(217_31_38/0.45)]">
         <div className="absolute inset-0 overflow-hidden bg-pitch">{children}</div>
       </div>
     </div>
