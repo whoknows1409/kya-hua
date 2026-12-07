@@ -57,10 +57,10 @@ export function StoryLine(props: {
             <rect x="0" y={H / 2} width={W} height={H / 2} />
           </clipPath>
         </defs>
-        <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--color-line)" strokeWidth="1" strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
-        <line x1={W / 2} x2={W / 2} y1="0" y2={H} stroke="var(--color-line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <path d={area} fill="var(--color-mint)" fillOpacity="0.28" clipPath={`url(#${id}-up)`} />
-        <path d={area} fill="var(--color-vermilion)" fillOpacity="0.28" clipPath={`url(#${id}-down)`} />
+        <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="rgb(255 255 255 / 0.3)" strokeWidth="1" strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
+        <line x1={W / 2} x2={W / 2} y1="0" y2={H} stroke="rgb(255 255 255 / 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <path d={area} fill="var(--color-marigold)" fillOpacity="0.35" clipPath={`url(#${id}-up)`} />
+        <path d={area} fill="var(--color-plate)" fillOpacity="0.16" clipPath={`url(#${id}-down)`} />
         <path d={line} fill="none" stroke="var(--color-plate)" strokeWidth="1.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
       {/* round markers drawn in HTML so they stay round while the SVG stretches */}
@@ -68,12 +68,12 @@ export function StoryLine(props: {
         {wickets.map((w, k) => (
           <span
             key={k}
-            className={`absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-pitch ${w.good ? "bg-mint" : "bg-vermilion"}`}
+            className={`absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-pitch ${w.good ? "bg-marigold" : "bg-plate"}`}
             style={{ left: `${(w.x / W) * 100}%`, top: `${(w.y / H) * height - height}px` }}
           />
         ))}
         <span
-          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold ring-2 ring-pitch"
+          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hot ring-2 ring-plate"
           style={{ left: `${(last[0] / W) * 100}%`, top: `${(last[1] / H) * height - height}px` }}
         />
       </div>
