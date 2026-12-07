@@ -396,6 +396,8 @@ const TEAM_NAMES: Record<string, Partial<Record<Lang, string>>> = {
   India: { hi: "भारत", mr: "भारत" },
   "South Africa": { hi: "दक्षिण अफ़्रीका", mr: "दक्षिण आफ्रिका" },
   Pakistan: { hi: "पाकिस्तान", mr: "पाकिस्तान" },
+  England: { hi: "इंग्लैंड", mr: "इंग्लंड" },
+  Australia: { hi: "ऑस्ट्रेलिया", mr: "ऑस्ट्रेलिया" },
 };
 
 export function teamName(team: string, lang: Lang): string {

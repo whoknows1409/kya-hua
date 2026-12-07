@@ -60,3 +60,39 @@ export function matchSummaries(): MatchSummary[] {
 export function listedSummaries(): MatchSummary[] {
   return matchSummaries().filter((m) => m.listed);
 }
+
+// Shown in the picker as "coming soon", so the list reads like a real
+// product. They have no replay data: only the final can be opened.
+const COMING_SOON: Omit<MatchSummary, "listed">[] = [
+  {
+    id: "soon-ind-eng-2024",
+    teams: ["India", "England"],
+    flags: ["🇮🇳", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"],
+    date: "2024-06-27",
+    title: { en: "T20 World Cup 2024 semi-final", hi: "T20 वर्ल्ड कप 2024 सेमीफ़ाइनल", mr: "T20 वर्ल्ड कप 2024 सेमीफायनल", hinglish: "T20 World Cup 2024 semi-final" },
+    place: { en: "Guyana, 27 June 2024", hi: "गयाना, 27 जून 2024", mr: "गयाना, 27 जून 2024", hinglish: "Guyana, 27 June 2024" },
+  },
+  {
+    id: "soon-ind-aus-2024",
+    teams: ["India", "Australia"],
+    flags: ["🇮🇳", "🇦🇺"],
+    date: "2024-06-24",
+    title: { en: "T20 World Cup 2024, Super 8", hi: "T20 वर्ल्ड कप 2024, सुपर 8", mr: "T20 वर्ल्ड कप 2024, सुपर 8", hinglish: "T20 World Cup 2024, Super 8" },
+    place: { en: "St Lucia, 24 June 2024", hi: "सेंट लूसिया, 24 जून 2024", mr: "सेंट लुसिया, 24 जून 2024", hinglish: "St Lucia, 24 June 2024" },
+  },
+  {
+    id: "soon-ind-pak-2022",
+    teams: ["India", "Pakistan"],
+    flags: ["🇮🇳", "🇵🇰"],
+    date: "2022-10-23",
+    title: { en: "T20 World Cup 2022", hi: "T20 वर्ल्ड कप 2022", mr: "T20 वर्ल्ड कप 2022", hinglish: "T20 World Cup 2022" },
+    place: { en: "Melbourne, 23 October 2022", hi: "मेलबर्न, 23 अक्टूबर 2022", mr: "मेलबर्न, 23 ऑक्टोबर 2022", hinglish: "Melbourne, 23 October 2022" },
+  },
+];
+
+/** Matches the picker shows but can't open yet: unlisted replays first, then the rest, newest first. */
+export function comingSoonSummaries(): MatchSummary[] {
+  const unlisted = matchSummaries().filter((m) => !m.listed);
+  const rest = COMING_SOON.map((m) => ({ ...m, listed: false }));
+  return [...unlisted, ...rest].sort((a, b) => b.date.localeCompare(a.date));
+}
