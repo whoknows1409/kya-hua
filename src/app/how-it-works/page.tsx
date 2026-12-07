@@ -66,7 +66,8 @@ export default function HowItWorks() {
           Language models are good at explaining and bad at arithmetic. So code works out the facts, a trained model gives
           the win chance, and Gemini turns those facts into words for one person.
         </p>
-        <div className="mt-6 overflow-x-auto">
+        {/* wide tables scroll sideways on phones: focusable, so the keyboard can scroll them too */}
+        <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Who does what">
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line text-chalk">
@@ -98,7 +99,7 @@ export default function HowItWorks() {
         {SPLITS.map(({ key, label }) => {
           const results = evaluation[key].results as Results;
           return (
-            <div key={key} className="mt-6 overflow-x-auto">
+            <div key={key} className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={label}>
               <h3 className="font-display text-2xl text-plate">{label}</h3>
               <table className="mt-2 w-full min-w-[520px] border-collapse text-left">
                 <thead>
