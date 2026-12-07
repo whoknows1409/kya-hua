@@ -36,11 +36,10 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
         <h2 className="caps mt-10 font-display text-4xl font-semibold text-plate">Try it in a minute</h2>
         <ol className="mt-4 space-y-3 text-lg text-chalk">
           <li>
-            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>1</span> Pick a language, a match and a side.
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>1</span> Pick a language, the match, how much you know and a side.
           </li>
           <li>
-            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>2</span> Use <em>Jump to</em> for the last 5 overs of
-            the final.
+            <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>2</span> Tap <em>Try the final 5 overs</em> to go straight to the drama.
           </li>
           <li>
             <span className="mr-2 inline-grid size-8 place-items-center rounded-full bg-plate pt-0.5 font-display text-xl font-semibold text-hot" aria-hidden>3</span> Tap <em>Kya hua?</em> to catch up on what you
