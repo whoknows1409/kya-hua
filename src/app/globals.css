@@ -85,27 +85,27 @@ body {
     cursor: pointer;
   }
   .seek::-webkit-slider-runnable-track {
-    height: 4px;
+    height: 6px;
     border-radius: 999px;
     background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.22) var(--fill));
   }
   .seek::-moz-range-track {
-    height: 4px;
+    height: 6px;
     border-radius: 999px;
     background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.22) var(--fill));
   }
   .seek::-webkit-slider-thumb {
     appearance: none;
-    margin-top: -7px;
-    width: 18px;
-    height: 18px;
+    margin-top: -9px;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.25);
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.25);
   }
   .seek::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     border: 0;
     border-radius: 999px;
     background: #fff;

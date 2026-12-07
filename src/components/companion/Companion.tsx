@@ -23,7 +23,7 @@ import { Recap, type MatchTerm } from "./Recap";
 import { StoryLine } from "./StoryLine";
 import { Ask, Catchup, Chapters, Menu, Share, Sheet } from "./sheets";
 import { useCards } from "./useCards";
-import { SPEEDS, useReplay, type Speed } from "./useReplay";
+import { useReplay, type Speed } from "./useReplay";
 import { Preferences } from "./Preferences";
 
 type SheetName = "catchup" | "ask" | "share" | "chapters" | "menu" | "preferences" | "score" | null;
@@ -274,7 +274,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             playing={replay.playing}
             onToggle={() => replay.setPlaying(!replay.playing)}
             speed={replay.speed}
-            onSpeed={() => replay.setSpeed(SPEEDS[(SPEEDS.indexOf(replay.speed) + 1) % SPEEDS.length])}
+            onSpeed={replay.setSpeed}
             onChapters={() => setSheet("chapters")}
             onMenu={() => setSheet("menu")}
             finished={finished}

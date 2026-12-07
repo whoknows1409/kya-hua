@@ -68,7 +68,7 @@ function Marker({ mo, bundle, compact = false }: { mo: Moment; bundle: MatchBund
   );
 }
 
-function Terms({ card, hot, lang }: { card: MomentCard; hot: boolean; lang?: string }) {
+function Terms({ card, lang }: { card: MomentCard; lang?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   if (!card.terms.length) return null;
   return (
@@ -80,18 +80,18 @@ function Terms({ card, hot, lang }: { card: MomentCard; hot: boolean; lang?: str
             type="button"
             aria-expanded={open === k}
             onClick={() => setOpen(open === k ? null : k)}
-            className={`inline-flex min-h-11 items-center rounded-full border border-dashed px-3 text-base underline decoration-dotted underline-offset-4 ${hot ? "border-white/60 text-white hover:bg-white/10" : "border-dim text-chalk hover:text-plate"}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-dashed border-dim px-3 text-base text-chalk underline decoration-dotted underline-offset-4 hover:text-plate"
           >
             {term.term}
           </button>
         ))}
       </div>
-      {open !== null && <p className={`mt-2 border-l-2 pl-3 text-sm ${hot ? "border-white/60 text-white/90" : "border-dim text-chalk"}`}>{card.terms[open].meaning}</p>}
+      {open !== null && <p className="mt-2 border-l-2 border-dim pl-3 text-sm text-chalk">{card.terms[open].meaning}</p>}
     </div>
   );
 }
 
-function SayLine({ initial, profile, at, t, hot, lang }: { initial: string; profile: Profile; at: number; t: Translate; hot: boolean; lang?: string }) {
+function SayLine({ initial, profile, at, t, lang }: { initial: string; profile: Profile; at: number; t: Translate; lang?: string }) {
   const [lines, setLines] = useState([initial]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -111,16 +111,16 @@ function SayLine({ initial, profile, at, t, hot, lang }: { initial: string; prof
   };
   return (
     <figure className="mt-3">
-      <figcaption className={`text-sm font-semibold ${hot ? "text-white/90" : "text-dim"}`}>{t("sayThis")}</figcaption>
-      <blockquote lang={lines.length === 1 ? lang : undefined} className={`relative mt-1 rounded-2xl rounded-bl-sm px-3 py-2 text-lg leading-snug text-plate ${hot ? "bg-pitch/35" : "bg-board-2"}`}>
+      <figcaption className="text-sm font-semibold text-dim">{t("sayThis")}</figcaption>
+      <blockquote lang={lines.length === 1 ? lang : undefined} className="relative mt-1 rounded-2xl rounded-bl-sm bg-board-2 px-3 py-2 text-lg leading-snug text-plate">
         “{lines.at(-1)}”
       </blockquote>
       {live && (
-        <button type="button" onClick={more} disabled={busy} className={`-ml-1 inline-flex min-h-11 items-center px-1 text-base underline underline-offset-4 disabled:opacity-50 ${hot ? "text-white" : "text-chalk hover:text-plate"}`}>
+        <button type="button" onClick={more} disabled={busy} className="-ml-1 inline-flex min-h-11 items-center px-1 text-base text-chalk underline underline-offset-4 hover:text-plate disabled:opacity-50">
           {busy ? t("aiBusy") : t("anotherLine")}
         </button>
       )}
-      {error && <p className={`text-sm ${hot ? "text-white" : "text-warning"}`}>{t("lineError")}</p>}
+      {error && <p className="text-sm text-warning">{t("lineError")}</p>}
     </figure>
   );
 }
@@ -168,26 +168,29 @@ export function FeedItem(props: {
       className="list-none px-3 pb-3"
     >
       {open ? (
-        <article className={`overflow-hidden rounded-[28px] p-5 ${hot ? "card-score" : props.latest ? "bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]" : "bg-board/60"}`}>
-          <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
-            {props.latest || isResult ? (
-              <h2 lang={cl} className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"} text-plate`}>{card.headline}</h2>
-            ) : (
-              <h2>
-                <button type="button" onClick={props.onToggle} aria-expanded="true" lang={cl} className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"}`}>
-                  {card.headline}
-                </button>
-              </h2>
-            )}
-            <Marker mo={mo} bundle={bundle} />
-          </header>
-          {b && <p className={`mt-1 text-sm ${hot ? "text-white" : "text-dim"}`}>{t("overN", { n: b.over + 1 })}</p>}
-          <p lang={cl} className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
-          <p lang={cl} className={`mt-1.5 text-base leading-snug ${hot ? "text-white/90" : "text-chalk"}`}>{card.why}</p>
-          {/* the mood colours sit on a dark inset, so they read on the red cards too */}
-          <p lang={cl} className={`mt-3 rounded-2xl border-l-4 px-3 py-2 font-semibold ${hot ? "bg-pitch/45" : "bg-pitch/50"} ${MOOD_EDGE[view.mood]} ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
-          <SayLine initial={view.say} profile={profile} at={mo.at} t={t} hot={hot} lang={cl} />
-          <Terms card={card} hot={hot} lang={cl} />
+        <article className={`overflow-hidden rounded-[28px] ${props.latest ? "bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]" : "bg-board/60"}`}>
+          <div className={hot ? "card-score px-5 pb-4 pt-5" : "px-5 pt-5"}>
+            <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
+              {props.latest || isResult ? (
+                <h2 lang={cl} className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"} text-plate`}>{card.headline}</h2>
+              ) : (
+                <h2>
+                  <button type="button" onClick={props.onToggle} aria-expanded="true" lang={cl} className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"}`}>
+                    {card.headline}
+                  </button>
+                </h2>
+              )}
+              <Marker mo={mo} bundle={bundle} />
+            </header>
+            {b && <p className={`mt-1 text-sm ${hot ? "text-white" : "text-dim"}`}>{t("overN", { n: b.over + 1 })}</p>}
+          </div>
+          <div className={`px-5 pb-5 ${hot ? "pt-4" : "pt-2"}`}>
+            <p lang={cl} className="text-[17px] leading-snug text-plate">{card.what}</p>
+            <p lang={cl} className="mt-1.5 text-base leading-snug text-chalk">{card.why}</p>
+            <p lang={cl} className={`mt-3 rounded-2xl border-l-4 bg-pitch/50 px-3 py-2 font-semibold ${MOOD_EDGE[view.mood]} ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
+            <SayLine initial={view.say} profile={profile} at={mo.at} t={t} lang={cl} />
+            <Terms card={card} lang={cl} />
+          </div>
         </article>
       ) : (
         <h2>

@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test("preferences preserve ball, pause state, speed and reload position", async ({ page }) => {
   await page.goto(watch);
-  await page.getByRole("button", { name: "Quick", exact: true }).click();
+  await page.getByRole("combobox", { name: "Speed:" }).selectOption("turbo");
   await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Preferences", exact: true }).click();
   await page.getByLabel("Pick your language").selectOption("hi");
@@ -17,11 +17,11 @@ test("preferences preserve ball, pause state, speed and reload position", async 
   await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await expect(page).toHaveURL(/lang=hi.*t=223/);
   await expect(page.getByRole("button", { name: "चलाएँ", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "बहुत तेज़", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "रफ़्तार:" })).toHaveValue("turbo");
   await page.reload();
   await expect(page.getByRole("button", { name: "चलाएँ", exact: true })).toBeVisible();
   await expect(page.getByText("15 ओवर और 4 गेंदें पूरी", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "बहुत तेज़", exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "रफ़्तार:" })).toHaveValue("turbo");
   await page.goto("/");
   await page.getByRole("button", { name: "अपना रीप्ले जारी रखें", exact: true }).click();
   await expect(page).toHaveURL(/lang=hi.*t=223/);
@@ -35,7 +35,7 @@ test("catch-up snapshots one interval while replay advances", async ({ page }) =
     await route.fulfill({ status: 200, contentType: "text/plain", body: "A stable summary of this interval." });
   });
   await page.goto(watch);
-  await page.getByRole("button", { name: "Quick", exact: true }).click();
+  await page.getByRole("combobox", { name: "Speed:" }).selectOption("turbo");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await page.getByRole("button", { name: /^Kya hua/ }).click();
   await expect(page.getByRole("dialog")).toContainText("A stable summary");

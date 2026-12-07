@@ -7,7 +7,7 @@ import { matchContext } from "@/lib/cricket/context";
 import type { Timeline } from "@/lib/cricket/types";
 import { teamName, type Translate } from "@/lib/i18n/strings";
 import type { Lang, Level } from "@/lib/content/schema";
-import type { Speed } from "./useReplay";
+import { SPEEDS, type Speed } from "./useReplay";
 import { Crest } from "@/components/Crest";
 
 // ------------------------------------------------------------------ icons
@@ -57,15 +57,15 @@ export const Icon = {
 };
 
 // -------------------------------------------------------------- replay bar
-const ROUND = "glass grid size-10 shrink-0 place-items-center rounded-full text-plate hover:bg-white/20";
-const PILL = "glass flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-plate hover:bg-white/20";
+const ROUND = "glass grid size-11 shrink-0 place-items-center rounded-full text-plate hover:bg-white/20";
+const PILL = "glass flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-plate hover:bg-white/20";
 
 export function ReplayBar(props: {
   t: Translate;
   playing: boolean;
   onToggle: () => void;
   speed: Speed;
-  onSpeed: () => void;
+  onSpeed: (speed: Speed) => void;
   onChapters: () => void;
   onMenu: () => void;
   finished: boolean;
@@ -91,40 +91,45 @@ export function ReplayBar(props: {
           data-replay-toggle
           disabled={props.finished}
           aria-label={props.playing ? t("pause") : t("play")}
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-plate text-hot hover:brightness-95 disabled:opacity-40"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-plate text-hot hover:brightness-95 disabled:opacity-40"
         >
           {props.playing ? Icon.pause : Icon.play}
         </button>
-        <button type="button" onClick={props.onSpeed} className={PILL}>
-          {t(`speed_${props.speed}`)}
-        </button>
-        <button type="button" onClick={props.onChapters} className={PILL}>
-          {Icon.skip}
-          {t("jumpTo")}
-        </button>
+        <label className="glass flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full px-3 text-plate">
+          <span className="shrink-0 font-medium">{t("speedLabel")}:</span>
+          <select value={props.speed} onChange={(e) => props.onSpeed(e.target.value as Speed)} className="min-w-0 flex-1 cursor-pointer bg-transparent text-plate outline-none focus-visible:outline-2 focus-visible:outline-marigold">
+            {SPEEDS.map((speed) => <option key={speed} value={speed} className="bg-board text-plate">{t(`speed_${speed}`)}</option>)}
+          </select>
+        </label>
         <button type="button" onClick={props.onMenu} aria-label={t("menu")} className={`ml-auto ${ROUND}`}>
           {Icon.more}
         </button>
       </div>
       {/* scrub through the match; markers show only the wickets already played, never ahead */}
-      <div className="relative mt-1.5 h-6">
-        <div className="pointer-events-none absolute inset-x-[9px] top-1/2" aria-hidden>
-          {props.wickets.map((at) => (
-            <span key={at} className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hot ring-2 ring-plate" style={{ left: `${pct(at)}%` }} />
-          ))}
+      <div className="mt-1.5 flex items-center gap-3">
+        <div className="relative h-11 min-w-0 flex-1">
+          <div className="pointer-events-none absolute inset-x-[12px] top-1/2" aria-hidden>
+            {props.wickets.map((at) => (
+              <span key={at} className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hot ring-2 ring-plate" style={{ left: `${pct(at)}%` }} />
+            ))}
+          </div>
+          <input
+            type="range"
+            className="seek absolute inset-0 h-11 w-full"
+            min={-1}
+            max={props.total - 1}
+            step={1}
+            value={props.pos}
+            onChange={(e) => props.onSeek(Number(e.target.value))}
+            aria-label={t("progress")}
+            aria-valuetext={props.valueText}
+            style={{ "--fill": `${pct(props.pos)}%` } as React.CSSProperties}
+          />
         </div>
-        <input
-          type="range"
-          className="seek absolute inset-0 h-6 w-full"
-          min={-1}
-          max={props.total - 1}
-          step={1}
-          value={props.pos}
-          onChange={(e) => props.onSeek(Number(e.target.value))}
-          aria-label={t("progress")}
-          aria-valuetext={props.valueText}
-          style={{ "--fill": `${pct(props.pos)}%` } as React.CSSProperties}
-        />
+        <button type="button" onClick={props.onChapters} className={PILL}>
+          {Icon.skip}
+          {t("jumpTo")}
+        </button>
       </div>
     </div>
   );
