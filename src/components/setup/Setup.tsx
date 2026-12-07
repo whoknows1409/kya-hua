@@ -117,12 +117,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
               </div>}
               <div className="card-hot relative overflow-hidden rounded-[28px] px-5 pb-6 pt-6">
                 <BallArt className="pointer-events-none absolute -right-20 -top-12 size-52" />
-                {/* the replay status, before anything is chosen (on a dark inset: the orange top is for big type only) */}
-                <p className="relative flex w-fit items-center gap-2 rounded-full bg-pitch/45 px-3 py-0.5 text-sm font-medium">
-                  <span className="size-1.5 rounded-full bg-white" aria-hidden />
-                  Replay · T20 World Cup 2024 final
-                </p>
-                <h1 className="relative mt-3 font-display font-semibold">
+                <h1 className="relative mt-2 font-display font-semibold">
                   <span className="caps block text-6xl leading-[0.85]">
                     Pick your
                     <br />
