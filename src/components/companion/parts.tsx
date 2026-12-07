@@ -332,21 +332,21 @@ export function Rope(props: {
 export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void; onAsk: () => void }) {
   const { t } = props;
   return (
-    <div className="flex gap-2 border-t border-line bg-pitch px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="flex gap-2 border-t border-white/10 bg-pitch px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
       <button
         type="button"
         onClick={props.onKyaHua}
-        className="relative flex flex-1 flex-col items-center justify-center rounded-full bg-marigold py-1.5 text-pitch hover:brightness-105 active:scale-[0.98]"
+        className="relative flex flex-1 flex-col items-center justify-center rounded-full bg-plate py-1.5 text-hot hover:brightness-95 active:scale-[0.98]"
       >
-        <span className="font-display text-[34px] leading-none">{t("kyaHua")}</span>
-        <span className="text-sm font-semibold leading-tight">{t("kyaHuaHint")}</span>
+        <span className="caps font-display text-[34px] font-semibold leading-none">{t("kyaHua")}</span>
+        <span className="text-sm font-semibold leading-tight text-wine">{t("kyaHuaHint")}</span>
         {props.missed > 0 && (
-          <span className="absolute -top-2.5 right-4 rounded-full bg-vermilion px-2 py-0.5 text-sm font-bold text-pitch">
+          <span className="absolute -top-2.5 right-4 rounded-full bg-marigold px-2 py-0.5 text-sm font-bold text-pitch">
             {t("missedCount", { n: props.missed > 9 ? "9+" : props.missed })}
           </span>
         )}
       </button>
-      <button type="button" onClick={props.onAsk} className="flex items-center gap-2 rounded-full border border-line px-5 text-lg text-plate hover:bg-board">
+      <button type="button" onClick={props.onAsk} className="glass flex items-center gap-2 rounded-full px-5 text-lg text-plate hover:bg-white/20">
         {t("ask")}
       </button>
     </div>

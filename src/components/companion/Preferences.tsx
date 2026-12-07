@@ -7,7 +7,7 @@ import { LANGUAGE_NAMES, teamName, type Translate } from "@/lib/i18n/strings";
 export function Preferences({ profile, teams, onSave, t }: { profile: Profile; teams: [string, string]; onSave: (profile: Profile) => void; t: Translate }) {
   const [draft, setDraft] = useState(profile);
   const id = useId();
-  const field = "mt-1 min-h-12 w-full rounded-md border border-dim bg-board px-3 text-plate";
+  const field = "mt-1 min-h-12 w-full rounded-2xl border border-white/15 bg-pitch px-3 text-plate";
   return (
     <form className="space-y-5 pb-2" onSubmit={(event) => { event.preventDefault(); onSave(draft); }}>
       <label className="block" htmlFor={`${id}-language`}>{t("pickLanguage")}
@@ -25,7 +25,7 @@ export function Preferences({ profile, teams, onSave, t }: { profile: Profile; t
           {teams.map((team, i) => <option key={team} value={i === 0 ? "A" : "B"}>{teamName(team, draft.lang)}</option>)}
         </select>
       </label>
-      <button type="submit" className="min-h-12 w-full rounded-full bg-marigold px-5 font-semibold text-pitch">{t("savePreferences")}</button>
+      <button type="submit" className="min-h-12 w-full rounded-full bg-plate px-5 font-semibold text-hot hover:brightness-95">{t("savePreferences")}</button>
     </form>
   );
 }

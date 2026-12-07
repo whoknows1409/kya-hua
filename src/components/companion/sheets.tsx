@@ -16,9 +16,10 @@ import { Icon } from "./parts";
 export function Sheet({ open, onClose, title, children, t, keepMounted = false }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; t: Translate; keepMounted?: boolean }) {
   return (
     <Modal open={open} onClose={onClose} title={title} keepMounted={keepMounted} className="sheet-modal">
-            <div className="flex items-center justify-between px-5 pb-2 pt-4">
-              <h2 className="font-display text-3xl">{title}</h2>
-              <button type="button" onClick={onClose} className="min-h-11 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
+            <span className="mx-auto mt-2.5 block h-1 w-10 shrink-0 rounded-full bg-white/25" aria-hidden />
+            <div className="flex items-center justify-between px-5 pb-2 pt-2">
+              <h2 className="caps font-display text-3xl font-semibold">{title}</h2>
+              <button type="button" onClick={onClose} className="glass min-h-10 rounded-full px-4 text-plate hover:bg-white/20">
                 {t("close")}
               </button>
             </div>
@@ -71,9 +72,9 @@ export function Catchup(props: {
         </p>
       )}
       {missed.length > 0 && (
-        <ol className={offline ? "" : "mt-5 border-t border-line"}>
+        <ol className={offline ? "" : "mt-5 border-t border-white/10"}>
           {missed.map(({ mo, card }) => (
-            <li key={mo.id} className="border-b border-line py-2.5">
+            <li key={mo.id} className="border-b border-white/10 py-2.5">
               <p className="font-display text-2xl">{card.headline}</p>
               <p className="text-sm text-chalk">{card.what}</p>
               {offline && <p className="mt-1 text-sm text-plate">{card.why}</p>}
@@ -138,7 +139,7 @@ export function Ask({ profile, at, t, offline, active }: { profile: Profile; at:
       {turns.length === 0 && (
         <div className="flex flex-col items-start gap-2 pb-2">
           {["q1", "q2", "q3"].map((k) => (
-            <button key={k} type="button" onClick={() => ask(t(k))} className="rounded-full border border-line px-4 py-2 text-left text-plate hover:bg-board">
+            <button key={k} type="button" onClick={() => ask(t(k))} className="glass rounded-full px-4 py-2 text-left text-plate hover:bg-white/20">
               {t(k)}
             </button>
           ))}
@@ -157,7 +158,7 @@ export function Ask({ profile, at, t, offline, active }: { profile: Profile; at:
       </ol>
       <div ref={end} />
       <form
-        className="sticky bottom-0 mt-4 flex gap-2 bg-pitch py-2"
+        className="sticky bottom-0 mt-4 flex gap-2 bg-board py-2"
         onSubmit={(e) => {
           e.preventDefault();
           ask(input);
@@ -169,9 +170,9 @@ export function Ask({ profile, at, t, offline, active }: { profile: Profile; at:
           maxLength={300}
           placeholder={t("askPlaceholder")}
           aria-label={t("askPlaceholder")}
-          className="min-w-0 flex-1 rounded-full border border-line bg-board px-4 py-3 text-plate placeholder:text-dim focus:border-marigold focus:outline-none"
+          className="min-w-0 flex-1 rounded-full border border-white/15 bg-pitch px-4 py-3 text-plate placeholder:text-dim focus:border-plate focus:outline-none"
         />
-        <button type="submit" disabled={busy || !input.trim()} aria-label={t("send")} className="grid size-12 place-items-center rounded-full bg-marigold text-pitch disabled:opacity-40">
+        <button type="submit" disabled={busy || !input.trim()} aria-label={t("send")} className="grid size-12 place-items-center rounded-full bg-plate text-hot disabled:opacity-40">
           {Icon.send}
         </button>
       </form>
@@ -208,11 +209,11 @@ export function Share({ profile, at, t }: { profile: Profile; at: number; t: Tra
         </figure>
       )}
       <div className="mt-4 flex gap-2">
-        <button type="button" onClick={copy} className="flex-1 rounded-full border border-line px-4 py-3 text-plate hover:bg-board">
+        <button type="button" onClick={copy} className="glass flex-1 rounded-full px-4 py-3 text-plate hover:bg-white/20">
           {copied ? t("copied") : t("copyLink")}
         </button>
         {typeof navigator !== "undefined" && "share" in navigator && (
-          <button type="button" onClick={native} className="flex-1 rounded-full bg-marigold px-4 py-3 font-semibold text-pitch">
+          <button type="button" onClick={native} className="flex-1 rounded-full bg-plate px-4 py-3 font-semibold text-hot hover:brightness-95">
             {t("share")}
           </button>
         )}
@@ -238,10 +239,10 @@ export function Chapters({ chapters, current, onJump, t, balls, teams }: { chapt
           <h3 id={`innings-${g.inning}`} className="pb-1 pt-2 text-sm font-semibold text-chalk">
             {t(g.inning === 1 ? "inningsBatting" : "inningsChasing", { team: teams[g.inning - 1] })}
           </h3>
-          <ol className="border-t border-line">
+          <ol className="space-y-2">
             {g.items.map((c) => (
               <li key={c.id}>
-                <button type="button" onClick={() => onJump(c.at)} className="flex w-full items-baseline justify-between border-b border-line py-3 text-left hover:bg-board">
+                <button type="button" onClick={() => onJump(c.at)} className="flex w-full items-baseline justify-between rounded-2xl bg-pitch/60 px-4 py-3 text-left hover:bg-board-2">
                   <span className={`font-display text-3xl ${c.at === current ? "text-marigold" : "text-plate"}`}>{chapterLabel(c, t)}</span>
                   {c.at >= 0 && balls[c.at + 1] && <span className="text-sm text-dim">{t("overN", { n: balls[c.at + 1].over + 1 })}</span>}
                 </button>
@@ -256,9 +257,9 @@ export function Chapters({ chapters, current, onJump, t, balls, teams }: { chapt
 
 // -------------------------------------------------------------------- menu
 export function Menu({ t, onShare, onPreferences, profile, at }: { t: Translate; onShare: () => void; onPreferences: () => void; profile: Profile; at: number }) {
-  const item = "block w-full border-b border-line py-3 text-left text-xl text-plate hover:bg-board";
+  const item = "block w-full rounded-2xl px-3 py-3 text-left text-xl text-plate hover:bg-board-2";
   return (
-    <div className="border-t border-line pb-2">
+    <div className="pb-2">
       <button type="button" onClick={onShare} className={item}>
         {t("share")}
       </button>

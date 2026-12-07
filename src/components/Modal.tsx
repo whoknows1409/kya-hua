@@ -28,7 +28,7 @@ export function Modal({ open, onClose, title, children, className = "", keepMoun
 
   return (
     <dialog ref={ref} aria-label={title} tabIndex={-1}
-      className={`modal border border-line bg-pitch p-0 text-plate outline-none ${className}`}
+      className={`modal border border-white/10 bg-board p-0 text-plate outline-none ${className}`}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => {
         if (event.target !== ref.current) return;

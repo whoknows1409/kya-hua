@@ -44,7 +44,7 @@ export function GuideCallout({ step, t, onNext, onDone }: { step: GuideStep; t: 
               {t("skip")}
             </button>
           )}
-          <button type="button" onClick={step < 3 ? onNext : onDone} className="min-h-11 rounded-full bg-pitch px-5 text-base font-semibold text-plate">
+          <button type="button" onClick={step < 3 ? onNext : onDone} className="min-h-11 rounded-full bg-hot px-5 text-base font-semibold text-white">
             {step < 3 ? t("next") : t("guideOk")}
           </button>
         </div>
