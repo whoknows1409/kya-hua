@@ -135,7 +135,12 @@ function ReplayPill({ t, detail }: { t: Translate; detail?: string }) {
         <span className="relative size-2 rounded-full bg-white" />
       </span>
       {t("replay")}
-      {detail && <span className="text-white/90">· {detail}</span>}
+      {detail && (
+        <>
+          <span aria-hidden>·</span>
+          <span className="text-white/90">{detail}</span>
+        </>
+      )}
     </p>
   );
 }

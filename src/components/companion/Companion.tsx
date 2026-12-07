@@ -265,12 +265,15 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             valueText={pos < 0 ? t("beforeStart") : `${t(timeline.balls[pos].inning === 1 ? "inningsBatting" : "inningsChasing", { team: teamName(timeline.teams[timeline.balls[pos].inning - 1], profile.lang) })}, ${t("overs", { o: oversText(timeline.balls[pos].legalBalls) })}`}
             onSeek={jump}
           />
-          <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] ${lift(guide === 1)}`}>
-            <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
-            <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
-              {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} description={t("trendSummary", { team: teamName(yourTeam, profile.lang), start: Math.round((profile.side === "A" ? timeline.wpStart : 1 - timeline.wpStart) * 100), now: Math.round(yourWp * 100) })} />}
-            </Rope>
-          </div>
+          {/* at full time the recap card below has both totals and the result, so the scoreboard steps aside */}
+          {!finished && (
+            <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] ${lift(guide === 1)}`}>
+              <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
+              <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
+                {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} description={t("trendSummary", { team: teamName(yourTeam, profile.lang), start: Math.round((profile.side === "A" ? timeline.wpStart : 1 - timeline.wpStart) * 100), now: Math.round(yourWp * 100) })} />}
+              </Rope>
+            </div>
+          )}
           {guide === 1 && <GuideCallout step={1} t={t} onNext={nextGuide} onDone={finishGuide} />}
           {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk">{t("englishFallback")}</p>}
 

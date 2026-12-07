@@ -76,16 +76,17 @@ export function Recap(props: {
       {/* the big result card: both teams, both totals, then the result in words */}
       <div className="card-score rounded-[28px] p-5">
         <p className="mx-auto w-fit rounded-full bg-pitch/40 px-3 py-0.5 text-sm font-medium">{t("fullTime")}</p>
-        <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-start gap-2">
+        {/* the result first, then the two totals behind it */}
+        <h2 id="result-heading" className="caps mt-3 text-center font-display text-[40px] font-semibold leading-[0.9]">
+          {context.result}
+        </h2>
+        <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-start gap-2">
           {end(A, 0, "left")}
           <span className="caps self-center font-display text-3xl font-semibold text-white/80" aria-hidden>
             vs
           </span>
           {end(B, 1, "right")}
         </div>
-        <h2 id="result-heading" className="caps mt-4 text-center font-display text-[40px] font-semibold leading-[0.9]">
-          {context.result}
-        </h2>
         {resultCard && <p className="mt-3 text-lg leading-snug text-white/90">{resultCard.why}</p>}
         {view && <p className="mt-3 rounded-2xl bg-pitch/45 px-3 py-2 font-semibold text-plate">{view.feel}</p>}
 
