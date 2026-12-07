@@ -1,9 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 
 // On phones the app fills the screen. On a laptop (where reviewers will
-// usually open it) it sits in a phone frame, with a short guide beside it.
+// usually open it) setup sits in a phone frame, with a short guide beside it;
+// once a match is open, the frame and the guide give way to the full screen,
+// so the explanations get the room (the watch screen lays itself out wide).
 export function AppFrame({ children }: { children: React.ReactNode }) {
+  const watching = usePathname().startsWith("/watch");
+  if (watching) {
+    return (
+      <div className="relative h-dvh w-full lg:bg-[radial-gradient(90%_70%_at_0%_0%,#5a0a0e_0%,#140708_60%)]">
+        <div className="absolute inset-0 overflow-hidden bg-pitch lg:bg-transparent">{children}</div>
+      </div>
+    );
+  }
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:bg-[radial-gradient(120%_90%_at_0%_0%,#b5121b_0%,#5a0a0e_38%,#140708_75%)] lg:px-16 xl:px-24">
       <aside className="hidden lg:block lg:max-w-xl">
