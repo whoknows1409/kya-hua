@@ -1,7 +1,6 @@
 "use client";
 
 import type { Chapter } from "@/lib/cricket/moments";
-import { chapterLabel } from "./sheets";
 import type { Briefing as BriefingT, Profile } from "@/lib/content/schema";
 import { teamName, type Translate } from "@/lib/i18n/strings";
 import type { MatchBundle } from "@/lib/match/bundle";
@@ -23,14 +22,17 @@ export function Briefing(props: {
   chapters: Chapter[];
   onStart: () => void;
   onJump: (at: number) => void;
+  /** Opens the full chapter list. */
+  onChapters: () => void;
 }) {
   const { briefing, bundle, profile, t } = props;
   const [A, B] = bundle.timeline.teams;
   const players = new Map(Object.entries(bundle.squads).flatMap(([team, ps]) => ps.map((p) => [p.id, { ...p, team }] as const)));
   const yours = profile.side === "A" ? A : B;
+  const last5 = props.chapters.find((c) => c.id === "last5");
 
   return (
-    <div className="scroll-quiet h-full overflow-y-auto pb-32">
+    <div className="scroll-quiet h-full overflow-y-auto pb-40">
       <div className="px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="card-hot relative overflow-hidden rounded-[28px] px-5 pb-6 pt-5">
           <BallArt className="pointer-events-none absolute -right-16 -top-12 size-48" />
@@ -40,7 +42,7 @@ export function Briefing(props: {
             <span className="text-xs font-semibold text-white/80">vs</span>
             <Crest flag={bundle.teamInfo[B].flag} size="md" />
           </div>
-          <h1 className="caps relative mt-4 font-display text-[40px] font-semibold leading-[0.9]">{briefing.hook}</h1>
+          <h1 className="caps relative mt-4 font-display text-[34px] font-semibold leading-[0.92]">{briefing.hook}</h1>
         </div>
       </div>
       <div className="px-5">
@@ -50,14 +52,32 @@ export function Briefing(props: {
         </p>
       </div>
 
-      <section className="mt-8 px-3">
-        <h2 className="caps px-2 font-display text-3xl font-semibold text-plate">{t("briefingCast")}</h2>
-        <ul className="mt-3 space-y-3">
+      {/* the stakes stay up front; the players and the format are optional, one tap away */}
+      <details className="group mx-3 mt-6 rounded-[24px] bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+        <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 [&::-webkit-details-marker]:hidden">
+          <span className="caps min-w-0 flex-1 font-display text-2xl font-semibold">
+            {t("briefingCast")} ({briefing.cast.filter((c) => players.has(c.player)).length})
+          </span>
+          <span className="flex -space-x-2" aria-hidden>
+            {briefing.cast.map((c) => {
+              const p = players.get(c.player);
+              return p ? (
+                <span key={c.player} className="grid size-8 place-items-center rounded-full bg-plate font-display text-base font-semibold text-hot ring-2 ring-board">
+                  {initials(p.name)}
+                </span>
+              ) : null;
+            })}
+          </span>
+          <span className="text-chalk transition-transform group-open:rotate-180" aria-hidden>
+            ▾
+          </span>
+        </summary>
+        <ul className="space-y-3 px-3 pb-3">
           {briefing.cast.map((c) => {
             const p = players.get(c.player);
             if (!p) return null;
             return (
-              <li key={c.player} className="rounded-[24px] bg-board p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+              <li key={c.player} className="rounded-[20px] bg-pitch/50 p-4">
                 <div className="flex items-center gap-3">
                   <span className="relative shrink-0" aria-hidden>
                     <span className="grid size-14 place-items-center rounded-full bg-plate pt-1 font-display text-3xl font-semibold text-hot">{initials(p.name)}</span>
@@ -77,28 +97,36 @@ export function Briefing(props: {
             );
           })}
         </ul>
-      </section>
+      </details>
 
-      <section className="mx-3 mt-6 rounded-[28px] card-deep p-5">
-        <h2 className="caps font-display text-3xl font-semibold">{t("howToWatch")}</h2>
-        <p className="mt-1 leading-snug text-plate">{briefing.howToWatch}</p>
-        <p className="mt-3 text-sm text-chalk">{t("watchTv")}</p>
-      </section>
+      <details className="group mx-3 mt-3 rounded-[24px] bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+        <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 [&::-webkit-details-marker]:hidden">
+          <span className="caps min-w-0 flex-1 font-display text-2xl font-semibold">{t("howToWatch")}</span>
+          <span className="text-chalk transition-transform group-open:rotate-180" aria-hidden>
+            ▾
+          </span>
+        </summary>
+        <div className="px-4 pb-4">
+          <p className="leading-snug text-plate">{briefing.howToWatch}</p>
+          <p className="mt-3 text-sm text-chalk">{t("watchTv")}</p>
+        </div>
+      </details>
 
+      {/* two clear ways in: the whole match, or straight to the drama; the rest under "other places" */}
       <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-pitch/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
-        <button type="button" onClick={props.onStart} className="caps flex h-14 w-full items-center justify-center rounded-full bg-plate font-display text-3xl font-semibold text-hot hover:brightness-95">
+        <button type="button" onClick={props.onStart} className="caps flex h-14 w-full items-center justify-center rounded-full bg-plate font-display text-[26px] font-semibold text-hot hover:brightness-95">
           {/* Teko's Latin capitals sit high in their box: nudge them to the optical centre (Devanagari already sits centred) */}
-          <span className={`inline-block ${profile.lang === "hi" || profile.lang === "mr" ? "" : "translate-y-[0.06em]"}`}>{t("startWatching")}</span>
+          <span className={`inline-block ${profile.lang === "hi" || profile.lang === "mr" ? "" : "translate-y-[0.06em]"}`}>{t("startBeginning")}</span>
         </button>
-        <div className="mt-2 flex items-center gap-2 overflow-x-auto text-sm">
-          <span className="shrink-0 text-dim">{t("jumpTo")}</span>
-          {props.chapters
-            .filter((c) => c.at >= 0)
-            .map((c) => (
-              <button key={c.id} type="button" onClick={() => props.onJump(c.at)} className="glass shrink-0 rounded-full px-3 py-1 text-plate hover:bg-white/20">
-                {chapterLabel(c, t, teamName(A, profile.lang))}
-              </button>
-            ))}
+        <div className="mt-2 flex items-center gap-2">
+          {last5 && (
+            <button type="button" onClick={() => props.onJump(last5.at)} className="glass min-h-11 flex-1 rounded-full px-4 font-semibold text-plate hover:bg-white/20">
+              {t("tryLast5")}
+            </button>
+          )}
+          <button type="button" onClick={props.onChapters} className="min-h-11 shrink-0 px-2 text-sm text-chalk underline underline-offset-4 hover:text-plate">
+            {t("morePlaces")}
+          </button>
         </div>
       </div>
     </div>

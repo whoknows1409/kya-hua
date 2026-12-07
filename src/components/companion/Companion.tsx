@@ -255,6 +255,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
           chapters={chapters}
           onStart={start}
           onJump={jump}
+          onChapters={() => setSheet("chapters")}
         />
       ) : (
         <>

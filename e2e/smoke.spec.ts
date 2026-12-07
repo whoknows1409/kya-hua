@@ -18,9 +18,8 @@ test("an occasional fan can set up, jump to the drama and catch up", async ({ pa
   await page.getByRole("button", { name: /India/ }).first().click();
 
   // briefing, then jump to the last 5 overs
-  await expect(page.getByRole("button", { name: "Start watching" })).toBeVisible();
-  // exact: the first innings has "India: Last 5 overs" too
-  await page.getByRole("button", { name: "Last 5 overs", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Start from the beginning" })).toBeVisible();
+  await page.getByRole("button", { name: "Try the final 5 overs" }).click();
 
   // the live screen: score, win chance, feed
   await expect(page.getByRole("meter")).toBeVisible();
