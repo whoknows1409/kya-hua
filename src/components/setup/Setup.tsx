@@ -9,6 +9,7 @@ import type { MatchSummary } from "@/lib/match/registry";
 import { clearResume, saveProfile, useResume } from "@/lib/client/session";
 import { watchUrl } from "@/lib/content/profile";
 import { BallArt } from "@/components/BallArt";
+import { CrestPair } from "@/components/Crest";
 
 type Step = "lang" | "match" | "level" | "team";
 const STEPS: Step[] = ["lang", "match", "level", "team"];
@@ -135,46 +136,52 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
 
           {step === "match" && (
             <>
-              <h1 className="font-display text-4xl leading-none">{t("matchQ")}</h1>
-              <div className="mt-6">
+              <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("matchQ")}</h1>
+              <div className="card-deep mt-4 overflow-hidden rounded-[28px] p-2">
                 {matches.map((m) => (
-                  <Row key={m.id} selected={draft.matchId === m.id} onClick={() => choose({ matchId: m.id, side: undefined }, "level")}>
-                    <span className="text-4xl" aria-hidden>
-                      {m.flags[0]}
-                      {m.flags[1]}
-                    </span>
-                    <span>
-                      <span className="block text-xl font-semibold leading-tight">{m.title[lang]}</span>
-                      <span className="block text-chalk">
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => choose({ matchId: m.id, side: undefined }, "level")}
+                    className={`group flex w-full items-center gap-3 rounded-[22px] px-3 py-4 text-left transition-colors hover:bg-white/10 ${draft.matchId === m.id ? "bg-white/10 ring-2 ring-plate" : ""}`}
+                  >
+                    <CrestPair flags={m.flags} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-lg font-semibold leading-tight">{m.title[lang]}</span>
+                      <span className="block text-sm text-white/80">
                         {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
                       </span>
                     </span>
-                  </Row>
+                    <span className="shrink-0 font-display text-3xl text-white/70 group-hover:text-white" aria-hidden>
+                      ›
+                    </span>
+                  </button>
                 ))}
-              </div>
-              <p className="mt-3 text-dim">{t("replayOf")}</p>
-              {upcoming.length > 0 && (
-                <section className="mt-8" aria-labelledby="more-matches">
-                  <h2 id="more-matches" className="font-display text-2xl text-chalk">{t("moreMatches")}</h2>
-                  <ul className="mt-2">
-                    {upcoming.map((m) => (
-                      <li key={m.id} className="flex items-center gap-4 border-b border-line px-1 py-4 opacity-60">
-                        <span className="text-4xl grayscale" aria-hidden>
-                          {m.flags[0]}
-                          {m.flags[1]}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-xl font-semibold leading-tight">{m.title[lang]}</span>
-                          <span className="block text-chalk">
-                            {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
+                <p className="px-3 pb-2 text-sm text-white/80">{t("replayOf")}</p>
+                {upcoming.length > 0 && (
+                  <section className="mt-2 border-t border-white/10 px-3 pt-4" aria-labelledby="more-matches">
+                    <h2 id="more-matches" className="caps font-display text-2xl font-semibold text-white/90">
+                      {t("moreMatches")}
+                    </h2>
+                    <ul className="mt-1">
+                      {upcoming.map((m) => (
+                        <li key={m.id} className="flex items-center gap-3 border-b border-white/10 py-4 opacity-60 last:border-b-0">
+                          <span className="grayscale">
+                            <CrestPair flags={m.flags} />
                           </span>
-                        </span>
-                        <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-sm text-dim">{t("soon")}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-semibold leading-tight">{m.title[lang]}</span>
+                            <span className="block text-sm text-white/80">
+                              {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
+                            </span>
+                          </span>
+                          <span className="shrink-0 rounded-full border border-white/25 px-2 py-0.5 text-xs text-white/80">{t("soon")}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
             </>
           )}
 
