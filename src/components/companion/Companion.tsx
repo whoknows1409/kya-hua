@@ -183,10 +183,19 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
     }, 700);
     return () => window.clearTimeout(timer);
   }, [started, loadingCards, guide, setPlaying]);
+  // after the guide, play on: the first-run guide always resumes; one opened from the menu keeps the earlier state
+  const playAfterGuide = useRef(true);
   const finishGuide = () => {
     markGuideSeen();
     setGuide(null);
-    setPlaying(true);
+    setPlaying(playAfterGuide.current);
+    playAfterGuide.current = true;
+  };
+  const showGuide = () => {
+    playAfterGuide.current = replay.playing;
+    setPlaying(false);
+    setSheet(null);
+    setGuide(1);
   };
   const nextGuide = () => setGuide((g) => (g && g < 3 ? ((g + 1) as GuideStep) : g));
 
@@ -348,7 +357,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
         <Chapters chapters={chapters} current={pos} onJump={jump} t={t} balls={timeline.balls} teams={[teamName(A, profile.lang), teamName(B, profile.lang)]} />
       </Sheet>
       <Sheet open={sheet === "menu"} onClose={() => setSheet(null)} title={t("menu")} t={t}>
-        <Menu t={t} profile={profile} at={pos} onShare={() => setSheet("share")} onPreferences={() => setSheet("preferences")} />
+        <Menu t={t} profile={profile} at={pos} onShare={() => setSheet("share")} onPreferences={() => setSheet("preferences")} onGuide={finished ? undefined : showGuide} />
       </Sheet>
       <Sheet open={sheet === "preferences"} onClose={() => setSheet(null)} title={t("preferences")} t={t}>
         <Preferences profile={profile} teams={timeline.teams} onSave={savePreferences} t={t} />

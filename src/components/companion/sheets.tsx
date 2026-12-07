@@ -257,7 +257,7 @@ export function Chapters({ chapters, current, onJump, t, balls, teams }: { chapt
 }
 
 // -------------------------------------------------------------------- menu
-export function Menu({ t, onShare, onPreferences, profile, at }: { t: Translate; onShare: () => void; onPreferences: () => void; profile: Profile; at: number }) {
+export function Menu({ t, onShare, onPreferences, onGuide, profile, at }: { t: Translate; onShare: () => void; onPreferences: () => void; onGuide?: () => void; profile: Profile; at: number }) {
   const item = "block w-full rounded-2xl px-3 py-3 text-left text-xl text-plate hover:bg-board-2";
   return (
     <div className="pb-2">
@@ -265,6 +265,11 @@ export function Menu({ t, onShare, onPreferences, profile, at }: { t: Translate;
         {t("share")}
       </button>
       <button type="button" onClick={onPreferences} className={item}>{t("preferences")}</button>
+      {onGuide && (
+        <button type="button" onClick={onGuide} className={item}>
+          {t("showGuide")}
+        </button>
+      )}
       <Link href={`/how-it-works?lang=${profile.lang}&return=${encodeURIComponent(watchUrl(profile, at))}`} className={item}>
         {t("howItWorks")}
       </Link>

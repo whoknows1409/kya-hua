@@ -70,3 +70,17 @@ test("the first-time guide walks through three steps once, then never again", as
   await page.waitForTimeout(1500);
   await expect(page.getByRole("dialog", { name: "Kya Hua?" })).toHaveCount(0);
 });
+
+test("the guide can be opened again from the menu, and a paused replay stays paused", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("kyahua:guide-seen", "1"));
+  await page.goto("/watch/1415755?side=A&lang=en&level=new&t=100");
+  const toggle = page.locator("[data-replay-toggle]");
+  await expect(toggle).toHaveAttribute("aria-label", "Play");
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  await page.getByRole("button", { name: "Show the guide again" }).click();
+  const guide = page.getByRole("dialog", { name: "Kya Hua?" });
+  await expect(guide).toContainText("This card is the match right now");
+  await guide.getByRole("button", { name: "Skip" }).click();
+  await expect(guide).toHaveCount(0);
+  await expect(toggle).toHaveAttribute("aria-label", "Play");
+});
