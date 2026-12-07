@@ -25,7 +25,7 @@ test("probability describes the chosen side and current trend", async ({ page })
   await page.goto("/watch/1415755?side=B&lang=en&level=new&t=229");
   await expect(page.getByText("You're following South Africa", { exact: true })).toBeVisible();
   await expect(page.getByRole("meter", { name: "South Africa's estimated win chance" })).toHaveAttribute("aria-valuenow", "76");
-  await page.locator("summary").filter({ hasText: "South Africa's estimated win chance" }).click();
+  await page.locator("summary").filter({ hasText: "How the match has swung" }).click();
   await expect(page.getByText(/An estimate, not a promise/)).toBeVisible();
   await expect(page.getByRole("img", { name: /South Africa: from 51% before the match to 76% now/ })).toBeVisible();
 });
