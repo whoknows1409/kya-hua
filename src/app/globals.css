@@ -58,7 +58,7 @@ body {
   /* Big cards. hot: the moments that matter; deep: lists and panels;
      glass: frosted panels laid over either. */
   .card-hot {
-    background: linear-gradient(165deg, var(--color-ember) 0%, var(--color-hot) 48%, var(--color-wine) 100%);
+    background: linear-gradient(165deg, var(--color-ember) 0%, var(--color-hot) 42%, var(--color-wine) 88%);
     color: #fff;
   }
   .card-deep {
@@ -67,9 +67,9 @@ body {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
   }
   /* The scoreboard: like .card-hot, but its top stays dark enough for small
-     white text (4.5:1). */
+     white text, even at 90% (measured ≥4.5:1 on the lightest pixel). */
   .card-score {
-    background: linear-gradient(170deg, #d43c28 0%, #c9161f 50%, var(--color-wine) 100%);
+    background: linear-gradient(170deg, #c2321f 0%, #c9161f 50%, var(--color-wine) 100%);
     color: #fff;
   }
   .glass {
