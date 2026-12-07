@@ -80,7 +80,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
   };
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="mx-auto flex h-full w-full flex-col md:max-w-xl">
       <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))]">
         <p className="caps flex items-center gap-2 font-display text-3xl font-semibold text-plate">
           <Logo size={30} />
