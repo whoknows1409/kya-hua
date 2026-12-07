@@ -3,7 +3,9 @@ import Link from "next/link";
 import audit from "@/data/audit-report.json";
 import report from "@/data/generation-report.json";
 import evaluation from "@/data/model/winprob_eval.json";
+import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
+import { HelpIntro } from "@/components/help/HelpIntro";
 
 export const metadata: Metadata = {
   title: "How Kya Hua? works",
@@ -46,7 +48,11 @@ export default function HowItWorks() {
           <Logo size={36} />
           Kya Hua?
         </Link>
-        <h1 className="caps mt-8 font-display text-6xl font-semibold leading-[0.9]">How it works</h1>
+        {/* how to use it first, in the viewer's language; the method follows */}
+        <Suspense fallback={null}>
+          <HelpIntro />
+        </Suspense>
+        <h1 className="caps mt-12 font-display text-6xl font-semibold leading-[0.9]">How it works</h1>
         <p className="mt-5 text-xl leading-relaxed text-plate">
           When a big match is on, one person on the couch usually follows cricket and the person next to them doesn&apos;t.
           The occasional fan keeps asking &ldquo;kya hua?&rdquo;, and the fan keeps missing balls to explain. What the

@@ -30,3 +30,15 @@ test("setup is tagged with the chosen language after the first screen", async ({
   await page.getByRole("button", { name: "हिंदी" }).click();
   await expect(page.locator('[lang="hi-IN"]').getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("help keeps the viewer's language and leads back to the same moment", async ({ page }) => {
+  const back = "/watch/1415755?side=A&lang=hi&level=new&t=120";
+  await page.goto(`/how-it-works?lang=hi&return=${encodeURIComponent(back)}`);
+  const help = page.locator('section[lang="hi-IN"]');
+  await expect(help.getByRole("heading", { name: "Kya Hua? कैसे इस्तेमाल करें" })).toBeVisible();
+  await expect(help.getByRole("link", { name: "मैच पर वापस जाएँ" })).toHaveAttribute("href", back);
+  // a return link to another site is ignored
+  await page.goto(`/how-it-works?lang=en&return=${encodeURIComponent("https://example.com/")}`);
+  await expect(page.getByRole("heading", { name: "Using Kya Hua?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Back to/ })).toHaveCount(0);
+});
