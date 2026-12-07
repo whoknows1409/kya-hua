@@ -60,7 +60,7 @@ test("Ask opens, takes a suggested question and never crashes the page", async (
 test("the first-time guide walks through three steps once, then never again", async ({ page }) => {
   await page.goto("/watch/1415755?side=A&lang=en&level=new&t=100");
   const guide = page.getByRole("dialog", { name: "Kya Hua?" });
-  await expect(guide).toContainText("This rope is the match");
+  await expect(guide).toContainText("This card is the match right now");
   await guide.getByRole("button", { name: "Next" }).click();
   await expect(guide).toContainText("Only the big moments show up here");
   await guide.getByRole("button", { name: "Next" }).click();

@@ -8,7 +8,7 @@ import { UI_COPY } from "./interface";
 type Dict = Record<string, string>;
 
 const en: Dict = {
-  guide1: "This rope is the match. Your team pulls from the left, and the marker slides towards whoever is winning. The line below shows how it has swung.",
+  guide1: "This card is the match right now: the score, and each team's chance of winning. The gold marker slides towards whoever is ahead.",
   guide2: "Only the big moments show up here: what happened, why it matters, and how to feel. Tap an older one to open it.",
   guide3: "Looked away? Tap Kya hua? and you'll get what you missed in a few lines.",
   guideOk: "Got it",
@@ -102,7 +102,7 @@ const en: Dict = {
 };
 
 const hi: Dict = {
-  guide1: "यह रस्सी ही मैच है। आपकी टीम बाईं ओर से खींच रही है, और निशान जीत रही टीम की ओर खिसकता है। नीचे की लाइन दिखाती है कि मैच कैसे पलटा।",
+  guide1: "यह कार्ड अभी का मैच है: स्कोर, और दोनों टीमों के जीतने का चांस। सुनहरा निशान उस टीम की ओर खिसकता है जो आगे है।",
   guide2: "यहाँ सिर्फ़ बड़े पल आते हैं: क्या हुआ, क्यों ज़रूरी है, और कैसा महसूस करें। पुराने पल खोलने के लिए उन पर टैप करें।",
   guide3: "ध्यान कहीं और चला गया? 'क्या हुआ?' दबाइए और जो छूटा, वो कुछ लाइनों में पढ़िए।",
   guideOk: "ठीक है",
@@ -196,7 +196,7 @@ const hi: Dict = {
 };
 
 const mr: Dict = {
-  guide1: "ही दोरी म्हणजेच मॅच. तुमची टीम डावीकडून ओढतेय, आणि खूण जिंकणाऱ्या टीमकडे सरकते. खालची रेषा दाखवते की मॅच कशी फिरली.",
+  guide1: "हे कार्ड म्हणजे आत्ताची मॅच: स्कोर, आणि दोन्ही टीमची जिंकण्याची शक्यता. सोनेरी खूण पुढे असलेल्या टीमकडे सरकते.",
   guide2: "इथे फक्त मोठे क्षण येतात: काय झालं, ते का महत्त्वाचं आहे, आणि काय वाटायला हवं. जुना क्षण उघडायला त्यावर टॅप करा.",
   guide3: "लक्ष दुसरीकडे गेलं? 'काय झालं?' दाबा आणि जे सुटलं ते काही ओळींत वाचा.",
   guideOk: "ठीक आहे",
@@ -290,7 +290,7 @@ const mr: Dict = {
 };
 
 const hinglish: Dict = {
-  guide1: "Ye rassi hi match hai. Tumhari team left se kheench rahi hai, aur marker jeetne wali team ki taraf jaata hai. Neeche ki line dikhati hai match kaise palta.",
+  guide1: "Ye card abhi ka match hai: score, aur dono teams ka jeetne ka chance. Golden marker us team ki taraf jaata hai jo aage hai.",
   guide2: "Yahan sirf bade moments aate hain: kya hua, kyun zaroori hai, aur kaisa feel karna hai. Purane moment pe tap karke kholo.",
   guide3: "Dhyaan kahin aur chala gaya? 'Kya hua?' dabao aur jo miss hua, kuch lines mein padho.",
   guideOk: "Theek hai",

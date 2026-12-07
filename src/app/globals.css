@@ -179,3 +179,6 @@ body {
   color: var(--color-pitch);
 }
 .guide-modal :focus-visible { outline-color: var(--color-pitch); }
+/* the guide dims the page itself and lifts the part it explains above that;
+   the dialog's own backdrop would dim the lifted part too */
+.guide-modal::backdrop { background: transparent; }
