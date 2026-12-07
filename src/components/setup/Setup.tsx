@@ -27,7 +27,7 @@ function Row({ onClick, children, selected }: { onClick: () => void; children: R
     <button
       type="button"
       onClick={onClick}
-      className={`group mb-3 flex w-full items-center gap-4 rounded-2xl bg-board px-4 py-4 text-left transition-colors hover:bg-board-2 ${selected ? "ring-2 ring-plate" : ""}`}
+      className={`group mb-2.5 flex w-full items-center gap-4 rounded-2xl bg-board px-4 py-3 text-left transition-colors hover:bg-board-2 ${selected ? "ring-2 ring-plate" : ""}`}
     >
       {children}
       <span className="ml-auto shrink-0 font-display text-3xl text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-plate" aria-hidden>
@@ -112,8 +112,12 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
               </div>}
               <div className="card-hot relative overflow-hidden rounded-[28px] px-5 pb-6 pt-6">
                 <BallArt className="pointer-events-none absolute -right-20 -top-12 size-52" />
-                <p className="relative text-white/90">Let&apos;s get started</p>
-                <h1 className="relative mt-1 font-display font-semibold">
+                {/* the replay status, before anything is chosen (on a dark inset: the orange top is for big type only) */}
+                <p className="relative flex w-fit items-center gap-2 rounded-full bg-pitch/45 px-3 py-0.5 text-sm font-medium">
+                  <span className="size-1.5 rounded-full bg-white" aria-hidden />
+                  Replay · T20 World Cup 2024 final
+                </p>
+                <h1 className="relative mt-3 font-display font-semibold">
                   <span className="caps block text-6xl leading-[0.85]">
                     Pick your
                     <br />
@@ -122,6 +126,12 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
                   <span lang="hi" className="mt-3 block text-2xl font-medium text-white/90">अपनी भाषा चुनें</span>
                   <span lang="mr" className="block text-2xl font-medium text-white/90">तुमची भाषा निवडा</span>
                 </h1>
+              </div>
+              {/* what this is for, said up front and in all three scripts */}
+              <div className="mt-4 space-y-0.5 px-1 leading-snug">
+                <p className="font-semibold text-plate">Understand the match in your language: what happened, and why it matters.</p>
+                <p lang="hi" className="text-chalk">अपनी भाषा में मैच समझें: क्या हुआ, और वो क्यों ज़रूरी है।</p>
+                <p lang="mr" className="text-chalk">तुमच्या भाषेत मॅच समजून घ्या: काय झालं, आणि ते का महत्त्वाचं आहे.</p>
               </div>
               <div className="mt-4">
                 {LANGS.map((l) => (
@@ -132,9 +142,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
                   </Row>
                 ))}
               </div>
-              <p className="mt-6 text-chalk">
-                For anyone watching cricket with a real fan tonight: what&apos;s happening, why it matters, and what to feel.
-              </p>
+              <p className="mt-3 text-sm text-dim">For watching with someone who follows cricket closely.</p>
             </>
           )}
 
