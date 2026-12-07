@@ -149,29 +149,37 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
           {step === "match" && (
             <>
               <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("matchQ")}</h1>
-              <div className="card-deep mt-4 overflow-hidden rounded-[28px] p-2">
+              {/* the playable match as one featured card: one tap, and it says it's a replay */}
+              <div className="mt-4 space-y-3">
                 {matches.map((m) => (
                   <button
                     key={m.id}
                     type="button"
                     onClick={() => choose({ matchId: m.id, side: undefined }, "level")}
-                    className={`group flex w-full items-center gap-3 rounded-[22px] px-3 py-4 text-left transition-colors hover:bg-white/10 ${draft.matchId === m.id ? "bg-white/10 ring-2 ring-plate" : ""}`}
+                    className={`card-score group block w-full rounded-[28px] p-5 text-left transition-[filter] hover:brightness-110 ${draft.matchId === m.id ? "ring-2 ring-plate ring-offset-2 ring-offset-pitch" : ""}`}
                   >
-                    <CrestPair flags={m.flags} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-lg font-semibold leading-tight">{m.title[lang]}</span>
-                      <span className="block text-sm text-white/80">
-                        {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="flex w-fit items-center gap-2 rounded-full bg-pitch/40 px-3 py-0.5 text-sm font-medium">
+                        <span className="size-1.5 rounded-full bg-white" aria-hidden />
+                        {t("replay")}
                       </span>
+                      <CrestPair flags={m.flags} size="md" />
                     </span>
-                    <span className="shrink-0 font-display text-3xl text-white/70 group-hover:text-white" aria-hidden>
-                      ›
+                    <span className="caps mt-4 block font-display text-4xl font-semibold leading-[0.9]">{m.title[lang]}</span>
+                    <span className="mt-1.5 block text-sm text-white/90">
+                      {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
+                    </span>
+                    <span className="mt-1 block text-sm text-white/90">{t("replayOf")}</span>
+                    <span className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-plate px-5 font-semibold text-hot">
+                      {t("tryReplay")}
+                      <span aria-hidden>›</span>
                     </span>
                   </button>
                 ))}
-                <p className="px-3 pb-2 text-sm text-white/80">{t("replayOf")}</p>
-                {upcoming.length > 0 && (
-                  <section className="mt-2 border-t border-white/10 px-3 pt-4" aria-labelledby="more-matches">
+              </div>
+              {upcoming.length > 0 && (
+                <div className="card-deep mt-4 overflow-hidden rounded-[28px] p-2">
+                  <section className="px-3 pt-3" aria-labelledby="more-matches">
                     <h2 id="more-matches" className="caps font-display text-2xl font-semibold text-white/90">
                       {t("moreMatches")}
                     </h2>
@@ -192,8 +200,8 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
                       ))}
                     </ul>
                   </section>
-                )}
-              </div>
+                </div>
+              )}
             </>
           )}
 
