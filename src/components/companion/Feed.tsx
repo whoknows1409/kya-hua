@@ -171,10 +171,10 @@ export function FeedItem(props: {
         <article className={`overflow-hidden rounded-[28px] p-5 ${hot ? "card-score" : props.latest ? "bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]" : "bg-board/60"}`}>
           <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
             {props.latest || isResult ? (
-              <h2 lang={cl} className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[36px]" : "text-[32px]"} text-plate`}>{card.headline}</h2>
+              <h2 lang={cl} className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"} text-plate`}>{card.headline}</h2>
             ) : (
               <h2>
-                <button type="button" onClick={props.onToggle} aria-expanded="true" lang={cl} className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[36px]" : "text-[32px]"}`}>
+                <button type="button" onClick={props.onToggle} aria-expanded="true" lang={cl} className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[30px] sm:text-[36px]" : "text-[28px] sm:text-[32px]"}`}>
                   {card.headline}
                 </button>
               </h2>
