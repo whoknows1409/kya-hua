@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f2a20"/>
-  <rect x="56" y="238" width="400" height="36" rx="18" fill="#efe6cf"/>
-  <rect x="236" y="196" width="40" height="120" rx="6" fill="#ffb627"/>
-  <text x="256" y="168" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="96" fill="#ffb627">?</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f2602e"/>
+      <stop offset="0.5" stop-color="#d91f26"/>
+      <stop offset="1" stop-color="#8e0f16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <rect x="56" y="238" width="400" height="36" rx="18" fill="#fff6f2"/>
+  <rect x="236" y="196" width="40" height="120" rx="6" fill="#ffc53d"/>
+  <text x="256" y="168" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="96" fill="#fff6f2">?</text>
 </svg>
