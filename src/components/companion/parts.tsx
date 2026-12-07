@@ -44,6 +44,11 @@ export const Icon = {
       <circle cx="19" cy="12" r="2" />
     </svg>
   ),
+  close: (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  ),
   send: (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="currentColor">
       <path d="M3 20.5 21 12 3 3.5l2.5 8.5z" />

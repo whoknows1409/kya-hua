@@ -19,8 +19,9 @@ export function Sheet({ open, onClose, title, children, t, keepMounted = false }
             <span className="mx-auto mt-2.5 block h-1 w-10 shrink-0 rounded-full bg-white/25" aria-hidden />
             <div className="flex items-center justify-between px-5 pb-2 pt-2">
               <h2 className="caps font-display text-3xl font-semibold">{title}</h2>
-              <button type="button" onClick={onClose} className="glass min-h-10 rounded-full px-4 text-plate hover:bg-white/20">
-                {t("close")}
+              {/* an icon, not a pill: so it never looks like one of the suggested questions */}
+              <button type="button" onClick={onClose} aria-label={t("close")} title={t("close")} className="grid size-11 shrink-0 place-items-center rounded-full bg-pitch text-chalk hover:bg-plate hover:text-hot">
+                {Icon.close}
               </button>
             </div>
             <div className="scroll-quiet overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
