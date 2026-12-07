@@ -55,3 +55,6 @@ __pycache__/
 /UI_UX_IMPLEMENTATION_RESULTS.md
 /audit-evidence/
 /implementation-evidence/
+
+# written by next dev for coding agents; not part of the project
+/AGENTS.md
