@@ -223,7 +223,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
                   >
                     <span className="min-w-0 flex-1">
                       <span className="caps block font-display text-5xl font-semibold leading-[0.9]">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
-                      <span className="mt-2 block leading-snug text-white/90">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
+                      <span className="mt-2 block font-medium leading-snug text-white">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
                     </span>
                     <span className="glass grid size-11 shrink-0 place-items-center rounded-full font-display text-3xl transition-transform group-hover:translate-x-0.5" aria-hidden>
                       ›

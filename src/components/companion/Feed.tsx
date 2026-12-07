@@ -181,7 +181,7 @@ export function FeedItem(props: {
             )}
             <Marker mo={mo} bundle={bundle} />
           </header>
-          {b && <p className={`mt-1 text-sm ${hot ? "text-white/90" : "text-dim"}`}>{t("overN", { n: b.over + 1 })}</p>}
+          {b && <p className={`mt-1 text-sm ${hot ? "text-white" : "text-dim"}`}>{t("overN", { n: b.over + 1 })}</p>}
           <p lang={cl} className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
           <p lang={cl} className={`mt-1.5 text-base leading-snug ${hot ? "text-white/90" : "text-chalk"}`}>{card.why}</p>
           {/* the mood colours sit on a dark inset, so they read on the red cards too */}

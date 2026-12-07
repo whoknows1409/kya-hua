@@ -47,7 +47,7 @@ export function Briefing(props: {
           <p className="relative w-fit rounded-full bg-pitch/40 px-3 py-0.5 text-sm font-medium">{props.title}</p>
           <div className="relative mt-4 flex items-center gap-2" aria-hidden>
             <Crest flag={bundle.teamInfo[A].flag} size="md" />
-            <span className="text-xs font-semibold text-white/80">vs</span>
+            <span className="rounded-full bg-pitch/45 px-1.5 py-px text-[11px] font-semibold text-white">vs</span>
             <Crest flag={bundle.teamInfo[B].flag} size="md" />
           </div>
           <h1 lang={props.contentLang} className="caps relative mt-4 font-display text-[34px] font-semibold leading-[0.92]">{briefing.hook}</h1>

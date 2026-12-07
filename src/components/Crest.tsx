@@ -14,7 +14,7 @@ export function CrestPair({ flags, size = "sm" }: { flags: [string, string]; siz
   return (
     <span className="flex shrink-0 items-center gap-1.5" aria-hidden>
       <Crest flag={flags[0]} size={size} />
-      <span className="text-xs font-semibold text-white/70">vs</span>
+      <span className="rounded-full bg-pitch/45 px-1.5 py-px text-[11px] font-semibold text-white">vs</span>
       <Crest flag={flags[1]} size={size} />
     </span>
   );

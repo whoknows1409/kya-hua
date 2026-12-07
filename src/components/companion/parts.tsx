@@ -134,7 +134,7 @@ export function ReplayBar(props: {
 /** The "Live" tag of a stadium board, small: this is a replay. */
 function ReplayTag({ t }: { t: Translate }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90" title={t("replayOf")}>
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white" title={t("replayOf")}>
       <span className="relative flex size-1.5" aria-hidden>
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/70 motion-reduce:hidden" />
         <span className="relative size-1.5 rounded-full bg-white" />
@@ -224,10 +224,14 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
         <TeamEnd flag={flags[A]} name={teamName(A, lang)} note={b.inning === 1 ? chip : `${first.score}/${first.wickets}`} align="left" />
         <div className="flex flex-col items-center">
           <ReplayTag t={t} />
-          <p className="font-display text-[48px] font-semibold leading-none tracking-tight" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
-            {b.score}
-            <span className="text-white/70">/</span>
-            {b.wickets}
+          {/* who the score belongs to, said for screen readers (a label isn't allowed on a plain paragraph) */}
+          <p className="font-display text-[48px] font-semibold leading-none tracking-tight">
+            <span className="sr-only">{teamName(batting, lang)} </span>
+            <span>
+              {b.score}
+              <span className="text-white/70">/</span>
+              {b.wickets}
+            </span>
           </p>
           <p className="text-xs text-white/90">{t("overs", { o: oversText(b.legalBalls) })}</p>
         </div>
