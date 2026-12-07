@@ -49,6 +49,8 @@ export function Recap(props: {
   flags: Record<string, string>;
   t: Translate;
   resultCard?: MomentCard;
+  /** Set when the result card is the English fallback. */
+  contentLang?: string;
   terms: MatchTerm[];
   onShare: () => void;
   otherHref: string | null;
@@ -87,8 +89,8 @@ export function Recap(props: {
           </span>
           {end(B, 1, "right")}
         </div>
-        {resultCard && <p className="mt-3 text-lg leading-snug text-white/90">{resultCard.why}</p>}
-        {view && <p className="mt-3 rounded-2xl bg-pitch/45 px-3 py-2 font-semibold text-plate">{view.feel}</p>}
+        {resultCard && <p lang={props.contentLang} className="mt-3 text-lg leading-snug text-white/90">{resultCard.why}</p>}
+        {view && <p lang={props.contentLang} className="mt-3 rounded-2xl bg-pitch/45 px-3 py-2 font-semibold text-plate">{view.feel}</p>}
 
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="button" onClick={props.onShare} className="min-h-11 rounded-full bg-plate px-5 font-semibold text-hot hover:brightness-95">

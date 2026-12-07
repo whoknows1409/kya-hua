@@ -24,6 +24,8 @@ export function Briefing(props: {
   onJump: (at: number) => void;
   /** Opens the full chapter list. */
   onChapters: () => void;
+  /** Set when the AI cards for this language are missing: the text below is English. */
+  contentLang?: string;
 }) {
   const { briefing, bundle, profile, t } = props;
   const [A, B] = bundle.timeline.teams;
@@ -33,6 +35,12 @@ export function Briefing(props: {
 
   return (
     <div className="scroll-quiet h-full overflow-y-auto pb-40">
+      {/* said in the viewer's language, before any English text */}
+      {props.contentLang && (
+        <p role="status" className="glass mx-3 mt-[max(0.75rem,env(safe-area-inset-top))] rounded-2xl px-4 py-2.5 text-sm leading-snug text-plate">
+          <span className="font-semibold">{t("englishFallback")}.</span> {t("englishFallbackWhy")}
+        </p>
+      )}
       <div className="px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="card-hot relative overflow-hidden rounded-[28px] px-5 pb-6 pt-5">
           <BallArt className="pointer-events-none absolute -right-16 -top-12 size-48" />
@@ -42,12 +50,12 @@ export function Briefing(props: {
             <span className="text-xs font-semibold text-white/80">vs</span>
             <Crest flag={bundle.teamInfo[B].flag} size="md" />
           </div>
-          <h1 className="caps relative mt-4 font-display text-[34px] font-semibold leading-[0.92]">{briefing.hook}</h1>
+          <h1 lang={props.contentLang} className="caps relative mt-4 font-display text-[34px] font-semibold leading-[0.92]">{briefing.hook}</h1>
         </div>
       </div>
       <div className="px-5">
-        <p className="mt-5 text-lg leading-snug text-plate">{briefing.stakes}</p>
-        <p className="mt-4 rounded-2xl border-l-4 border-marigold bg-board px-4 py-3 text-lg font-medium leading-snug">
+        <p lang={props.contentLang} className="mt-5 text-lg leading-snug text-plate">{briefing.stakes}</p>
+        <p lang={props.contentLang} className="mt-4 rounded-2xl border-l-4 border-marigold bg-board px-4 py-3 text-lg font-medium leading-snug">
           {bundle.teamInfo[yours].flag} {briefing.teamPitch[profile.side]}
         </p>
       </div>
@@ -88,10 +96,10 @@ export function Briefing(props: {
                     <span className="block text-sm text-dim">{teamName(p.team, profile.lang)}</span>
                   </span>
                 </div>
-                <p className="mt-3 font-semibold text-marigold">{c.tagline}</p>
-                <p className="mt-1 leading-snug text-plate">{c.story}</p>
+                <p lang={props.contentLang} className="mt-3 font-semibold text-marigold">{c.tagline}</p>
+                <p lang={props.contentLang} className="mt-1 leading-snug text-plate">{c.story}</p>
                 <p className="mt-1 text-sm leading-snug text-chalk">
-                  <span className="font-semibold text-plate">{t("watchFor")}:</span> {c.watchFor}
+                  <span className="font-semibold text-plate">{t("watchFor")}:</span> <span lang={props.contentLang}>{c.watchFor}</span>
                 </p>
               </li>
             );
@@ -107,7 +115,7 @@ export function Briefing(props: {
           </span>
         </summary>
         <div className="px-4 pb-4">
-          <p className="leading-snug text-plate">{briefing.howToWatch}</p>
+          <p lang={props.contentLang} className="leading-snug text-plate">{briefing.howToWatch}</p>
           <p className="mt-3 text-sm text-chalk">{t("watchTv")}</p>
         </div>
       </details>

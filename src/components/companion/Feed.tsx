@@ -68,11 +68,11 @@ function Marker({ mo, bundle, compact = false }: { mo: Moment; bundle: MatchBund
   );
 }
 
-function Terms({ card, hot }: { card: MomentCard; hot: boolean }) {
+function Terms({ card, hot, lang }: { card: MomentCard; hot: boolean; lang?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   if (!card.terms.length) return null;
   return (
-    <div className="mt-3">
+    <div className="mt-3" lang={lang}>
       <div className="flex flex-wrap gap-2">
         {card.terms.map((term, k) => (
           <button
@@ -91,7 +91,7 @@ function Terms({ card, hot }: { card: MomentCard; hot: boolean }) {
   );
 }
 
-function SayLine({ initial, profile, at, t, hot }: { initial: string; profile: Profile; at: number; t: Translate; hot: boolean }) {
+function SayLine({ initial, profile, at, t, hot, lang }: { initial: string; profile: Profile; at: number; t: Translate; hot: boolean; lang?: string }) {
   const [lines, setLines] = useState([initial]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
@@ -112,7 +112,7 @@ function SayLine({ initial, profile, at, t, hot }: { initial: string; profile: P
   return (
     <figure className="mt-3">
       <figcaption className={`text-sm font-semibold ${hot ? "text-white/90" : "text-dim"}`}>{t("sayThis")}</figcaption>
-      <blockquote className={`relative mt-1 rounded-2xl rounded-bl-sm px-3 py-2 text-lg leading-snug text-plate ${hot ? "bg-pitch/35" : "bg-board-2"}`}>
+      <blockquote lang={lines.length === 1 ? lang : undefined} className={`relative mt-1 rounded-2xl rounded-bl-sm px-3 py-2 text-lg leading-snug text-plate ${hot ? "bg-pitch/35" : "bg-board-2"}`}>
         “{lines.at(-1)}”
       </blockquote>
       {live && (
@@ -135,8 +135,11 @@ export function FeedItem(props: {
   /** Older cards fold to a headline; the newest is always open. */
   expanded: boolean;
   onToggle: () => void;
+  /** Set when this card is the English fallback inside another language. */
+  contentLang?: string;
 }) {
   const { mo, card, bundle, profile, t, expanded } = props;
+  const cl = props.contentLang;
   const view = card.sides[profile.side];
   const b = mo.at >= 0 ? bundle.timeline.balls[mo.at] : undefined;
 
@@ -145,10 +148,10 @@ export function FeedItem(props: {
       <motion.li layout initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="list-none px-4 pb-3">
         <div className="flex items-center gap-3">
           <span className="h-px flex-1 bg-white/10" />
-          <span className="glass rounded-full px-4 pb-0.5 pt-1 text-center font-display text-xl leading-tight text-plate">{card.headline}</span>
+          <span lang={cl} className="glass rounded-full px-4 pb-0.5 pt-1 text-center font-display text-xl leading-tight text-plate">{card.headline}</span>
           <span className="h-px flex-1 bg-white/10" />
         </div>
-        {props.latest && <p className="mt-1 line-clamp-2 text-center text-sm text-dim">{card.why || card.what}</p>}
+        {props.latest && <p lang={cl} className="mt-1 line-clamp-2 text-center text-sm text-dim">{card.why || card.what}</p>}
       </motion.li>
     );
   }
@@ -168,10 +171,10 @@ export function FeedItem(props: {
         <article className={`overflow-hidden rounded-[28px] p-5 ${hot ? "card-score" : props.latest ? "bg-board shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]" : "bg-board/60"}`}>
           <header className={mo.kind === "big_over" ? "space-y-2" : "flex items-start justify-between gap-3"}>
             {props.latest || isResult ? (
-              <h2 className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[36px]" : "text-[32px]"} text-plate`}>{card.headline}</h2>
+              <h2 lang={cl} className={`font-display font-semibold leading-[0.95] ${hot ? "caps" : ""} ${isResult ? "text-[44px]" : hot ? "text-[36px]" : "text-[32px]"} text-plate`}>{card.headline}</h2>
             ) : (
               <h2>
-                <button type="button" onClick={props.onToggle} aria-expanded="true" className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[36px]" : "text-[32px]"}`}>
+                <button type="button" onClick={props.onToggle} aria-expanded="true" lang={cl} className={`text-left font-display font-semibold leading-[0.95] text-plate ${hot ? "caps text-[36px]" : "text-[32px]"}`}>
                   {card.headline}
                 </button>
               </h2>
@@ -179,21 +182,21 @@ export function FeedItem(props: {
             <Marker mo={mo} bundle={bundle} />
           </header>
           {b && <p className={`mt-1 text-sm ${hot ? "text-white/90" : "text-dim"}`}>{t("overN", { n: b.over + 1 })}</p>}
-          <p className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
-          <p className={`mt-1.5 text-base leading-snug ${hot ? "text-white/90" : "text-chalk"}`}>{card.why}</p>
+          <p lang={cl} className="mt-2 text-[17px] leading-snug text-plate">{card.what}</p>
+          <p lang={cl} className={`mt-1.5 text-base leading-snug ${hot ? "text-white/90" : "text-chalk"}`}>{card.why}</p>
           {/* the mood colours sit on a dark inset, so they read on the red cards too */}
-          <p className={`mt-3 rounded-2xl border-l-4 px-3 py-2 font-semibold ${hot ? "bg-pitch/45" : "bg-pitch/50"} ${MOOD_EDGE[view.mood]} ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
-          <SayLine initial={view.say} profile={profile} at={mo.at} t={t} hot={hot} />
-          <Terms card={card} hot={hot} />
+          <p lang={cl} className={`mt-3 rounded-2xl border-l-4 px-3 py-2 font-semibold ${hot ? "bg-pitch/45" : "bg-pitch/50"} ${MOOD_EDGE[view.mood]} ${MOOD_TEXT[view.mood]}`}>{view.feel}</p>
+          <SayLine initial={view.say} profile={profile} at={mo.at} t={t} hot={hot} lang={cl} />
+          <Terms card={card} hot={hot} lang={cl} />
         </article>
       ) : (
         <h2>
           <button type="button" onClick={props.onToggle} aria-expanded="false" className="flex w-full items-center gap-3 rounded-2xl bg-board/60 px-4 py-3 text-left hover:bg-board">
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-2xl leading-tight text-plate">{card.headline}</span>
+              <span lang={cl} className="block font-display text-2xl leading-tight text-plate">{card.headline}</span>
               <span className="mt-0.5 block truncate text-sm text-chalk">
                 {b ? `${t("overN", { n: b.over + 1 })}: ` : ""}
-                {card.what}
+                <span lang={cl}>{card.what}</span>
               </span>
             </span>
             <span className="shrink-0 scale-75">

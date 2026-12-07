@@ -35,6 +35,8 @@ export function Catchup(props: {
   from: number;
   to: number;
   missed: { mo: Moment; card: MomentCard }[];
+  /** Set when the saved cards are the English fallback. */
+  contentLang?: string;
   t: Translate;
   onReady: (to: number) => void;
 }) {
@@ -76,9 +78,9 @@ export function Catchup(props: {
         <ol className={offline ? "" : "mt-5 border-t border-white/10"}>
           {missed.map(({ mo, card }) => (
             <li key={mo.id} className="border-b border-white/10 py-2.5">
-              <p className="font-display text-2xl">{card.headline}</p>
-              <p className="text-sm text-chalk">{card.what}</p>
-              {offline && <p className="mt-1 text-sm text-plate">{card.why}</p>}
+              <p lang={props.contentLang} className="font-display text-2xl">{card.headline}</p>
+              <p lang={props.contentLang} className="text-sm text-chalk">{card.what}</p>
+              {offline && <p lang={props.contentLang} className="mt-1 text-sm text-plate">{card.why}</p>}
             </li>
           ))}
         </ol>

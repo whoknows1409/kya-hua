@@ -121,6 +121,8 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
   const set = cards.status === "ready" ? cards.set : null;
   const cardFor = useCallback((mo: Moment): MomentCard => set?.cards[mo.id] ?? fallbackCard(bundle, mo), [set, bundle]);
   const usingFallback = cards.status === "missing" && profile.lang !== "en";
+  // the fallback text is English: tag it so it is read as English inside a Hindi or Marathi page
+  const contentLang = usingFallback ? "en-IN" : undefined;
   // With AI cards loaded, only moments that have a card in the viewer's
   // language are told: never switch to English mid-feed. The plain English
   // fallback is used only when a language has no AI cards at all.
@@ -261,6 +263,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
           onStart={start}
           onJump={jump}
           onChapters={() => setSheet("chapters")}
+          contentLang={contentLang}
         />
       ) : (
         <>
@@ -304,6 +307,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
                 flags={flags}
                 t={t}
                 resultCard={resultMoment ? cardFor(resultMoment) : undefined}
+                contentLang={contentLang}
                 terms={matchTerms}
                 onShare={() => setSheet("share")}
                 otherHref={otherMatchId ? `/watch/${otherMatchId}?side=A&lang=${profile.lang}&level=${profile.level}` : null}
@@ -326,6 +330,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
                     latest={k === 0 || mo.id === newestCard}
                     expanded={mo.id === newestCard || mo.id === openId}
                     onToggle={() => setOpenId((id) => (id === mo.id ? null : mo.id))}
+                    contentLang={contentLang}
                   />
                 ))}
               </ol>
@@ -361,7 +366,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
       <Sheet open={sheet === "catchup"} onClose={closeCatchup} title={t("catchupTitle")} t={t}>
         {catchup && <>
           <p className="mb-3 text-sm text-chalk">{catchup.to >= 0 ? t("caughtThrough", { over: oversText(timeline.balls[catchup.to].legalBalls), inning: timeline.balls[catchup.to].inning }) : t("beforeStart")}</p>
-          <Catchup key={`${catchup.from}:${catchup.to}`} profile={catchup.profile} from={catchup.from} to={catchup.to} missed={catchupMissed} t={t} onReady={catchupReady} />
+          <Catchup key={`${catchup.from}:${catchup.to}`} profile={catchup.profile} from={catchup.from} to={catchup.to} missed={catchupMissed} t={t} onReady={catchupReady} contentLang={contentLang} />
           {pos > catchup.to && <button type="button" onClick={openCatchup} className="mt-3 min-h-11 rounded-full border border-dim px-4">{t("refreshCatchup")}</button>}
         </>}
       </Sheet>
