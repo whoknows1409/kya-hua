@@ -6,6 +6,7 @@ import { teamName, type Translate } from "@/lib/i18n/strings";
 import type { MatchBundle } from "@/lib/match/bundle";
 import { BallArt } from "@/components/BallArt";
 import { Crest } from "@/components/Crest";
+import { Flag } from "@/components/Flag";
 
 /** "Suryakumar Yadav" -> "SY": stands in for a player photo. */
 function initials(name: string): string {
@@ -56,7 +57,8 @@ export function Briefing(props: {
       <div className="px-5">
         <p lang={props.contentLang} className="mt-5 text-lg leading-snug text-plate">{briefing.stakes}</p>
         <p lang={props.contentLang} className="mt-4 rounded-2xl border-l-4 border-marigold bg-board px-4 py-3 text-lg font-medium leading-snug">
-          {bundle.teamInfo[yours].flag} {briefing.teamPitch[profile.side]}
+          <Flag emoji={bundle.teamInfo[yours].flag} className="mr-2 inline-block w-[1.2em] align-[-0.1em]" />
+          {briefing.teamPitch[profile.side]}
         </p>
       </div>
 
@@ -89,7 +91,9 @@ export function Briefing(props: {
                 <div className="flex items-center gap-3">
                   <span className="relative shrink-0" aria-hidden>
                     <span className="grid size-14 place-items-center rounded-full bg-plate pt-1 font-display text-3xl font-semibold text-hot">{initials(p.name)}</span>
-                    <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-pitch text-sm leading-none">{bundle.teamInfo[p.team].flag}</span>
+                    <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-pitch text-sm leading-none">
+                      <Flag emoji={bundle.teamInfo[p.team].flag} className="w-[66%]" />
+                    </span>
                   </span>
                   <span className="min-w-0">
                     <span className="block font-display text-[30px] font-semibold leading-[0.95]">{p.name}</span>
