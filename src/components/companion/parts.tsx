@@ -8,6 +8,7 @@ import type { Timeline } from "@/lib/cricket/types";
 import { teamName, type Translate } from "@/lib/i18n/strings";
 import type { Lang, Level } from "@/lib/content/schema";
 import type { Speed } from "./useReplay";
+import { Crest } from "@/components/Crest";
 
 // ------------------------------------------------------------------ icons
 export const Icon = {
@@ -96,17 +97,47 @@ export function ReplayBar(props: {
 }
 
 // ------------------------------------------------------------- score strip
+/** The "Live" pill of a stadium board: this is a replay, and where it is. */
+function ReplayPill({ t, detail }: { t: Translate; detail?: string }) {
+  return (
+    <p className="mx-auto flex w-fit items-center gap-2 rounded-full bg-pitch/40 px-3 py-0.5 text-sm font-medium" title={t("replayOf")}>
+      <span className="relative flex size-2" aria-hidden>
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/70 motion-reduce:hidden" />
+        <span className="relative size-2 rounded-full bg-white" />
+      </span>
+      {t("replay")}
+      {detail && <span className="text-white/90">· {detail}</span>}
+    </p>
+  );
+}
+
+/** One team's end of the scoreboard: crest, name, and a short note under it. */
+function TeamEnd({ flag, name, note, align }: { flag: string; name: string; note: React.ReactNode; align: "left" | "right" }) {
+  return (
+    <div className={`flex min-w-0 flex-col gap-1.5 ${align === "left" ? "items-start text-left" : "items-end text-right"}`}>
+      <Crest flag={flag} size="sm" />
+      <p className="max-w-full truncate font-semibold leading-tight">{name}</p>
+      <p className="text-sm leading-tight text-white/90">{note}</p>
+    </div>
+  );
+}
+
 export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: { timeline: Timeline; pos: number; lang: Lang; t: Translate; flags: Record<string, string>; level: Level; onExplain: () => void }) {
   const [A, B] = timeline.teams;
   const b = pos >= 0 ? timeline.balls[pos] : undefined;
   if (!b) {
     return (
-      <div className="px-4 pb-1 pt-2">
+      <div className="px-4 pb-3 pt-3">
         <h2 className="sr-only">{t("currentState")}</h2>
-        <p className="font-display text-3xl">
-          {flags[A]} {teamName(A, lang)} <span className="text-dim">–</span> {teamName(B, lang)} {flags[B]}
-        </p>
-        <p className="text-chalk">{t("beforeStart")}</p>
+        <ReplayPill t={t} />
+        <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <TeamEnd flag={flags[A]} name={teamName(A, lang)} note={t("batsFirst")} align="left" />
+          <span className="caps font-display text-4xl font-semibold text-white/85" aria-hidden>
+            vs
+          </span>
+          <TeamEnd flag={flags[B]} name={teamName(B, lang)} note={t("chases")} align="right" />
+        </div>
+        <p className="mt-2 text-center text-white/90">{t("beforeStart")}</p>
       </div>
     );
   }
@@ -121,13 +152,17 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
           t("needToBeat", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft, other: teamName(A, lang), score: timeline.innings[0].score })
         : context.situation;
     return (
-      <section aria-labelledby="score-heading" className="px-4 pb-1 pt-2">
+      <section aria-labelledby="score-heading" className="px-4 pb-0.5 pt-2.5 text-center">
         <h2 id="score-heading" className="sr-only">{t("currentState")}</h2>
-        <p className="text-lg font-semibold leading-snug">{lead}</p>
-        <p className="mt-1 text-sm text-chalk">{context.score}</p>
-        <div className="flex flex-wrap items-center gap-x-4 text-sm text-chalk">
+        <ReplayPill t={t} />
+        <div className="mt-2 flex items-center gap-3 text-left">
+          <Crest flag={flags[batting]} size="sm" />
+          <p className="text-lg font-semibold leading-snug">{lead}</p>
+        </div>
+        <p className="mt-1.5 text-left text-sm text-white/90">{context.score}</p>
+        <div className="flex flex-wrap items-center gap-x-4 text-left text-sm text-white/90">
           <span>{context.overs}</span>
-          <button type="button" onClick={onExplain} className="min-h-11 underline underline-offset-4 hover:text-plate">
+          <button type="button" onClick={onExplain} className="min-h-11 font-medium text-white underline underline-offset-4">
             {t("scoreDetails")}
           </button>
         </div>
@@ -143,26 +178,22 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
         : b.inning === 1
           ? t("batting", { team: teamName(A, lang) })
           : "";
+  const first = timeline.innings[0];
+  const chip = <span className="rounded-full bg-pitch/40 px-2 py-0.5 text-xs font-semibold">{t("battingNow")}</span>;
   return (
-    <div className="px-4 pb-1.5 pt-1">
+    <div className="px-4 pb-2 pt-2.5">
       <h2 className="sr-only">{t("currentState")}</h2>
-      <div className="flex items-end gap-3">
-        <span className="text-3xl leading-none" aria-hidden>
-          {flags[batting]}
-        </span>
-        <p className="font-display text-[38px] leading-none" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
-          <span className="plate px-1.5">{b.score}</span>
-          <span className="px-1 text-dim">/</span>
-          <span className="plate px-1.5">{b.wickets}</span>
+      <ReplayPill t={t} detail={t("overs", { o: oversText(b.legalBalls) })} />
+      <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <TeamEnd flag={flags[A]} name={teamName(A, lang)} note={b.inning === 1 ? chip : `${first.score}/${first.wickets}`} align="left" />
+        <p className="font-display text-[54px] font-semibold leading-none tracking-tight" aria-label={`${teamName(batting, lang)} ${b.score}/${b.wickets}`}>
+          {b.score}
+          <span className="text-white/70">/</span>
+          {b.wickets}
         </p>
-        <p className="pb-1 text-chalk">{t("overs", { o: oversText(b.legalBalls) })}</p>
-        {b.inning === 2 && (
-          <p className="ml-auto pb-1 text-right text-sm leading-tight text-dim">
-            {flags[A]} {timeline.innings[0].score}/{timeline.innings[0].wickets}
-          </p>
-        )}
+        <TeamEnd flag={flags[B]} name={teamName(B, lang)} note={b.inning === 2 ? chip : t("yetToBat")} align="right" />
       </div>
-      {situation && <p className="mt-1 text-base font-medium leading-snug">{situation}</p>}
+      {situation && <p className="mt-1.5 text-center font-medium leading-snug">{situation}</p>}
     </div>
   );
 }
@@ -214,51 +245,55 @@ export function Rope(props: {
   }, [yourWp]);
   const you = Math.round(yourWp * 100);
   const mood = moodKey(yourWp, props.finished);
-  // ribbon position, from the left edge: 0% = fully on your side
-  const x = 50 - (yourWp - 0.5) * 92;
+  const yours = teamName(props.yourTeam, props.lang);
+  const theirs = teamName(props.theirTeam, props.lang);
 
   return (
-    <section aria-labelledby="chance-heading" className="border-y border-line bg-board/50 px-4 py-2.5">
+    <section aria-labelledby="chance-heading" className="border-t border-white/15 px-4 pb-2.5 pt-2">
       {/* screen-reader headings: title, score, chance, then the cards */}
       <h2 id="chance-heading" className="sr-only">{t("chanceOfWinning")}</h2>
-      <p className="mb-1 text-sm text-chalk">{t("supporting", { team: teamName(props.yourTeam, props.lang) })}</p>
-      <div className="flex items-center gap-2.5">
-        <span className="shrink-0 text-sm font-semibold">
-          {props.flags[props.yourTeam]} <span className="font-display text-2xl text-plate">{you}%</span>
-        </span>
+      {/* like the odds row of a match card: your team, the label, their team */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+        <p className="min-w-0">
+          <span className="block text-sm leading-tight text-white/90">{t("supporting", { team: yours })}</span>
+          <span className="font-display text-3xl font-semibold leading-none">{you}%</span>
+        </p>
+        <p className="pb-1 text-center text-xs text-white/90">{t("chanceOfWinning")}</p>
+        <p className="min-w-0 text-right">
+          <span className="block text-sm leading-tight text-white/90">{theirs}</span>
+          <span className="font-display text-3xl font-semibold leading-none">{100 - you}%</span>
+        </p>
+      </div>
+      <div
+        key={jolt}
+        className={`relative mt-1.5 h-4 ${jolt ? "jolt" : ""}`}
+        role="meter"
+        aria-label={t("estimatedChance", { team: yours })}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={you}
+        aria-valuetext={`${yours} ${you}%, ${theirs} ${100 - you}%`}
+      >
+        <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-white/25" />
+        <div className="absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-plate transition-[width] duration-700 ease-tug motion-reduce:transition-none" style={{ width: `${you}%` }} />
+        <div className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-white/50" aria-hidden />
         <div
-          key={jolt}
-          className={`relative h-5 flex-1 ${jolt ? "jolt" : ""}`}
-          role="meter"
-          aria-label={t("estimatedChance", { team: teamName(props.yourTeam, props.lang) })}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={you}
-          aria-valuetext={`${teamName(props.yourTeam, props.lang)} ${you}%, ${teamName(props.theirTeam, props.lang)} ${100 - you}%`}
-        >
-          <div className="rope absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full" />
-          <div className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-dim" aria-hidden />
-          <div
-            className="absolute top-1/2 h-5 w-3 -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-marigold shadow-[0_0_0_2px_var(--color-pitch)] transition-[left] duration-700 ease-tug motion-reduce:transition-none"
-            style={{ left: `${x}%` }}
-            aria-hidden
-          />
-        </div>
-        <span className="shrink-0 text-sm text-chalk">
-          <span className="font-display text-2xl">{100 - you}%</span> {props.flags[props.theirTeam]}
-        </span>
+          className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold shadow-[0_0_0_3px_var(--color-plate)] transition-[left] duration-700 ease-tug motion-reduce:transition-none"
+          style={{ left: `${you}%` }}
+          aria-hidden
+        />
       </div>
       {props.children && <details className="mt-1">
         {/* name whoever is ahead, in words: the flags and two numbers alone don't say it */}
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-chalk">
-          {t("estimatedChance", { team: teamName(you >= 50 ? props.yourTeam : props.theirTeam, props.lang) })}: {Math.max(you, 100 - you)}%
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-white/90">
+          {t("estimatedChance", { team: you >= 50 ? yours : theirs })}: {Math.max(you, 100 - you)}%
         </summary>
-        <p className="mb-3 text-sm leading-snug text-chalk">{t("chanceHint")}</p>
+        <p className="mb-3 text-sm leading-snug text-white/90">{t("chanceHint")}</p>
         {props.children}
       </details>}
-      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
-        <span className={`text-base font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
-        {props.watchNow && !props.finished && <span className="text-sm font-medium text-marigold">{t("watchNow")}</span>}
+      <p className="mt-1 flex flex-wrap items-center gap-2">
+        <span className={`rounded-full bg-pitch/60 px-2.5 py-0.5 text-sm font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
+        {props.watchNow && !props.finished && <span className="rounded-full bg-pitch/60 px-2.5 py-0.5 text-sm font-semibold text-marigold">{t("watchNow")}</span>}
       </p>
     </section>
   );

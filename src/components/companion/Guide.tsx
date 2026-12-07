@@ -25,7 +25,7 @@ export function markGuideSeen(): void {
 
 /** Classes that lift the highlighted part above the backdrop. */
 export function lift(active: boolean): string {
-  return active ? "relative z-50 rounded-lg bg-pitch ring-2 ring-marigold" : "";
+  return active ? "relative z-50 rounded-[28px] bg-pitch ring-2 ring-marigold" : "";
 }
 
 export function GuideBackdrop() {

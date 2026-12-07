@@ -260,7 +260,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             onMenu={() => setSheet("menu")}
             finished={finished}
           />
-          <div className={lift(guide === 1)}>
+          <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] ${lift(guide === 1)}`}>
             <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
             <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
               {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} description={t("trendSummary", { team: teamName(yourTeam, profile.lang), start: Math.round((profile.side === "A" ? timeline.wpStart : 1 - timeline.wpStart) * 100), now: Math.round(yourWp * 100) })} />}
