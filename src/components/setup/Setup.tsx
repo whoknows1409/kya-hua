@@ -8,6 +8,7 @@ import { LANGUAGE_NAMES, teamName, translator } from "@/lib/i18n/strings";
 import type { MatchSummary } from "@/lib/match/registry";
 import { clearResume, saveProfile, useResume } from "@/lib/client/session";
 import { watchUrl } from "@/lib/content/profile";
+import { BallArt } from "@/components/BallArt";
 
 type Step = "lang" | "match" | "level" | "team";
 const STEPS: Step[] = ["lang", "match", "level", "team"];
@@ -24,9 +25,12 @@ function Row({ onClick, children, selected }: { onClick: () => void; children: R
     <button
       type="button"
       onClick={onClick}
-      className={`group flex w-full items-center gap-4 border-b border-line px-1 py-4 text-left transition-colors hover:bg-board/60 ${selected ? "bg-board" : ""}`}
+      className={`group mb-3 flex w-full items-center gap-4 rounded-2xl bg-board px-4 py-4 text-left transition-colors hover:bg-board-2 ${selected ? "ring-2 ring-plate" : ""}`}
     >
       {children}
+      <span className="ml-auto shrink-0 font-display text-3xl text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-plate" aria-hidden>
+        ›
+      </span>
     </button>
   );
 }
@@ -75,15 +79,15 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))]">
-        <p className="font-display text-3xl text-marigold">Kya Hua?</p>
+        <p className="caps font-display text-3xl font-semibold text-plate">Kya Hua?</p>
         {index > 0 && (
-          <button type="button" onClick={() => setStep(STEPS[index - 1])} className="px-2 py-1 text-chalk hover:text-plate">
+          <button type="button" onClick={() => setStep(STEPS[index - 1])} className="glass min-h-10 rounded-full px-4 text-plate hover:bg-white/20">
             {t("back")}
           </button>
         )}
       </header>
-      <div className="mx-5 mt-3 h-1 rounded-full bg-board" aria-hidden>
-        <div className="h-1 rounded-full bg-marigold transition-[width] duration-300" style={{ width: `${((index + 1) / STEPS.length) * 100}%` }} />
+      <div className="mx-5 mt-3 h-1 rounded-full bg-white/15" aria-hidden>
+        <div className="h-1 rounded-full bg-plate transition-[width] duration-300" style={{ width: `${((index + 1) / STEPS.length) * 100}%` }} />
       </div>
 
       <AnimatePresence mode="wait">
@@ -93,23 +97,31 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -24 }}
           transition={{ duration: 0.18 }}
-          className="scroll-quiet flex-1 overflow-y-auto px-5 pb-8 pt-8"
+          className="scroll-quiet flex-1 overflow-y-auto px-5 pb-8 pt-5"
         >
           {step === "lang" && (
             <>
-              {resume && <div className="mb-6 rounded-lg border border-line bg-board p-4">
-                <button type="button" onClick={() => router.push(watchUrl(resume.profile, resume.at))} className="min-h-12 w-full rounded-full bg-marigold px-4 font-semibold text-pitch">{t("resume")}</button>
+              {resume && <div className="glass mb-4 rounded-[28px] p-4">
+                <button type="button" onClick={() => router.push(watchUrl(resume.profile, resume.at))} className="min-h-12 w-full rounded-full bg-plate px-4 font-semibold text-hot">{t("resume")}</button>
                 <button type="button" onClick={() => { clearResume(); window.location.reload(); }} className="mt-2 min-h-11 w-full text-chalk underline">{t("startOver")}</button>
               </div>}
-              <h1 className="font-display text-4xl leading-none">
-                Pick your language
-                <span lang="hi" className="mt-1 block text-2xl text-chalk">अपनी भाषा चुनें</span>
-                <span lang="mr" className="block text-2xl text-chalk">तुमची भाषा निवडा</span>
-              </h1>
-              <div className="mt-6">
+              <div className="card-hot relative overflow-hidden rounded-[28px] px-5 pb-6 pt-6">
+                <BallArt className="pointer-events-none absolute -right-20 -top-12 size-52" />
+                <p className="relative text-white/90">Let&apos;s get started</p>
+                <h1 className="relative mt-1 font-display font-semibold">
+                  <span className="caps block text-6xl leading-[0.85]">
+                    Pick your
+                    <br />
+                    language
+                  </span>
+                  <span lang="hi" className="mt-3 block text-2xl font-medium text-white/90">अपनी भाषा चुनें</span>
+                  <span lang="mr" className="block text-2xl font-medium text-white/90">तुमची भाषा निवडा</span>
+                </h1>
+              </div>
+              <div className="mt-4">
                 {LANGS.map((l) => (
                   <Row key={l} selected={draft.lang === l} onClick={() => choose({ lang: l }, "match")}>
-                    <span lang={l === "hinglish" ? "hi-Latn" : l} className="font-display text-5xl">
+                    <span lang={l === "hinglish" ? "hi-Latn" : l} className="font-display text-4xl font-medium">
                       {LANGUAGE_NAMES[l]}
                     </span>
                   </Row>
