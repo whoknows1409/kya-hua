@@ -186,7 +186,7 @@ export function Share({ profile, at, t }: { profile: Profile; at: number; t: Tra
   // only ever rendered in the browser, inside an open sheet
   const url = useMemo(() => `${window.location.origin}${watchUrl(profile, at)}`, [profile, at]);
   useEffect(() => {
-    QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#0f2a20", light: "#efe6cf" } }).then(setQr);
+    QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#140708", light: "#fff6f2" } }).then(setQr);
   }, [url]);
   const copy = async () => {
     await navigator.clipboard.writeText(url);

@@ -41,7 +41,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
         </p>
       </aside>
 
-      <div className="relative mx-auto h-dvh w-full lg:h-[min(860px,94dvh)] lg:w-[400px] lg:overflow-hidden lg:rounded-[44px] lg:border-[10px] lg:border-[#08170f] lg:shadow-[0_0_0_1px_#2b5c46,0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+      <div className="relative mx-auto h-dvh w-full lg:h-[min(860px,94dvh)] lg:w-[400px] lg:overflow-hidden lg:rounded-[44px] lg:border-[10px] lg:border-[#050202] lg:shadow-[0_0_0_1px_#4d1c1f,0_40px_80px_-30px_rgb(0_0_0/0.8)]">
         <div className="absolute inset-0 overflow-hidden bg-pitch">{children}</div>
       </div>
     </div>

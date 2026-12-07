@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
-/* Kya Hua? — an old hand-operated scoreboard, seen from the couch at night.
-   Deep scoreboard green, cream number plates, marigold for "your moment". */
+/* Kya Hua? — stadium-night red. Hot orange-to-red cards for the big
+   moments, deep maroon panels for reading, white for the numbers and gold
+   for "your team". Small text only sits on the red or dark parts: white on
+   the orange top of a gradient is for big headings only. */
 @theme {
-  --color-pitch: #0f2a20;
-  --color-board: #163a2b;
-  --color-board-2: #1e4835;
-  --color-line: #2b5c46;
-  --color-plate: #efe6cf;
-  --color-chalk: #b9cdbf;
-  --color-dim: #86a394;
-  --color-marigold: #ffb627;
-  --color-vermilion: #f0643c;
-  --color-warning: #ff9975;
-  --color-ink-red: #a83316;
+  --color-pitch: #140708;
+  --color-board: #2a0c0e;
+  --color-board-2: #3a1215;
+  --color-line: #4d1c1f;
+  --color-plate: #fff6f2;
+  --color-chalk: #f0c4ba;
+  --color-dim: #c9958b;
+  --color-marigold: #ffc53d;
+  --color-vermilion: #ff6a3d;
+  --color-warning: #ffa184;
+  --color-ink-red: #a8161c;
   --color-mint: #7ed9a6;
+  --color-ember: #f2602e;
+  --color-hot: #d91f26;
+  --color-wine: #8e0f16;
 
   --font-display: var(--font-teko), "Arial Narrow", sans-serif;
   --font-sans: var(--font-mukta), system-ui, sans-serif;
@@ -49,6 +54,26 @@ body {
   border-radius: 4px;
 }
 
+/* Big cards. hot: the moments that matter; deep: lists and panels;
+   glass: frosted panels laid over either. */
+.card-hot {
+  background: linear-gradient(165deg, var(--color-ember) 0%, var(--color-hot) 48%, var(--color-wine) 100%);
+  color: #fff;
+}
+.card-deep {
+  background: linear-gradient(180deg, var(--color-wine) 0%, #3a0a0d 45%, var(--color-pitch) 100%);
+  color: #fff;
+}
+.glass {
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Headline style from the stadium boards: uppercase in Latin scripts
+   (Devanagari has no capitals, so it is unaffected). */
+.caps { text-transform: uppercase; letter-spacing: 0.01em; }
+
 /* The tin number plates of a manual scoreboard */
 .plate {
   background: var(--color-plate);
@@ -62,7 +87,7 @@ body {
   background-image: repeating-linear-gradient(
     115deg,
     var(--color-plate) 0 5px,
-    #cdbf9c 5px 8px
+    #f3d6cf 5px 8px
   );
 }
 
