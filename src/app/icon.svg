@@ -1,13 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1">
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
       <stop offset="0" stop-color="#f2602e"/>
       <stop offset="0.5" stop-color="#d91f26"/>
       <stop offset="1" stop-color="#8e0f16"/>
     </linearGradient>
+    <radialGradient id="glow" cx="256" cy="210" r="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="0.36" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#fff1ea"/>
+      <stop offset="1" stop-color="#efc6ba"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <rect x="56" y="238" width="400" height="36" rx="18" fill="#fff6f2"/>
-  <rect x="236" y="196" width="40" height="120" rx="6" fill="#ffc53d"/>
-  <text x="256" y="168" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="96" fill="#fff6f2">?</text>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <!-- the question mark's hook -->
+  <path d="M168 170 A 88 88 0 1 1 300 246 Q 256 270 256 308" fill="none" stroke="#fff6f2" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- its dot: a white T20 ball, its seam a band across the middle with a row of stitches each side -->
+  <g transform="rotate(-35 256 412)">
+    <circle cx="256" cy="412" r="50" fill="url(#ball)"/>
+    <path d="M250 363 Q 244 412 250 461" fill="none" stroke="#c0141c" stroke-width="5"/>
+    <path d="M262 363 Q 268 412 262 461" fill="none" stroke="#c0141c" stroke-width="5"/>
+    <path d="M240 366 Q 233 412 240 458" fill="none" stroke="#c0141c" stroke-width="4" stroke-dasharray="5 6"/>
+    <path d="M272 366 Q 279 412 272 458" fill="none" stroke="#c0141c" stroke-width="4" stroke-dasharray="5 6"/>
+  </g>
 </svg>
