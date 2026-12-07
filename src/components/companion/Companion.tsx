@@ -242,7 +242,12 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
 
 
   return (
-    <div lang={LANG_TAG[profile.lang]} className="relative flex h-full flex-col">
+    <div
+      lang={LANG_TAG[profile.lang]}
+      // phones: one column; tablets: one centred reading column; laptops, once watching:
+      // controls, scoreboard and the two big buttons on the left, the explanations on the right
+      className={`relative mx-auto flex h-full w-full flex-col md:max-w-[640px] ${started ? "lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(340px,420px)_minmax(0,640px)] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:justify-center lg:gap-x-10 lg:px-8" : ""}`}
+    >
       {!started && loadingCards ? (
         <Placeholder />
       ) : !started ? (
@@ -260,6 +265,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
       ) : (
         <>
           <h1 className="sr-only">{summary.title[profile.lang]}</h1>
+          <div className="lg:col-start-1 lg:row-start-1 lg:pt-4">
           <ReplayBar
             t={t}
             playing={replay.playing}
@@ -275,9 +281,10 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             valueText={pos < 0 ? t("beforeStart") : `${t(timeline.balls[pos].inning === 1 ? "inningsBatting" : "inningsChasing", { team: teamName(timeline.teams[timeline.balls[pos].inning - 1], profile.lang) })}, ${t("overs", { o: oversText(timeline.balls[pos].legalBalls) })}`}
             onSeek={jump}
           />
+          </div>
           {/* at full time the recap card below has both totals and the result, so the scoreboard steps aside */}
           {!finished && (
-            <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] ${lift(guide === 1)}`}>
+            <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] lg:col-start-1 lg:row-start-2 lg:mt-3 ${lift(guide === 1)}`}>
               <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
               <Rope yourTeam={yourTeam} theirTeam={theirTeam} yourWp={yourWp} lang={profile.lang} t={t} flags={flags} finished={finished} watchNow={watchNow}>
                 {!finished && <StoryLine timeline={timeline} pos={pos} side={profile.side} height={36} label={t("storyAria")} description={t("trendSummary", { team: teamName(yourTeam, profile.lang), start: Math.round((profile.side === "A" ? timeline.wpStart : 1 - timeline.wpStart) * 100), now: Math.round(yourWp * 100) })} />}
@@ -285,9 +292,9 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             </div>
           )}
           {guide === 1 && <GuideCallout step={1} t={t} onNext={nextGuide} onDone={finishGuide} />}
-          {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk">{t("englishFallback")}</p>}
+          {usingFallback && <p className="bg-board px-4 py-1 text-sm text-chalk lg:col-start-1 lg:row-start-3 lg:mt-3 lg:rounded-2xl lg:py-2">{t("englishFallback")}</p>}
 
-          <main className={`scroll-quiet flex-1 overflow-y-auto ${lift(guide === 2)}`}>
+          <main className={`scroll-quiet min-h-0 flex-1 overflow-y-auto lg:col-start-2 lg:row-span-full lg:row-start-1 lg:pt-4 ${lift(guide === 2)}`}>
             {guide === 2 && <GuideCallout step={2} t={t} onNext={nextGuide} onDone={finishGuide} />}
             {finished && (
               <Recap
@@ -326,10 +333,20 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
           </main>
 
           {guide === 3 && <GuideCallout step={3} t={t} onNext={nextGuide} onDone={finishGuide} />}
-          <div className={lift(guide === 3)}>
+          <div className={`lg:col-start-1 lg:row-start-4 lg:mt-3 ${lift(guide === 3)}`}>
             {liveFailure && <div role="status" className="flex items-center justify-between gap-2 border-t border-line bg-board px-3 text-sm text-chalk"><span>{t(liveFailure === "rate" ? "rateLimited" : "savedAnswers")}</span><button type="button" onClick={retryLive} className="min-h-11 shrink-0 px-2 text-marigold underline">{t("retryAI")}</button></div>}
             <Dock t={t} missed={missed.filter((m) => m.kind !== "start").length} onKyaHua={openCatchup} onAsk={() => setSheet("ask")} />
           </div>
+          {/* laptops have room under the buttons: the match so far, always open */}
+          {!finished && (
+            <section aria-labelledby="swing-heading" className="hidden px-3 lg:col-start-1 lg:row-start-5 lg:mt-5 lg:block">
+              <h2 id="swing-heading" className="caps font-display text-2xl font-semibold text-plate">{t("matchHistory")}</h2>
+              <p className="text-sm text-chalk">{t("storyHint")}</p>
+              <div className="mt-2">
+                <StoryLine timeline={timeline} pos={pos} side={profile.side} height={96} label={t("storyAria")} axis={[t("storyStart"), t("inningsBreak"), t("storyEnd")]} />
+              </div>
+            </section>
+          )}
           {guide !== null && <GuideBackdrop />}
 
           {nudge && (

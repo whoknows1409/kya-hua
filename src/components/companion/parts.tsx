@@ -346,7 +346,7 @@ export function Rope(props: {
 export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void; onAsk: () => void }) {
   const { t } = props;
   return (
-    <div className="flex gap-2 border-t border-white/10 bg-pitch px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="flex gap-2 border-t border-white/10 bg-pitch px-3 lg:border-0 lg:bg-transparent lg:border-t-0 lg:bg-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
       <button
         type="button"
         onClick={props.onKyaHua}
