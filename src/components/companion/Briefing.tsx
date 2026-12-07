@@ -86,8 +86,9 @@ export function Briefing(props: {
       </section>
 
       <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-pitch/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
-        <button type="button" onClick={props.onStart} className="caps w-full rounded-full bg-plate pb-2 pt-3 font-display text-3xl font-semibold text-hot hover:brightness-95">
-          {t("startWatching")}
+        <button type="button" onClick={props.onStart} className="caps flex h-14 w-full items-center justify-center rounded-full bg-plate font-display text-3xl font-semibold text-hot hover:brightness-95">
+          {/* Teko's Latin capitals sit high in their box: nudge them to the optical centre (Devanagari already sits centred) */}
+          <span className={`inline-block ${profile.lang === "hi" || profile.lang === "mr" ? "" : "translate-y-[0.06em]"}`}>{t("startWatching")}</span>
         </button>
         <div className="mt-2 flex items-center gap-2 overflow-x-auto text-sm">
           <span className="shrink-0 text-dim">{t("jumpTo")}</span>

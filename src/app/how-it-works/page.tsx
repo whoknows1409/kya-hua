@@ -194,8 +194,8 @@ export default function HowItWorks() {
           </li>
         </ul>
 
-        <Link href="/" className="caps mt-14 inline-block rounded-full bg-plate px-6 pb-2 pt-3 font-display text-3xl font-semibold text-hot">
-          Try it
+        <Link href="/" className="caps mt-14 inline-flex h-14 items-center rounded-full bg-plate px-6 font-display text-3xl font-semibold text-hot">
+          <span className="inline-block translate-y-[0.06em]">Try it</span>
         </Link>
       </div>
     </div>
