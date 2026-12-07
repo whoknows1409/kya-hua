@@ -41,10 +41,10 @@ export default function HowItWorks() {
   return (
     <div className="min-h-dvh bg-pitch">
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-10">
-        <Link href="/" className="font-display text-4xl text-marigold">
+        <Link href="/" className="caps font-display text-4xl font-semibold text-plate">
           Kya Hua?
         </Link>
-        <h1 className="mt-8 font-display text-6xl leading-none">How it works</h1>
+        <h1 className="caps mt-8 font-display text-6xl font-semibold leading-[0.9]">How it works</h1>
         <p className="mt-5 text-xl leading-relaxed text-plate">
           When a big match is on, one person on the couch usually follows cricket and the person next to them doesn&apos;t.
           The occasional fan keeps asking &ldquo;kya hua?&rdquo;, and the fan keeps missing balls to explain. What the
@@ -53,7 +53,7 @@ export default function HowItWorks() {
           Hinglish, at their level, from their team&apos;s side.
         </p>
 
-        <h2 className="mt-14 font-display text-4xl">Where the AI works, and where it doesn&apos;t</h2>
+        <h2 className="caps mt-14 font-display text-4xl font-semibold">Where the AI works, and where it doesn&apos;t</h2>
         <p className="mt-3 text-lg text-chalk">
           Language models are good at explaining and bad at arithmetic. So code works out the facts, a trained model gives
           the win chance, and Gemini turns those facts into words for one person.
@@ -79,7 +79,7 @@ export default function HowItWorks() {
           </table>
         </div>
 
-        <h2 className="mt-14 font-display text-4xl">The win-chance model</h2>
+        <h2 className="caps mt-14 font-display text-4xl font-semibold">The win-chance model</h2>
         <p className="mt-3 text-lg leading-relaxed text-chalk">
           Trained on {evaluation.train_matches.toLocaleString("en-IN")} men&apos;s T20 matches before {evaluation.split_date}{" "}
           (internationals, IPL, BBL, PSL, CPL, SA20, T20 Blast) and tested on the {evaluation.test_matches.toLocaleString("en-IN")} played
@@ -131,7 +131,7 @@ export default function HowItWorks() {
           The same coefficients run in Python and TypeScript, and a test checks they agree to 6 decimal places.
         </p>
 
-        <h2 className="mt-14 font-display text-4xl">Keeping the AI honest</h2>
+        <h2 className="caps mt-14 font-display text-4xl font-semibold">Keeping the AI honest</h2>
         <ul className="mt-4 space-y-3 text-lg leading-relaxed text-plate">
           <li>
             <strong>Facts only up to the current ball.</strong> The model is never given the result, so it can&apos;t spoil
@@ -174,7 +174,7 @@ export default function HowItWorks() {
           </p>
         ) : null}
 
-        <h2 className="mt-14 font-display text-4xl">Built with</h2>
+        <h2 className="caps mt-14 font-display text-4xl font-semibold">Built with</h2>
         <ul className="mt-4 space-y-2 text-lg text-plate">
           <li>
             <strong>Data:</strong> ball-by-ball match data from{" "}
@@ -194,7 +194,7 @@ export default function HowItWorks() {
           </li>
         </ul>
 
-        <Link href="/" className="mt-14 inline-block rounded-full bg-marigold px-6 py-3 font-display text-3xl text-pitch">
+        <Link href="/" className="caps mt-14 inline-block rounded-full bg-plate px-6 pb-2 pt-3 font-display text-3xl font-semibold text-hot">
           Try it
         </Link>
       </div>
