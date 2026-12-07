@@ -52,6 +52,9 @@ export const Icon = {
 };
 
 // -------------------------------------------------------------- replay bar
+const ROUND = "glass grid size-10 shrink-0 place-items-center rounded-full text-plate hover:bg-white/20";
+const PILL = "glass flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-plate hover:bg-white/20";
+
 export function ReplayBar(props: {
   t: Translate;
   playing: boolean;
@@ -61,37 +64,63 @@ export function ReplayBar(props: {
   onChapters: () => void;
   onMenu: () => void;
   finished: boolean;
+  /** The slider: where the replay is, out of how many balls, and the wickets told so far. */
+  pos: number;
+  total: number;
+  wickets: number[];
+  valueText: string;
+  onSeek: (at: number) => void;
 }) {
   const { t } = props;
+  const pct = (at: number) => ((at + 1) / props.total) * 100;
   return (
-    <div className="flex items-center gap-1 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] text-sm">
-      {/* the replay position is saved on every ball, so the start screen offers Resume */}
-      <Link href="/" aria-label={t("home")} title={t("home")} className="grid size-10 shrink-0 place-items-center rounded-full text-chalk hover:bg-board hover:text-plate">
-        {Icon.home}
-      </Link>
-      <span className="mr-1 rounded-sm bg-board px-2 py-0.5 text-chalk" title={t("replayOf")}>
-        {t("replay")}
-      </span>
-      <button
-        type="button"
-        onClick={props.onToggle}
-        data-replay-toggle
-        disabled={props.finished}
-        aria-label={props.playing ? t("pause") : t("play")}
-        className="grid size-10 place-items-center rounded-full text-plate hover:bg-board disabled:opacity-40"
-      >
-        {props.playing ? Icon.pause : Icon.play}
-      </button>
-      <button type="button" onClick={props.onSpeed} className="h-10 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
-        {t(`speed_${props.speed}`)}
-      </button>
-      <button type="button" onClick={props.onChapters} className="flex h-10 items-center gap-1.5 rounded-full px-3 text-chalk hover:bg-board hover:text-plate">
-        {Icon.skip}
-        {t("jumpTo")}
-      </button>
-      <button type="button" onClick={props.onMenu} aria-label={t("menu")} className="ml-auto grid size-10 place-items-center rounded-full text-chalk hover:bg-board hover:text-plate">
-        {Icon.more}
-      </button>
+    <div className="px-3 pt-[max(0.5rem,env(safe-area-inset-top))] text-sm">
+      <div className="flex items-center gap-2">
+        {/* the replay position is saved on every ball, so the start screen offers Resume */}
+        <Link href="/" aria-label={t("home")} title={t("home")} className={ROUND}>
+          {Icon.home}
+        </Link>
+        <button
+          type="button"
+          onClick={props.onToggle}
+          data-replay-toggle
+          disabled={props.finished}
+          aria-label={props.playing ? t("pause") : t("play")}
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-plate text-hot hover:brightness-95 disabled:opacity-40"
+        >
+          {props.playing ? Icon.pause : Icon.play}
+        </button>
+        <button type="button" onClick={props.onSpeed} className={PILL}>
+          {t(`speed_${props.speed}`)}
+        </button>
+        <button type="button" onClick={props.onChapters} className={PILL}>
+          {Icon.skip}
+          {t("jumpTo")}
+        </button>
+        <button type="button" onClick={props.onMenu} aria-label={t("menu")} className={`ml-auto ${ROUND}`}>
+          {Icon.more}
+        </button>
+      </div>
+      {/* scrub through the match; markers show only the wickets already played, never ahead */}
+      <div className="relative mt-1.5 h-6">
+        <div className="pointer-events-none absolute inset-x-[9px] top-1/2" aria-hidden>
+          {props.wickets.map((at) => (
+            <span key={at} className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hot ring-2 ring-plate" style={{ left: `${pct(at)}%` }} />
+          ))}
+        </div>
+        <input
+          type="range"
+          className="seek absolute inset-0 h-6 w-full"
+          min={-1}
+          max={props.total - 1}
+          step={1}
+          value={props.pos}
+          onChange={(e) => props.onSeek(Number(e.target.value))}
+          aria-label={t("progress")}
+          aria-valuetext={props.valueText}
+          style={{ "--fill": `${pct(props.pos)}%` } as React.CSSProperties}
+        />
+      </div>
     </div>
   );
 }

@@ -259,6 +259,11 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             onChapters={() => setSheet("chapters")}
             onMenu={() => setSheet("menu")}
             finished={finished}
+            pos={pos}
+            total={timeline.balls.length}
+            wickets={visible.filter((m) => m.kind === "wicket").map((m) => m.at)}
+            valueText={pos < 0 ? t("beforeStart") : `${t(timeline.balls[pos].inning === 1 ? "inningsBatting" : "inningsChasing", { team: teamName(timeline.teams[timeline.balls[pos].inning - 1], profile.lang) })}, ${t("overs", { o: oversText(timeline.balls[pos].legalBalls) })}`}
+            onSeek={jump}
           />
           <div className={`card-score mx-3 mt-1 overflow-hidden rounded-[28px] ${lift(guide === 1)}`}>
             <ScoreStrip timeline={timeline} pos={pos} lang={profile.lang} t={t} flags={flags} level={profile.level} onExplain={() => setSheet("score")} />
