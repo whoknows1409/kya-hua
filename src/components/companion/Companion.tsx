@@ -281,7 +281,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
                 timeline={timeline}
                 pos={pos}
                 profile={profile}
-                flag={flags[timeline.result.winner] ?? ""}
+                flags={flags}
                 t={t}
                 resultCard={resultMoment ? cardFor(resultMoment) : undefined}
                 terms={matchTerms}
