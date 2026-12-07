@@ -31,7 +31,7 @@ function Row({ onClick, children, selected }: { onClick: () => void; children: R
   );
 }
 
-export function Setup({ matches }: { matches: MatchSummary[] }) {
+export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upcoming?: MatchSummary[] }) {
   const router = useRouter();
   const storedResume = useResume();
   const resume = matches.some((match) => match.id === storedResume?.profile.matchId) ? storedResume : null;
@@ -140,7 +140,29 @@ export function Setup({ matches }: { matches: MatchSummary[] }) {
                   </Row>
                 ))}
               </div>
-              <p className="mt-6 text-dim">{t("replayOf")}</p>
+              <p className="mt-3 text-dim">{t("replayOf")}</p>
+              {upcoming.length > 0 && (
+                <section className="mt-8" aria-labelledby="more-matches">
+                  <h2 id="more-matches" className="font-display text-2xl text-chalk">{t("moreMatches")}</h2>
+                  <ul className="mt-2">
+                    {upcoming.map((m) => (
+                      <li key={m.id} className="flex items-center gap-4 border-b border-line px-1 py-4 opacity-60">
+                        <span className="text-4xl grayscale" aria-hidden>
+                          {m.flags[0]}
+                          {m.flags[1]}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xl font-semibold leading-tight">{m.title[lang]}</span>
+                          <span className="block text-chalk">
+                            {teamName(m.teams[0], lang)} – {teamName(m.teams[1], lang)}, {m.place[lang]}
+                          </span>
+                        </span>
+                        <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-sm text-dim">{t("soon")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </>
           )}
 
