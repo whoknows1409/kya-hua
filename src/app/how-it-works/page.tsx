@@ -455,7 +455,7 @@ export default function HowItWorks() {
               <strong>AI in the product:</strong> Google Gemini 3.5 Flash writes and judges the cards; Gemini Flash-Lite answers live.
             </li>
             <li className="rounded-[22px] bg-board p-5 text-plate">
-              <strong>AI used to build it:</strong> Claude Code as a coding agent.
+              <strong>AI used to build it:</strong> Claude Code and OpenAI Codex assisted development.
             </li>
             <li className="rounded-[22px] bg-board p-5 text-plate">
               <strong>Stack:</strong> Next.js, React, TypeScript, Tailwind CSS, Python with scikit-learn, Upstash Redis, Vercel.
