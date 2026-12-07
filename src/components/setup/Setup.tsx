@@ -12,9 +12,8 @@ import { watchUrl } from "@/lib/content/profile";
 import { BallArt } from "@/components/BallArt";
 import { Crest, CrestPair } from "@/components/Crest";
 
-// three screens: language, match, then your side (with how much you know on the same screen)
-type Step = "lang" | "match" | "you";
-const STEPS: Step[] = ["lang", "match", "you"];
+type Step = "lang" | "match" | "level" | "team";
+const STEPS: Step[] = ["lang", "match", "level", "team"];
 
 interface Draft {
   lang?: Lang;
@@ -49,7 +48,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
 
   // load the AI's "why support this team" lines for the team step
   useEffect(() => {
-    if (step !== "you" || !draft.matchId || !draft.lang) return;
+    if (step !== "team" || !draft.matchId || !draft.lang) return;
     let alive = true;
     fetch(`/cards/${draft.matchId}/${draft.lang}.${draft.level ?? "new"}.json`)
       .then((r) => (r.ok ? r.json() : null))
@@ -59,7 +58,6 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
       alive = false;
     };
   }, [step, draft.matchId, draft.lang, draft.level]);
-  const level: Level = draft.level ?? "new";
 
   const lang = draft.lang ?? "en";
   const t = translator(lang);
@@ -73,7 +71,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
 
   // choosing a side is the last step: go straight to the match
   const finish = (side: Side) => {
-    // "almost nothing" is preselected: the occasional fan is who this is for
+    // the level step always sets this; "almost nothing" is only a safe default
     const final = { ...draft, side, level: draft.level ?? "new" };
     if (!final.matchId) return;
     saveProfile({ matchId: final.matchId, side, level: final.level, lang: final.lang ?? "en" });
@@ -162,7 +160,7 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
                   <button
                     key={m.id}
                     type="button"
-                    onClick={() => choose({ matchId: m.id, side: undefined }, "you")}
+                    onClick={() => choose({ matchId: m.id, side: undefined }, "level")}
                     className={`card-score group block w-full rounded-[28px] p-5 text-left transition-[filter] hover:brightness-110 ${draft.matchId === m.id ? "ring-2 ring-plate ring-offset-2 ring-offset-pitch" : ""}`}
                   >
                     <span className="flex items-center justify-between gap-3">
@@ -212,32 +210,33 @@ export function Setup({ matches, upcoming = [] }: { matches: MatchSummary[]; upc
             </>
           )}
 
-          {step === "you" && match && (
+          {step === "level" && (
+            <>
+              <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("levelQ")}</h1>
+              <div className="mt-4 space-y-3">
+                {(["new", "basics"] as const).map((lv) => (
+                  <button
+                    key={lv}
+                    type="button"
+                    onClick={() => choose({ level: lv }, "team")}
+                    className={`group flex min-h-36 w-full items-end gap-4 rounded-[28px] p-5 text-left transition-[filter] hover:brightness-110 ${lv === "new" ? "card-hot" : "card-deep"} ${draft.level === lv ? "ring-2 ring-plate ring-offset-2 ring-offset-pitch" : ""}`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="caps block font-display text-5xl font-semibold leading-[0.9]">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
+                      <span className="mt-2 block leading-snug text-white/90">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
+                    </span>
+                    <span className="glass grid size-11 shrink-0 place-items-center rounded-full font-display text-3xl transition-transform group-hover:translate-x-0.5" aria-hidden>
+                      ›
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {step === "team" && match && (
             <>
               <h1 className="caps font-display text-5xl font-semibold leading-[0.9]">{t("teamQ")}</h1>
-              {/* how much you know, on the same screen: preselected, so one tap on a team is enough */}
-              <fieldset className="mt-4">
-                <legend className="text-sm font-semibold text-chalk">{t("levelQ")}</legend>
-                {/* the big level cards, side by side: the chosen one turns red and gets a tick */}
-                <div className="mt-2 grid grid-cols-2 gap-3">
-                  {(["new", "basics"] as const).map((lv) => (
-                    <label
-                      key={lv}
-                      className={`flex min-h-32 cursor-pointer flex-col rounded-[24px] p-4 transition-[filter] hover:brightness-110 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marigold has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-pitch ${level === lv ? "card-hot" : "card-deep"}`}
-                    >
-                      <input type="radio" name="level" value={lv} checked={level === lv} onChange={() => choose({ level: lv })} className="sr-only" />
-                      <span
-                        className={`-mr-1 -mt-1 grid size-7 shrink-0 place-items-center self-end rounded-full text-sm font-bold ${level === lv ? "bg-plate text-hot" : "border border-white/30"}`}
-                        aria-hidden
-                      >
-                        {level === lv ? "✓" : ""}
-                      </span>
-                      <span className="caps mt-auto block pt-1 font-display text-3xl font-semibold leading-[0.9]">{t(lv === "new" ? "levelNew" : "levelBasics")}</span>
-                      <span className="mt-1.5 block text-sm leading-snug text-white/90">{t(lv === "new" ? "levelNewHint" : "levelBasicsHint")}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {(["A", "B"] as const).map((s, k) => (
                   <button

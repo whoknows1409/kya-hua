@@ -12,8 +12,7 @@ test("an occasional fan can set up, jump to the drama and catch up", async ({ pa
   await expect(page.getByRole("heading", { name: /Pick your language/ })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();
   await page.getByRole("button", { name: /T20 World Cup 2024 final/ }).click();
-  // how much you know sits on the team screen, preselected
-  await expect(page.getByRole("radio", { name: /Almost nothing/ })).toBeChecked();
+  await page.getByRole("button", { name: /Almost nothing/ }).click();
   // choosing a side ends setup and opens the match
   await page.getByRole("button", { name: /India/ }).first().click();
 
