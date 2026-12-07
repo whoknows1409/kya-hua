@@ -147,9 +147,9 @@ function ReplayTag({ t }: { t: Translate }) {
 /** One team's end of the scoreboard: crest, name, and a short note under it. */
 function TeamEnd({ flag, name, note, align }: { flag: string; name: string; note: React.ReactNode; align: "left" | "right" }) {
   return (
-    <div className={`flex min-w-0 flex-col gap-1 ${align === "left" ? "items-start text-left" : "items-end text-right"}`}>
-      <Crest flag={flag} size="sm" />
-      <p className="max-w-full truncate text-sm font-semibold leading-tight">{name}</p>
+    <div className={`flex min-w-0 flex-col gap-0.5 ${align === "left" ? "items-start text-left" : "items-end text-right"}`}>
+      <Crest flag={flag} size="xs" />
+      <p className="max-w-full truncate text-[13px] font-semibold leading-tight">{name}</p>
       <p className="text-xs leading-tight text-white/90">{note}</p>
     </div>
   );
@@ -187,7 +187,7 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
           t("needToBeat", { team: context.batting, runs: Math.max(0, b.runsNeeded ?? 0), balls: b.ballsLeft, other: teamName(A, lang), score: timeline.innings[0].score })
         : context.situation;
     return (
-      <section aria-labelledby="score-heading" className="px-4 pt-2.5">
+      <section aria-labelledby="score-heading" className="px-4 pt-2">
         <h2 id="score-heading" className="sr-only">{t("currentState")}</h2>
         <div className="flex items-start gap-3">
           <Crest flag={flags[batting]} size="sm" />
@@ -218,14 +218,14 @@ export function ScoreStrip({ timeline, pos, lang, t, flags, level, onExplain }: 
   const first = timeline.innings[0];
   const chip = <span className="rounded-full bg-pitch/40 px-1.5 py-px text-[11px] font-semibold">{t("battingNow")}</span>;
   return (
-    <div className="px-4 pb-2 pt-2.5">
+    <div className="px-4 pb-1.5 pt-2">
       <h2 className="sr-only">{t("currentState")}</h2>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <TeamEnd flag={flags[A]} name={teamName(A, lang)} note={b.inning === 1 ? chip : `${first.score}/${first.wickets}`} align="left" />
         <div className="flex flex-col items-center">
           <ReplayTag t={t} />
           {/* who the score belongs to, said for screen readers (a label isn't allowed on a plain paragraph) */}
-          <p className="font-display text-[48px] font-semibold leading-none tracking-tight">
+          <p className="font-display text-[42px] font-semibold leading-none tracking-tight">
             <span className="sr-only">{teamName(batting, lang)} </span>
             <span>
               {b.score}
@@ -293,7 +293,7 @@ export function Rope(props: {
   const theirs = teamName(props.theirTeam, props.lang);
 
   return (
-    <section aria-labelledby="chance-heading" className="border-t border-white/15 px-4 pb-1.5 pt-2">
+    <section aria-labelledby="chance-heading" className="border-t border-white/15 px-4 pb-1 pt-1.5">
       {/* screen-reader headings: title, score, chance, then the cards */}
       <h2 id="chance-heading" className="sr-only">{t("chanceOfWinning")}</h2>
       {/* like the odds row of a match card: your team, the label, their team */}
@@ -326,13 +326,19 @@ export function Rope(props: {
         <span className="font-display text-2xl font-semibold leading-none">{100 - you}%</span>
       </div>
       {/* the mood, and the trend behind a toggle that takes the full width once open */}
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className={`rounded-full bg-pitch/60 px-2.5 py-0.5 text-sm font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
-        {props.watchNow && !props.finished && <span className="rounded-full bg-pitch/60 px-2.5 py-0.5 text-sm font-semibold text-marigold">{t("watchNow")}</span>}
+      {/* one line: the mood, "watch now", and a small chart toggle (its name is there for screen readers) */}
+      <div className="mt-1 flex flex-wrap items-center gap-x-1.5">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5">
+          <span className={`shrink-0 rounded-full bg-pitch/60 px-2 py-0.5 text-xs font-semibold ${MOOD_COLOR[mood]}`}>{t(`mood_${mood}`)}</span>
+          {props.watchNow && !props.finished && <span className="min-w-0 truncate rounded-full bg-pitch/60 px-2 py-0.5 text-xs font-semibold text-marigold" title={t("watchNow")}>{t("watchNow")}</span>}
+        </span>
         {props.children && (
-          <details className="group ml-auto open:ml-0 open:basis-full">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-end gap-1 text-sm font-medium text-white group-open:justify-start [&::-webkit-details-marker]:hidden">
-              {t("matchHistory")}
+          <details className="group ml-auto shrink-0 open:ml-0 open:basis-full">
+            <summary title={t("matchHistory")} className="flex min-h-9 min-w-9 cursor-pointer list-none items-center justify-end gap-0.5 text-sm font-medium text-white group-open:justify-start [&::-webkit-details-marker]:hidden">
+              <span className="sr-only group-open:not-sr-only">{t("matchHistory")}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-open:hidden">
+                <path d="M3 17l5-6 4 3 5-7 4 4" />
+              </svg>
               <span className="transition-transform group-open:rotate-180" aria-hidden>
                 ▾
               </span>
@@ -350,21 +356,21 @@ export function Rope(props: {
 export function Dock(props: { t: Translate; missed: number; onKyaHua: () => void; onAsk: () => void }) {
   const { t } = props;
   return (
-    <div className="flex gap-2 border-t border-white/10 bg-pitch px-3 lg:border-0 lg:bg-transparent lg:border-t-0 lg:bg-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="flex gap-2 border-t border-white/10 bg-pitch px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 lg:border-0 lg:bg-transparent">
       <button
         type="button"
         onClick={props.onKyaHua}
-        className="relative flex flex-1 flex-col items-center justify-center rounded-full bg-plate py-1.5 text-hot hover:brightness-95 active:scale-[0.98]"
+        className="relative flex min-h-12 flex-1 flex-col items-center justify-center rounded-full bg-plate py-1 text-hot hover:brightness-95 active:scale-[0.98]"
       >
-        <span className="caps font-display text-[34px] font-semibold leading-none">{t("kyaHua")}</span>
-        <span className="text-sm font-semibold leading-tight text-wine">{t("kyaHuaHint")}</span>
+        <span className="caps font-display text-[26px] font-semibold leading-none">{t("kyaHua")}</span>
+        <span className="text-xs font-semibold leading-tight text-wine">{t("kyaHuaHint")}</span>
         {props.missed > 0 && (
-          <span className="absolute -top-2.5 right-4 rounded-full bg-marigold px-2 py-0.5 text-sm font-bold text-pitch">
+          <span className="absolute -top-2 right-4 rounded-full bg-marigold px-2 py-px text-xs font-bold text-pitch">
             {t("missedCount", { n: props.missed > 9 ? "9+" : props.missed })}
           </span>
         )}
       </button>
-      <button type="button" onClick={props.onAsk} className="glass flex items-center gap-2 rounded-full px-5 text-lg text-plate hover:bg-white/20">
+      <button type="button" onClick={props.onAsk} className="glass flex min-h-12 items-center gap-2 rounded-full px-5 text-base text-plate hover:bg-white/20">
         {t("ask")}
       </button>
     </div>

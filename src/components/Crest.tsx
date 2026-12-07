@@ -1,5 +1,5 @@
 // A team's flag in a white circle, like a club crest on a match card.
-const SIZES = { sm: "size-10 text-xl", md: "size-12 text-2xl", lg: "size-16 text-4xl", xl: "size-20 text-5xl" } as const;
+const SIZES = { xs: "size-8 text-lg", sm: "size-10 text-xl", md: "size-12 text-2xl", lg: "size-16 text-4xl", xl: "size-20 text-5xl" } as const;
 
 export function Crest({ flag, size = "md", className = "" }: { flag: string; size?: keyof typeof SIZES; className?: string }) {
   return (
