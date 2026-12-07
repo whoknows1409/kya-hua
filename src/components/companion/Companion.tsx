@@ -294,7 +294,7 @@ function Watch({ bundle, summary, profile, initialAt, initialSeen, initialSpeed,
             ) : feed.length === 0 ? (
               <p className="p-6 text-chalk">{t("emptyFeed")}</p>
             ) : (
-              <ol>
+              <ol className="pt-3">
                 {feed.map((mo, k) => (
                   <FeedItem
                     key={mo.id}
